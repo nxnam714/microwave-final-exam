@@ -1,0 +1,241 @@
+\section{Chương 2 -- Bài tập 1: Đồ thị Smith và phép đo sóng đứng}
+
+\subsection{Bài 1. Hệ số phản xạ, VSWR và vị trí $V_{\min}, V_{\max}$ trên đường dây $50\ \Omega$}
+
+\paragraph{Đề bài:} Một đường truyền sóng $Z_0 = 50\ \Omega$ nối với tải $Z_L = 25 - j50\ \Omega$, bước sóng trên đường truyền $\lambda = 10\text{ cm}$. Dùng đồ thị Smith tìm hệ số phản xạ tại tải, hệ số sóng đứng $\mathrm{VSWR}$, vị trí điện áp cực tiểu và cực đại đầu tiên tính từ tải, và trở kháng đường dây tại hai vị trí đó.
+
+\paragraph{Lời giải:}
+Chuẩn hóa trở kháng tải theo $Z_0 = 50\ \Omega$:
+\begin{equation*}
+    z_L = \frac{Z_L}{Z_0} = \frac{25 - j50}{50} = 0{,}5 - j1{,}0.
+\end{equation*}
+Định vị điểm $z_L = 0{,}5 - j1{,}0$ tại giao điểm của vòng tròn $r = 0{,}5$ và cung dung kháng $x = -1{,}0$ ở nửa dưới đồ thị Smith, sau đó vẽ đường tròn đẳng $\mathrm{VSWR}$ tâm gốc tọa độ đi qua $z_L$:
+\begin{itemize}
+    \item \textbf{Hệ số phản xạ tại tải $\Gamma_L$:}
+    \begin{equation*}
+        \Gamma_L = \frac{z_L - 1}{z_L + 1} = \frac{-0{,}5 - j1{,}0}{1{,}5 - j1{,}0} = \frac{1 - j8}{13} = 0{,}0769 - j0{,}6154 = \mathbf{0{,}6202\angle -82{,}88^\circ}.
+    \end{equation*}
+    Trên thang đo ngoài cùng của đồ thị Smith (thang \textit{Wavelengths Toward Generator} -- WTG), tia đi qua $z_L$ chỉ vạch:
+    \begin{equation*}
+        \ell_{\text{WTG}}(z_L) = \frac{180^\circ - (-82{,}88^\circ)}{720^\circ}\lambda = 0{,}3651\lambda.
+    \end{equation*}
+
+    \item \textbf{Hệ số sóng đứng $\mathrm{VSWR}$:}
+    Giao điểm của đường tròn đẳng $|\Gamma| = 0{,}6202$ với nửa trục thực dương ($\Gamma > 0$, ứng với $r_{\max} = \mathrm{VSWR}$) cho:
+    \begin{equation*}
+        \mathrm{VSWR} = \frac{1 + |\Gamma_L|}{1 - |\Gamma_L|} = \frac{1 + 0{,}6202}{1 - 0{,}6202} = \mathbf{4{,}27} \quad (4{,}2656).
+    \end{equation*}
+
+    \item \textbf{Vị trí cực tiểu điện áp đầu tiên ($d_{\min}$) và trở kháng $Z(d_{\min})$:}
+    Đi từ tải về phía nguồn (quay theo chiều kim đồng hồ trên vòng tròn $\mathrm{VSWR}$) tới nửa trục thực âm ($\angle\Gamma = -180^\circ$, vạch WTG $= 0{,}5000\lambda$), ta gặp điểm $V_{\min}$ đầu tiên trước:
+    \begin{align*}
+        d_{\min} &= (0{,}5000 - 0{,}3651)\lambda = \mathbf{0{,}1349\lambda} = 0{,}1349 \times 10\text{ cm} = \mathbf{1{,}35\text{ cm}}, \\
+        Z(d_{\min}) &= Z_{\min} = \frac{Z_0}{\mathrm{VSWR}} = \frac{50}{4{,}2656} = \mathbf{11{,}72\ \Omega} \quad (\text{thuần trở}).
+    \end{align*}
+
+    \item \textbf{Vị trí cực đại điện áp đầu tiên ($d_{\max}$) và trở kháng $Z(d_{\max})$:}
+    Tiếp tục quay thêm $\lambda/4 = 0{,}25\lambda$ theo chiều kim đồng hồ tới nửa trục thực dương ($\angle\Gamma = 0^\circ$, vạch WTG $= 0{,}2500\lambda$):
+    \begin{align*}
+        d_{\max} &= d_{\min} + 0{,}25\lambda = \mathbf{0{,}3849\lambda} = \mathbf{3{,}85\text{ cm}}, \\
+        Z(d_{\max}) &= Z_{\max} = Z_0 \cdot \mathrm{VSWR} = 50 \times 4{,}2656 = \mathbf{213{,}28\ \Omega} \quad (\text{thuần trở}).
+    \end{align*}
+\end{itemize}
+
+\subsection{Bài 2. Đường truyền không khí $75\ \Omega$ ở $1{,}5\text{ GHz}$}
+
+\paragraph{Đề bài:} Một đường truyền sóng điện môi không khí có trở kháng đặc tính $Z_0 = 75\ \Omega$, tần số làm việc $f = 1{,}5\text{ GHz}$, nối với tải $Z_L = 150 + j75\ \Omega$. Tìm $\mathrm{VSWR}$, vị trí $V_{\max}$ và $V_{\min}$ đầu tiên tính từ tải, và trở kháng nhìn vào đường truyền tại điểm cách tải $d = 3\text{ cm}$.
+
+\paragraph{Lời giải:}
+Bước sóng trên đường truyền điện môi không khí ($v_p = c = 3 \times 10^8\text{ m/s}$):
+\begin{equation*}
+    \lambda = \frac{c}{f} = \frac{3 \times 10^8}{1{,}5 \times 10^9} = 0{,}20\text{ m} = 20\text{ cm}.
+\end{equation*}
+Trở kháng tải chuẩn hóa và hệ số phản xạ tại tải:
+\begin{equation*}
+    z_L = \frac{150 + j75}{75} = 2 + j1 \implies \Gamma_L = \frac{z_L - 1}{z_L + 1} = \frac{1 + j1}{3 + j1} = \frac{2 + j1}{5} = \mathbf{0{,}4472\angle 26{,}57^\circ}.
+\end{equation*}
+Trên thang WTG, điểm $z_L$ nằm ở vạch $\ell_{\text{WTG}}(z_L) = \frac{180^\circ - 26{,}57^\circ}{720^\circ}\lambda = 0{,}2131\lambda$.
+
+\begin{itemize}
+    \item \textbf{Hệ số sóng đứng $\mathrm{VSWR}$:}
+    \begin{equation*}
+        \mathrm{VSWR} = \frac{1 + |\Gamma_L|}{1 - |\Gamma_L|} = \frac{1 + 0{,}4472}{1 - 0{,}4472} = \mathbf{2{,}62} \quad (2{,}6180).
+    \end{equation*}
+
+    \item \textbf{Vị trí $V_{\max}$ và $V_{\min}$ đầu tiên tính từ tải:}
+    Quay theo chiều kim đồng hồ (về phía nguồn) từ góc $+26{,}57^\circ$:
+    \begin{itemize}
+        \item Tới trục thực dương ($\angle\Gamma = 0^\circ$, vạch WTG $= 0{,}2500\lambda$) gặp $V_{\max}$ đầu tiên:
+        \begin{equation*}
+            d_{\max} = (0{,}2500 - 0{,}2131)\lambda = \mathbf{0{,}0369\lambda} = 0{,}0369 \times 20 = \mathbf{0{,}74\text{ cm}}.
+        \end{equation*}
+        \item Quay thêm $0{,}25\lambda$ tới trục thực âm ($\angle\Gamma = -180^\circ$, vạch WTG $= 0{,}5000\lambda$) gặp $V_{\min}$ đầu tiên:
+        \begin{equation*}
+            d_{\min} = d_{\max} + 0{,}25\lambda = \mathbf{0{,}2869\lambda} = 0{,}2869 \times 20 = \mathbf{5{,}74\text{ cm}}.
+        \end{equation*}
+    \end{itemize}
+
+    \item \textbf{Trở kháng nhìn vào đường truyền tại $d = 3\text{ cm}$:}
+    Chiều dài điện tương ứng: $\frac{d}{\lambda} = \frac{3}{20} = 0{,}15\lambda$ (góc quay theo chiều kim đồng hồ $2\beta d = 720^\circ \times 0{,}15 = 108^\circ$, đến vạch WTG $= 0{,}2131 + 0{,}1500 = 0{,}3631\lambda$):
+    \begin{align*}
+        \Gamma(d) &= \Gamma_L e^{-j2\beta d} = 0{,}4472\angle (26{,}57^\circ - 108^\circ) = 0{,}4472\angle -81{,}43^\circ, \\
+        z_{\text{in}}(d) &= \frac{1 + \Gamma(d)}{1 - \Gamma(d)} = 0{,}7499 - j0{,}8291, \\
+        Z_{\text{in}}(3\text{ cm}) &= Z_0 \, z_{\text{in}}(d) = 75 \times (0{,}7499 - j0{,}8291) = \mathbf{56{,}24 - j62{,}18\ \Omega}.
+    \end{align*}
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.35]
+    \smithgrid
+    \draw[blue!70!black, dashed, semithick] (0,0) circle (0.6202);
+    \draw[red!80!black, thick, ->] (-82.88:0.6202) arc (-82.88:-180:0.6202);
+    \draw[orange!85!black, thick, dashed, ->] (180:0.6202) arc (180:0:0.6202);
+    \fill[blue!80!black] (-82.88:0.6202) circle (0.03) node[below right, font=\scriptsize] {$z_L = 0{,}5 - j1$};
+    \fill[red!80!black] (180:0.6202) circle (0.03) node[above left, font=\scriptsize] {$z_{\min}$ ($1{,}35\text{ cm}$)};
+    \fill[green!50!black] (0:0.6202) circle (0.03) node[below right, font=\scriptsize] {$z_{\max}$ ($3{,}85\text{ cm}$)};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(a) Bài 1 ($\mathrm{VSWR} = 4{,}27,\ \lambda = 10\text{ cm}$)};
+\end{tikzpicture}
+\hspace{0.5cm}
+\begin{tikzpicture}[scale=2.35]
+    \smithgrid
+    \draw[blue!70!black, dashed, semithick] (0,0) circle (0.4472);
+    \draw[red!80!black, very thick, ->] (26.57:0.4472) arc (26.57:-81.43:0.4472);
+    \fill[blue!80!black] (26.57:0.4472) circle (0.03) node[above right, font=\scriptsize] {$z_L = 2 + j1$};
+    \fill[green!50!black] (0:0.4472) circle (0.028) node[below right, font=\tiny] {$V_{\max}$ ($0{,}74\text{ cm}$)};
+    \fill[purple!80!black] (180:0.4472) circle (0.028) node[above left, font=\tiny] {$V_{\min}$ ($5{,}74\text{ cm}$)};
+    \fill[red!85!black] (-81.43:0.4472) circle (0.03) node[below right, font=\scriptsize] {$z_{\text{in}}(3\text{ cm})$};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(b) Bài 2 ($\mathrm{VSWR} = 2{,}62,\ d = 0{,}15\lambda$)};
+\end{tikzpicture}
+\caption{Đồ thị Smith cho Dạng 1 (Bài 1 và Bài 2).}
+\end{figure}
+
+\subsection{Bài 3. Xác định tải $Z_L$ khi cực tiểu dịch về phía nguồn lúc nối tắt}
+
+\paragraph{Đề bài:} Một đường truyền sóng $Z_0 = 50\ \Omega$ nối với tải $Z_L$ chưa biết có $\mathrm{VSWR} = 3$ và $\Delta x_{\min} = 20\text{ cm}$ (khoảng cách giữa hai điểm cực tiểu liên tiếp). Khi thay tải bằng ngắn mạch, vị trí điểm cực tiểu dịch chuyển $8\text{ cm}$ về phía nguồn. Tìm $Z_L$.
+
+\paragraph{Lời giải:}
+Khoảng cách giữa hai cực tiểu điện áp liên tiếp bằng nửa bước sóng:
+\begin{equation*}
+    \Delta x_{\min} = \frac{\lambda}{2} = 20\text{ cm} \implies \lambda = 40\text{ cm}.
+\end{equation*}
+Khi thay tải bằng ngắn mạch, các điểm nút áp nằm tại vị trí tương đương mặt phẳng tải cách tải một bội số nguyên lần $\lambda/2$ ($d_{\text{sc}} = k\frac{\lambda}{2} = 0;\, 20\text{ cm};\, 40\text{ cm}\dots$). Vì khi nối tắt tải, nút áp dịch chuyển $\delta = 8\text{ cm}$ \textbf{về phía nguồn} (tức từ $d_{\min}$ tăng lên tới $d_{\text{sc}} = 20\text{ cm}$), khoảng cách từ tải đến cực tiểu điện áp đầu tiên khi có tải $Z_L$ là:
+\begin{equation*}
+    d_{\min,1} = \frac{\lambda}{2} - \delta = 20 - 8 = 12\text{ cm} = \frac{12}{40}\lambda = 0{,}30\lambda.
+\end{equation*}
+
+\textbf{Trên đồ thị Smith:}
+\begin{itemize}
+    \item Tại $d_{\min,1} = 0{,}30\lambda$, trở kháng chuẩn hóa nằm tại điểm cực tiểu trên trục thực âm: $z_{\min} = \frac{1}{\mathrm{VSWR}} = \frac{1}{3}$ (ứng với $|\Gamma_L| = \frac{3 - 1}{3 + 1} = 0{,}50$, góc $-180^\circ$).
+    \item Từ điểm $z_{\min}$, đi \textbf{về phía tải} (quay ngược chiều kim đồng hồ) một khoảng $0{,}30\lambda$ (tương đương góc $+720^\circ \times 0{,}30 = +216^\circ$, hoặc tương đương quay về phía nguồn $\delta/\lambda = 0{,}20\lambda$):
+    \begin{align*}
+        \Gamma_L &= 0{,}50\angle (-180^\circ + 216^\circ) = 0{,}50\angle 36^\circ, \\
+        z_L &= \frac{1 + \Gamma_L}{1 - \Gamma_L} = \frac{1 + 0{,}50\angle 36^\circ}{1 - 0{,}50\angle 36^\circ} = 1{,}7007 + j1{,}3329, \\
+        Z_L &= Z_0 \, z_L = 50 \times (1{,}7007 + j1{,}3329) = \mathbf{85{,}04 + j66{,}64\ \Omega}.
+    \end{align*}
+\end{itemize}
+
+\subsection{Bài 4. Xác định tải $Z_L$ khi cực tiểu dịch về phía tải lúc nối tắt}
+
+\paragraph{Đề bài:} Một đường truyền sóng $Z_0 = 100\ \Omega$ nối với tải $Z_L$ có $\mathrm{VSWR} = 1{,}5$ và $\Delta x_{\min} = 30\text{ cm}$. Khi thay tải bằng ngắn mạch, vị trí điểm cực tiểu dịch chuyển $6\text{ cm}$ về phía tải. Tìm bước sóng và $Z_L$. Tải có tính cảm hay tính dung?
+
+\paragraph{Lời giải:}
+\begin{itemize}
+    \item \textbf{Bước sóng trên đường truyền:}
+    \begin{equation*}
+        \lambda = 2 \Delta x_{\min} = 2 \times 30 = \mathbf{60\text{ cm}}.
+    \end{equation*}
+    \item \textbf{Vị trí cực tiểu đầu tiên và trở kháng tải $Z_L$:}
+    Khi nối tắt tải, điểm cực tiểu dịch chuyển $6\text{ cm}$ \textbf{về phía tải} để trùng với nút ngắn mạch ($d_{\text{sc}} = k\frac{\lambda}{2}$). Suy ra cực tiểu đầu tiên khi có tải nằm cách tải một đoạn:
+    \begin{equation*}
+        d_{\min,1} = 6\text{ cm} = \frac{6}{60}\lambda = 0{,}10\lambda.
+    \end{equation*}
+    Hệ số phản xạ có biên độ $|\Gamma_L| = \frac{\mathrm{VSWR} - 1}{\mathrm{VSWR} + 1} = \frac{1{,}5 - 1}{1{,}5 + 1} = 0{,}20$.
+    Trên đồ thị Smith, xuất phát từ $z_{\min} = 1/1{,}5 = 0{,}6667$ ($\angle\Gamma = -180^\circ$), quay ngược chiều kim đồng hồ (\textit{Toward Load}) một đoạn $0{,}10\lambda$ (góc $+72^\circ$):
+    \begin{align*}
+        \Gamma_L &= 0{,}20\angle (-180^\circ + 72^\circ) = 0{,}20\angle -108^\circ, \\
+        z_L &= \frac{1 + \Gamma_L}{1 - \Gamma_L} = 0{,}8250 - j0{,}3269, \\
+        Z_L &= Z_0 \, z_L = 100 \times (0{,}8250 - j0{,}3269) = \mathbf{82{,}50 - j32{,}69\ \Omega}.
+    \end{align*}
+    \item \textbf{Tính chất của tải:} Vì $\mathrm{Im}(Z_L) = -32{,}69\ \Omega < 0$ (điểm $z_L$ nằm ở nửa dưới đồ thị Smith, $d_{\min,1} < \lambda/4$), tải có \textbf{tính dung}.
+\end{itemize}
+
+\subsection{Bài 5. Đo sóng đứng bằng đường dây có khe đo ($Z_0 = 50\ \Omega$)}
+
+\paragraph{Đề bài:} Một đường truyền sóng điện môi không khí có trở kháng đặc tính $Z_0 = 50\ \Omega$, đầu cuối nối với tải $Z_L$. Đo sóng đứng được $\mathrm{VSWR} = 1{,}8$, hai nút sóng liên tiếp nằm tại vạch $32{,}0\text{ cm}$ và $44{,}0\text{ cm}$ của thang đo (số chỉ thang đo tăng dần về phía nguồn). Khi nối tắt tải, nút sóng dịch chuyển về phía tải và nằm tại vạch $26{,}6\text{ cm}$. Tìm bước sóng, tần số làm việc và trở kháng tải.
+
+\paragraph{Lời giải:}
+\begin{itemize}
+    \item \textbf{Bước sóng và tần số làm việc:}
+    Khoảng cách giữa hai nút sóng liên tiếp là $\frac{\lambda}{2} = 44{,}0 - 32{,}0 = 12{,}0\text{ cm}$, suy ra:
+    \begin{align*}
+        \lambda &= 2 \times 12{,}0 = \mathbf{24{,}0\text{ cm}} = 0{,}24\text{ m}, \\
+        f &= \frac{c}{\lambda} = \frac{3 \times 10^8}{0{,}24} = 1{,}25 \times 10^9\text{ Hz} = \mathbf{1{,}25\text{ GHz}}.
+    \end{align*}
+
+    \item \textbf{Trở kháng tải $Z_L$:}
+    Thang đo tăng dần về phía nguồn nên vạch nút ngắn mạch $x_{\text{sc}} = 26{,}6\text{ cm}$ đóng vai trò mặt phẳng tham chiếu tương đương của tải ($d \equiv 0 \pmod{\lambda/2}$). Khi mắc tải $Z_L$, nút sóng nằm ở vạch $32{,}0\text{ cm}$ (về phía nguồn so với $26{,}6\text{ cm}$), tức là nút sóng dịch $5{,}4\text{ cm}$ về phía tải khi nối tắt:
+    \begin{equation*}
+        d_{\min,1} = 32{,}0 - 26{,}6 = 5{,}4\text{ cm} = \frac{5{,}4}{24{,}0}\lambda = 0{,}225\lambda.
+    \end{equation*}
+    Với $\mathrm{VSWR} = 1{,}8 \implies |\Gamma_L| = \frac{0{,}8}{2{,}8} = \frac{2}{7} \approx 0{,}2857$. Từ điểm $z_{\min} = 1/1{,}8 = 0{,}5556$ ($\angle\Gamma = -180^\circ$), quay ngược chiều kim đồng hồ về phía tải một đoạn $0{,}225\lambda$ (góc $+162^\circ$):
+    \begin{align*}
+        \Gamma_L &= \frac{2}{7}\angle (-180^\circ + 162^\circ) = 0{,}2857\angle -18^\circ, \\
+        z_L &= \frac{1 + \Gamma_L}{1 - \Gamma_L} = 1{,}7065 - j0{,}3281, \\
+        Z_L &= 50 \times (1{,}7065 - j0{,}3281) = \mathbf{85{,}32 - j16{,}41\ \Omega}.
+    \end{align*}
+\end{itemize}
+
+\subsection{Bài 6. Đo sóng đứng bằng đường dây có khe đo ($Z_0 = 75\ \Omega$)}
+
+\paragraph{Đề bài:} Một đường truyền sóng điện môi không khí có trở kháng đặc tính $Z_0 = 75\ \Omega$. Thang đo của khe đo có số chỉ tăng dần về phía nguồn. Với tải $Z_L$, đo được $\mathrm{VSWR} = 2{,}5$ và hai nút sóng liên tiếp tại vạch $18{,}2\text{ cm}$ và $28{,}2\text{ cm}$. Khi nối tắt tải, các nút sóng nằm tại vạch $21{,}2\text{ cm}$ và $31{,}2\text{ cm}$. Tìm tần số làm việc và trở kháng tải.
+
+\paragraph{Lời giải:}
+\begin{itemize}
+    \item \textbf{Bước sóng và tần số làm việc:}
+    \begin{equation*}
+        \frac{\lambda}{2} = 28{,}2 - 18{,}2 = 10{,}0\text{ cm} \implies \lambda = 20{,}0\text{ cm} = 0{,}20\text{ m} \implies f = \frac{3 \times 10^8}{0{,}20} = \mathbf{1{,}50\text{ GHz}}.
+    \end{equation*}
+
+    \item \textbf{Trở kháng tải $Z_L$:}
+    Các nút ngắn mạch nằm cách nhau $\lambda/2 = 10{,}0\text{ cm}$ tại $x_{\text{sc}} = 11{,}2\text{ cm};\, 21{,}2\text{ cm};\, 31{,}2\text{ cm}$. Khi nối tắt tải, nút sóng tại $18{,}2\text{ cm}$ dịch chuyển $21{,}2 - 18{,}2 = 3{,}0\text{ cm}$ về phía nguồn. Tính từ mặt phẳng tham chiếu tương đương tải tại $x_{\text{sc}} = 11{,}2\text{ cm}$ về phía nguồn, khoảng cách đến nút áp đầu tiên là:
+    \begin{equation*}
+        d_{\min,1} = 18{,}2 - 11{,}2 = 7{,}0\text{ cm} = \frac{7{,}0}{20{,}0}\lambda = 0{,}35\lambda.
+    \end{equation*}
+    Với $\mathrm{VSWR} = 2{,}5 \implies |\Gamma_L| = \frac{1{,}5}{3{,}5} = \frac{3}{7} \approx 0{,}4286$. Quay từ $z_{\min} = 1/2{,}5 = 0{,}40$ ($\angle\Gamma = -180^\circ$) ngược chiều kim đồng hồ về phía tải một đoạn $0{,}35\lambda$ (góc $+252^\circ$):
+    \begin{align*}
+        \Gamma_L &= \frac{3}{7}\angle (-180^\circ + 252^\circ) = 0{,}4286\angle 72^\circ, \\
+        z_L &= \frac{1 + \Gamma_L}{1 - \Gamma_L} = 0{,}8885 + j0{,}8872, \\
+        Z_L &= 75 \times (0{,}8885 + j0{,}8872) = \mathbf{66{,}64 + j66{,}54\ \Omega}.
+    \end{align*}
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.35]
+    \smithgrid
+    % Bài 3: |Gamma| = 0.5, angle 36 deg
+    \draw[blue!70!black, dashed] (0,0) circle (0.50);
+    \draw[blue!80!black, thick, ->] (-180:0.50) arc (-180:36:0.50);
+    \fill[blue!80!black] (36:0.50) circle (0.03) node[above right, font=\scriptsize] {$z_{L3}$ ($36^\circ$)};
+    % Bài 4: |Gamma| = 0.2, angle -108 deg
+    \draw[red!70!black, dashed] (0,0) circle (0.20);
+    \draw[red!80!black, thick, ->] (-180:0.20) arc (-180:-108:0.20);
+    \fill[red!80!black] (-108:0.20) circle (0.03) node[below, font=\scriptsize] {$z_{L4}$ ($-108^\circ$)};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(a) Dạng 2: Bài 3 ($0{,}30\lambda$) và Bài 4 ($0{,}10\lambda$)};
+\end{tikzpicture}
+\hspace{0.5cm}
+\begin{tikzpicture}[scale=2.35]
+    \smithgrid
+    % Bài 5: |Gamma| = 0.2857, angle -18 deg
+    \draw[teal!80!black, dashed] (0,0) circle (0.2857);
+    \draw[teal!80!black, thick, ->] (-180:0.2857) arc (-180:-18:0.2857);
+    \fill[teal!80!black] (-18:0.2857) circle (0.03) node[below right, font=\scriptsize] {$z_{L5}$ ($-18^\circ$)};
+    % Bài 6: |Gamma| = 0.4286, angle 72 deg
+    \draw[purple!80!black, dashed] (0,0) circle (0.4286);
+    \draw[purple!80!black, thick, ->] (-180:0.4286) arc (-180:72:0.4286);
+    \fill[purple!80!black] (72:0.4286) circle (0.03) node[above right, font=\scriptsize] {$z_{L6}$ ($72^\circ$)};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(b) Dạng 3: Bài 5 ($0{,}225\lambda$) và Bài 6 ($0{,}35\lambda$)};
+\end{tikzpicture}
+\caption{Đồ thị Smith xác định trở kháng tải từ vị trí nút sóng đứng (quay ngược chiều kim đồng hồ từ $z_{\min}$ về phía tải).}
+\end{figure}

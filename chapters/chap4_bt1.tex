@@ -1,0 +1,508 @@
+\section{Chương 4 -- Bài tập 1: Thiết kế bộ khuếch đại vi sóng}
+
+\subsection{Bài 1. Kiểm tra ổn định và vòng tròn ổn định}
+
+\paragraph{Đề bài:} Một GaAs FET ở $4\text{ GHz}$ có thông số $S$ ($Z_0 = 50\ \Omega$):
+\begin{align*}
+S_{11} &= 0{,}65\angle -95^\circ, & S_{12} &= 0{,}035\angle 40^\circ, \\
+S_{21} &= 5{,}0\angle 115^\circ, & S_{22} &= 0{,}80\angle -35^\circ.
+\end{align*}
+
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item \textbf{Tính $\Delta$, hệ số Rollett $K$ và thông số $\mu$. Transistor có ổn định vô điều kiện không?}
+    
+    Định thức ma trận $S$:
+    \begin{align*}
+        \Delta &= S_{11}S_{22} - S_{12}S_{21} \\
+               &= (0{,}65\angle -95^\circ)(0{,}80\angle -35^\circ) - (0{,}035\angle 40^\circ)(5{,}0\angle 115^\circ) \\
+               &= -0{,}1756 - j0{,}4723 = 0{,}5039\angle -110{,}40^\circ.
+    \end{align*}
+    Do đó, $|\Delta| = 0{,}5039 < 1$.
+
+    Hệ số ổn định Rollett $K$:
+    \begin{equation*}
+        K = \frac{1 - |S_{11}|^2 - |S_{22}|^2 + |\Delta|^2}{2|S_{12}S_{21}|} 
+          = \frac{1 - 0{,}65^2 - 0{,}80^2 + 0{,}5039^2}{2 \times 0{,}175} 
+          = \frac{0{,}1914}{0{,}3500} = 0{,}5469.
+    \end{equation*}
+
+    Thông số $\mu$:
+    \begin{align*}
+        \mu &= \frac{1 - |S_{11}|^2}{|S_{22} - \Delta S_{11}^*| + |S_{12}S_{21}|} \\
+            &= \frac{1 - 0{,}65^2}{|0{,}80\angle -35^\circ - (0{,}5039\angle -110{,}40^\circ)(0{,}65\angle 95^\circ)| + 0{,}175} \\
+            &= \frac{0{,}5775}{0{,}5036 + 0{,}175} = 0{,}8511.
+    \end{align*}
+
+    \textbf{Kết luận:} Vì $K = 0{,}5469 < 1$ (hoặc $\mu = 0{,}8511 < 1$), transistor \textbf{không ổn định vô điều kiện} (chỉ ổn định có điều kiện).
+
+    \item \textbf{Tìm tâm và bán kính vòng tròn ổn định ngõ ra (mặt phẳng $\Gamma_L$) và ngõ vào (mặt phẳng $\Gamma_S$); xác định vùng không ổn định.}
+    
+    \begin{itemize}
+        \item \textbf{Vòng tròn ổn định ngõ ra (mặt phẳng $\Gamma_L$):}
+        \begin{align*}
+            C_L &= \frac{(S_{22} - \Delta S_{11}^*)^*}{|S_{22}|^2 - |\Delta|^2} 
+                 = \frac{(0{,}5036\angle -47{,}60^\circ)^*}{0{,}80^2 - 0{,}5039^2} 
+                 = \frac{0{,}5036\angle 47{,}60^\circ}{0{,}3861} = 1{,}3043\angle 47{,}60^\circ, \\
+            R_L &= \left|\frac{S_{12}S_{21}}{|S_{22}|^2 - |\Delta|^2}\right| 
+                 = \frac{0{,}175}{0{,}3861} = 0{,}4533.
+        \end{align*}
+        \textit{Xác định vùng:} Tại $\Gamma_L = 0$, ta có $|\Gamma_{in}| = |S_{11}| = 0{,}65 < 1$. Do $|C_L| = 1{,}3043 > R_L = 0{,}4533$, điểm gốc tọa độ $\Gamma_L = 0$ nằm ngoài vòng tròn và thuộc vùng ổn định. Do đó, \textbf{vùng không ổn định ngõ ra là phần bên trong vòng tròn ổn định ngõ ra} ($|\Gamma_L - C_L| < R_L$).
+
+        \item \textbf{Vòng tròn ổn định ngõ vào (mặt phẳng $\Gamma_S$):}
+        \begin{align*}
+            C_S &= \frac{(S_{11} - \Delta S_{22}^*)^*}{|S_{11}|^2 - |\Delta|^2} 
+                 = \frac{(0{,}3019\angle -121{,}58^\circ)^*}{0{,}65^2 - 0{,}5039^2} 
+                 = \frac{0{,}3019\angle 121{,}58^\circ}{0{,}1686} = 1{,}7925\angle 121{,}58^\circ, \\
+            R_S &= \left|\frac{S_{12}S_{21}}{|S_{11}|^2 - |\Delta|^2}\right| 
+                 = \frac{0{,}175}{0{,}1686} = 1{,}0381.
+        \end{align*}
+        \textit{Xác định vùng:} Tại $\Gamma_S = 0$, ta có $|\Gamma_{out}| = |S_{22}| = 0{,}80 < 1$. Do $|C_S| = 1{,}7925 > R_S = 1{,}0381$, gốc tọa độ $\Gamma_S = 0$ nằm ngoài vòng tròn và thuộc vùng ổn định. Do đó, \textbf{vùng không ổn định ngõ vào là phần bên trong vòng tròn ổn định ngõ vào} ($|\Gamma_S - C_S| < R_S$).
+    \end{itemize}
+
+    \item \textbf{Bộ khuếch đại có ổn định khi $\Gamma_L = 0{,}5\angle 0^\circ$ không? Khi nối thẳng nguồn và tải $50\ \Omega$ ($\Gamma_S = \Gamma_L = 0$)?}
+    
+    \begin{itemize}
+        \item Khi $\Gamma_L = 0{,}5\angle 0^\circ$:
+        \begin{equation*}
+            |\Gamma_L - C_L| = |0{,}5 - 1{,}3043\angle 47{,}60^\circ| = 1{,}0353 > R_L = 0{,}4533.
+        \end{equation*}
+        Tương đương:
+        \begin{equation*}
+            \Gamma_{in} = S_{11} + \frac{S_{12}S_{21}\Gamma_L}{1 - S_{22}\Gamma_L} = 0{,}5807\angle -104{,}51^\circ \implies |\Gamma_{in}| = 0{,}5807 < 1.
+        \end{equation*}
+        Vậy với $\Gamma_L = 0{,}5\angle 0^\circ$, mạch ngõ vào ổn định ($|\Gamma_{in}| < 1$); bộ khuếch đại ổn định miễn là chọn $\Gamma_S$ ở vùng ổn định ngõ vào để $|\Gamma_{out}| < 1$.
+        
+        \item Khi nối thẳng nguồn và tải $50\ \Omega$ ($\Gamma_S = \Gamma_L = 0$):
+        \begin{align*}
+            |\Gamma_{in}| &= |S_{11}| = 0{,}65 < 1, \\
+            |\Gamma_{out}| &= |S_{22}| = 0{,}80 < 1.
+        \end{align*}
+        Cả hai điều kiện đều thỏa mãn, do đó bộ khuếch đại \textbf{hoàn toàn ổn định} khi phối hợp thẳng $50\ \Omega$.
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.7]
+    \coordinate (CS) at (-0.9386, 1.5271);
+    \coordinate (CL) at (0.8795, 0.9631);
+
+    \begin{scope}
+        \clip (0,0) circle (1);
+        \fill[red!25, opacity=0.7] (CS) circle (1.0381);
+        \fill[orange!30, opacity=0.7] (CL) circle (0.4533);
+    \end{scope}
+
+    \smithgrid
+
+    \draw[red!80!black, thick] (CS) circle (1.0381);
+    \fill[red!80!black] (CS) circle (0.025) node[above left, font=\footnotesize] {$C_S (1{,}79\angle 121{,}6^\circ)$};
+    \draw[red!80!black, dashed, ->] (CS) -- ($(CS) + (-40:1.0381)$) node[midway, above right, font=\scriptsize] {$R_S=1{,}04$};
+
+    \draw[orange!85!black, thick] (CL) circle (0.4533);
+    \fill[orange!85!black] (CL) circle (0.025) node[above right, font=\footnotesize] {$C_L (1{,}30\angle 47{,}6^\circ)$};
+    \draw[orange!85!black, dashed, ->] (CL) -- ($(CL) + (-130:0.4533)$) node[midway, left, font=\scriptsize] {$R_L=0{,}45$};
+
+    \fill[blue!80!black] (0,0) circle (0.028) node[below left, font=\scriptsize] {$\Gamma=0$ (Ổn định)};
+    \fill[blue!80!black] (0.5,0) circle (0.028) node[below right, font=\scriptsize] {$\Gamma_L = 0{,}5\angle 0^\circ$};
+
+    \node[red!80!black, font=\scriptsize, align=center] at (-0.52, 0.65) {Không ổn định\\ngõ vào};
+    \node[orange!80!black, font=\scriptsize, align=center] at (0.66, 0.63) {Không ổn định\\ngõ ra};
+    \node[green!50!black, font=\footnotesize\bfseries] at (0, -0.45) {Vùng ổn định ($|\Gamma_{in}|<1, |\Gamma_{out}|<1$)};
+\end{tikzpicture}
+\caption{Đồ thị Smith biểu diễn vòng tròn ổn định ngõ vào và vòng tròn ổn định ngõ ra.}
+\end{figure}
+
+\newpage
+\subsection{Bài 2. Phối hợp liên hợp đồng thời bằng dây chêm}
+
+\paragraph{Đề bài:} GaAs FET ở $4\text{ GHz}$ (Pozar, Ví dụ 12.3):
+\begin{align*}
+S_{11} &= 0{,}72\angle -116^\circ, & S_{12} &= 0{,}03\angle 57^\circ, \\
+S_{21} &= 2{,}60\angle 76^\circ, & S_{22} &= 0{,}73\angle -54^\circ.
+\end{align*}
+
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item \textbf{Kiểm tra ổn định.}
+    \begin{align*}
+        \Delta &= S_{11}S_{22} - S_{12}S_{21} = 0{,}5256\angle -170^\circ - 0{,}078\angle 133^\circ = 0{,}4875\angle -162{,}29^\circ, \\
+        |\Delta| &= 0{,}4875 < 1, \\
+        K &= \frac{1 - |S_{11}|^2 - |S_{22}|^2 + |\Delta|^2}{2|S_{12}S_{21}|} 
+          = \frac{1 - 0{,}72^2 - 0{,}73^2 + 0{,}4875^2}{2 \times 0{,}078} = 1{,}1948 > 1.
+    \end{align*}
+    Do $|\Delta| < 1$ và $K > 1$, transistor \textbf{ổn định vô điều kiện}.
+
+    \item \textbf{Tính $\Gamma_{MS}$, $\Gamma_{ML}$ và $G_{T\max}$; so sánh với công thức MAG.}
+    
+    Tính các hệ số phụ:
+    \begin{align*}
+        B_1 &= 1 + |S_{11}|^2 - |S_{22}|^2 - |\Delta|^2 = 0{,}7478, \\
+        C_1 &= S_{11} - \Delta S_{22}^* = 0{,}3704\angle -123{,}41^\circ, \\
+        B_2 &= 1 + |S_{22}|^2 - |S_{11}|^2 - |\Delta|^2 = 0{,}7768, \\
+        C_2 &= S_{22} - \Delta S_{11}^* = 0{,}3850\angle -61{,}03^\circ.
+    \end{align*}
+
+    Hệ số phản xạ phối hợp liên hợp đồng thời:
+    \begin{align*}
+        \Gamma_{MS} &= \frac{B_1 - \sqrt{B_1^2 - 4|C_1|^2}}{2C_1} = 0{,}8718\angle 123{,}41^\circ, \\
+        \Gamma_{ML} &= \frac{B_2 - \sqrt{B_2^2 - 4|C_2|^2}}{2C_2} = 0{,}8763\angle 61{,}03^\circ.
+    \end{align*}
+
+    Độ lợi truyền đạt cực đại:
+    \begin{equation*}
+        G_{T\max} = \frac{1}{1 - |\Gamma_{MS}|^2} |S_{21}|^2 \frac{1 - |\Gamma_{ML}|^2}{|1 - S_{22}\Gamma_{ML}|^2} = 46{,}883 \implies 16{,}71\text{ dB}.
+    \end{equation*}
+
+    Theo công thức độ lợi khả dụng cực đại ($\mathrm{MAG}$):
+    \begin{align*}
+        \mathrm{MAG} &= \frac{|S_{21}|}{|S_{12}|} \left(K - \sqrt{K^2 - 1}\right) \\
+                     &= \frac{2{,}60}{0{,}03} \left(1{,}1948 - \sqrt{1{,}1948^2 - 1}\right) = 46{,}883 \implies 16{,}71\text{ dB}.
+    \end{align*}
+    Hai giá trị hoàn toàn trùng khớp.
+
+    \item \textbf{Thiết kế mạng phối hợp ngõ vào và ngõ ra bằng dây chêm hở mạch song song và đường truyền $50\ \Omega$.}
+    
+    Xét mạng gồm tải/nguồn $50\ \Omega$ ($g=1$) ghép song song với dây chêm hở mạch có dẫn nạp chuẩn hóa $jb$, sau đó qua đoạn đường truyền dài $d$ nối đến transistor.
+    Tại nút nối dây chêm: $y_J = 1 + jb \implies \Gamma_J = \frac{-jb}{2 + jb}$. 
+    Vì $|\Gamma_J| = |\Gamma_M|$, trên đồ thị Smith (hoặc giải tích), ta quay từ giao điểm $\Gamma_J$ trên vòng tròn dẫn nạp $g=1$ theo chiều về phía nguồn (theo chiều kim đồng hồ một góc $2\beta d$) tới điểm $\Gamma_M$:
+    \begin{equation*}
+        b = \pm \frac{2|\Gamma_M|}{\sqrt{1 - |\Gamma_M|^2}}, \quad 
+        \frac{d}{\lambda} = \frac{\angle\Gamma_J - \angle\Gamma_M}{4\pi} \pmod{0{,}5}, \quad 
+        \frac{l}{\lambda} = \frac{\arctan(b)}{2\pi} \pmod{0{,}5}.
+    \end{equation*}
+
+    \begin{itemize}
+        \item \textbf{Mạng phối hợp ngõ vào} ($\Gamma_{MS} = 0{,}8718\angle 123{,}41^\circ \implies b = \pm 3{,}5587$):
+        \begin{itemize}
+            \item \textbf{Nghiệm 1} ($b = +3{,}5587$): $\Gamma_{J1} = 0{,}8718\angle -150{,}66^\circ \implies d_1 = 0{,}1193\lambda, \quad l_1 = 0{,}2064\lambda$.
+            \item \textbf{Nghiệm 2} ($b = -3{,}5587$): $\Gamma_{J2} = 0{,}8718\angle +150{,}66^\circ \implies d_2 = 0{,}0379\lambda, \quad l_2 = 0{,}2936\lambda$.
+        \end{itemize}
+        \item \textbf{Mạng phối hợp ngõ ra} ($\Gamma_{ML} = 0{,}8763\angle 61{,}03^\circ \implies b = \pm 3{,}6377$):
+        \begin{itemize}
+            \item \textbf{Nghiệm 1} ($b = +3{,}6377$): $\Gamma_{J1} = 0{,}8763\angle -151{,}20^\circ \implies d_1 = 0{,}2052\lambda, \quad l_1 = 0{,}2073\lambda$.
+            \item \textbf{Nghiệm 2} ($b = -3{,}6377$): $\Gamma_{J2} = 0{,}8763\angle +151{,}20^\circ \implies d_2 = 0{,}1252\lambda, \quad l_2 = 0{,}2927\lambda$.
+        \end{itemize}
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.35]
+    \smithgrid
+    \smithadmittanceone
+    \draw[blue!60, dashed] (0,0) circle (0.8718);
+    \draw[red!80!black, thick, ->] (-150.66:0.8718) arc (-150.66:-236.59:0.8718);
+    \fill[blue!80!black] (123.41:0.8718) circle (0.03) node[above left, font=\scriptsize] {$\Gamma_{MS}$};
+    \fill[red!80!black] (-150.66:0.8718) circle (0.03) node[below left, font=\scriptsize] {$\Gamma_{J1} (b>0)$};
+    \fill[purple!80!black] (150.66:0.8718) circle (0.03) node[left, font=\scriptsize] {$\Gamma_{J2} (b<0)$};
+    \node[teal!70!black, font=\scriptsize] at (-0.45, -0.15) {$g=1$};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(a) Mặt phẳng ngõ vào ($\Gamma_S = \Gamma_{MS}$)};
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{tikzpicture}[scale=2.35]
+    \smithgrid
+    \smithadmittanceone
+    \draw[blue!60, dashed] (0,0) circle (0.8763);
+    \draw[red!80!black, thick, ->] (-151.20:0.8763) arc (-151.20:-298.97:0.8763);
+    \fill[blue!80!black] (61.03:0.8763) circle (0.03) node[above right, font=\scriptsize] {$\Gamma_{ML}$};
+    \fill[red!80!black] (-151.20:0.8763) circle (0.03) node[below left, font=\scriptsize] {$\Gamma_{J1} (b>0)$};
+    \fill[purple!80!black] (151.20:0.8763) circle (0.03) node[left, font=\scriptsize] {$\Gamma_{J2} (b<0)$};
+    \node[teal!70!black, font=\scriptsize] at (-0.45, -0.15) {$g=1$};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(b) Mặt phẳng ngõ ra ($\Gamma_L = \Gamma_{ML}$)};
+\end{tikzpicture}
+\caption{Minh họa đồ thị Smith cho phối hợp trở kháng bằng dây chêm song song và đường truyền $50\ \Omega$.}
+\end{figure}
+
+\newpage
+\subsection{Bài 3. Thiết kế đơn hướng với độ lợi cho trước}
+
+\paragraph{Đề bài:} Một FET ở $6\text{ GHz}$ có thông số $S$:
+\begin{align*}
+S_{11} &= 0{,}61\angle -170^\circ, & S_{12} &= 0{,}02\angle 40^\circ, \\
+S_{21} &= 2{,}24\angle 32^\circ, & S_{22} &= 0{,}72\angle -83^\circ.
+\end{align*}
+Yêu cầu thiết kế: $G_T = 11\text{ dB}$.
+
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item \textbf{Tính hệ số phẩm chất đơn hướng $U$ và giới hạn sai số khi giả thiết $S_{12} = 0$.}
+    \begin{equation*}
+        U = \frac{|S_{12}||S_{21}||S_{11}||S_{22}|}{(1 - |S_{11}|^2)(1 - |S_{22}|^2)} 
+          = \frac{0{,}02 \times 2{,}24 \times 0{,}61 \times 0{,}72}{(1 - 0{,}61^2)(1 - 0{,}72^2)} = 0{,}0651.
+    \end{equation*}
+    Giới hạn sai số khi giả thiết $S_{12} = 0$:
+    \begin{align*}
+        \frac{1}{(1 + U)^2} &< \frac{G_T}{G_{TU}} < \frac{1}{(1 - U)^2} \\
+        \iff 0{,}8815 &< \frac{G_T}{G_{TU}} < 1{,}1440 \\
+        \iff -0{,}55\text{ dB} &< \Delta G\text{ (dB)} < +0{,}58\text{ dB}.
+    \end{align*}
+
+    \item \textbf{Tính $G_0$, $G_{S\max}$, $G_{L\max}$ và $G_{TU\max}$.}
+    \begin{align*}
+        G_0 &= |S_{21}|^2 = 2{,}24^2 = 5{,}0176 \implies 7{,}00\text{ dB}, \\
+        G_{S\max} &= \frac{1}{1 - |S_{11}|^2} = \frac{1}{1 - 0{,}61^2} = 1{,}5926 \implies 2{,}02\text{ dB}, \\
+        G_{L\max} &= \frac{1}{1 - |S_{22}|^2} = \frac{1}{1 - 0{,}72^2} = 2{,}0764 \implies 3{,}17\text{ dB}, \\
+        G_{TU\max} &= G_0 \cdot G_{S\max} \cdot G_{L\max} = 16{,}5928 \implies 12{,}20\text{ dB}.
+    \end{align*}
+
+    \item \textbf{Chọn $\Gamma_L = S_{22}^*$, tìm vòng tròn đẳng $G_S$ và chọn $\Gamma_S$ gần tâm đồ thị Smith nhất.}
+    
+    Khi chọn $\Gamma_L = S_{22}^* = 0{,}72\angle 83^\circ$, ta có $G_L = G_{L\max} = 3{,}17\text{ dB}$.
+    Độ lợi ngõ vào $G_S$ cần thiết:
+    \begin{equation*}
+        G_S\text{ (dB)} = 11{,}00 - 7{,}00 - 3{,}17 = 0{,}82\text{ dB} \implies G_S = 1{,}2083.
+    \end{equation*}
+    Độ lợi chuẩn hóa $g_S$:
+    \begin{equation*}
+        g_S = \frac{G_S}{G_{S\max}} = \frac{1{,}2083}{1{,}5926} = 0{,}7587.
+    \end{equation*}
+    Tâm và bán kính vòng tròn đẳng $G_S$:
+    \begin{align*}
+        c_S &= \frac{g_S S_{11}^*}{1 - (1 - g_S)|S_{11}|^2} = \frac{0{,}7587 \times 0{,}61\angle 170^\circ}{1 - (1 - 0{,}7587) \times 0{,}61^2} = 0{,}5085\angle 170{,}00^\circ, \\
+        r_S &= \frac{\sqrt{1 - g_S}(1 - |S_{11}|^2)}{1 - (1 - g_S)|S_{11}|^2} = 0{,}3388.
+    \end{align*}
+    Điểm $\Gamma_S$ trên vòng tròn nằm gần gốc tọa độ nhất:
+    \begin{equation*}
+        \Gamma_S = (|c_S| - r_S)\angle \angle c_S = (0{,}5085 - 0{,}3388)\angle 170^\circ = 0{,}1696\angle 170{,}00^\circ.
+    \end{equation*}
+
+    \item \textbf{Kiểm tra lại độ lợi bằng công thức $G_T$ song hướng (có $S_{12}$).}
+    \begin{equation*}
+        \Gamma_{in} = S_{11} + \frac{S_{12}S_{21}\Gamma_L}{1 - S_{22}\Gamma_L} = 0{,}6660\angle -173{,}31^\circ.
+    \end{equation*}
+    Độ lợi $G_T$ song hướng:
+    \begin{equation*}
+        G_T = \frac{1 - |\Gamma_S|^2}{|1 - \Gamma_{in}\Gamma_S|^2} |S_{21}|^2 \frac{1 - |\Gamma_L|^2}{|1 - S_{22}\Gamma_L|^2} = 12{,}854 \implies 11{,}09\text{ dB}.
+    \end{equation*}
+    Sai lệch $+0{,}09\text{ dB}$ so với $11\text{ dB}$ thiết kế hoàn toàn nằm trong biên độ giới hạn $\pm 0{,}6\text{ dB}$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.8]
+    \smithgrid
+
+    \draw[gray!80, dashed] (0,0) -- (170:0.95);
+
+    \coordinate (cS) at (170:0.5085);
+    \coordinate (S11conj) at (170:0.61);
+    \coordinate (GS) at (170:0.1696);
+    \coordinate (GL) at (83:0.72);
+
+    \draw[blue!80!black, very thick, fill=blue!10, fill opacity=0.35] (cS) circle (0.3388);
+    \draw[blue!80!black, dashed, ->] (cS) -- ($(cS) + (80:0.3388)$) node[midway, right, font=\scriptsize] {$r_S=0{,}34$};
+
+    \fill[blue!80!black] (cS) circle (0.025) node[below, font=\scriptsize] {$c_S$};
+    \fill[purple!80!black] (S11conj) circle (0.025) node[left=2pt, font=\scriptsize] {$S_{11}^*$};
+    \fill[red!85!black] (GS) circle (0.03) node[below right, font=\scriptsize] {$\Gamma_S = 0{,}17\angle 170^\circ$};
+    \fill[green!50!black] (GL) circle (0.03) node[above right, font=\scriptsize] {$\Gamma_L = S_{22}^* = 0{,}72\angle 83^\circ$};
+
+    \node[blue!80!black, font=\scriptsize] at (-0.52, 0.56) {Vòng $G_S = 0{,}82\text{ dB}$};
+\end{tikzpicture}
+\caption{Đồ thị Smith biểu diễn vòng tròn đẳng độ lợi $G_S = 0{,}82\text{ dB}$, điểm $\Gamma_S$ gần tâm nhất và điểm $\Gamma_L = S_{22}^*$.}
+\end{figure}
+
+\newpage
+\subsection{Bài 4. Bộ khuếch đại tạp âm thấp và chuỗi thu}
+
+\paragraph{Đề bài:} Transistor HXTR6102 ở $2{,}5\text{ GHz}$:
+\begin{align*}
+S_{11} &= 0{,}570\angle -163^\circ, & S_{12} &= 0{,}042\angle 25^\circ, & S_{21} &= 2{,}646\angle 59^\circ, & S_{22} &= 0{,}760\angle -50^\circ, \\
+F_{\min} &= 1{,}8\text{ dB} = 1{,}5136, & R_n &= 13{,}8\ \Omega \ (r_n = 0{,}276), & \Gamma_{\text{opt}} &= 0{,}412\angle 104^\circ.
+\end{align*}
+
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item \textbf{Tính hệ số tạp âm $F$ khi $\Gamma_S = \Gamma_{MS} = 0{,}810\angle 178{,}1^\circ$ và khi $\Gamma_S = \Gamma_{\text{opt}}$; tính $Z_{\text{opt}}$.}
+    
+    Công thức hệ số tạp âm:
+    \begin{equation*}
+        F = F_{\min} + \frac{4r_n |\Gamma_S - \Gamma_{\text{opt}}|^2}{(1 - |\Gamma_S|^2)|1 + \Gamma_{\text{opt}}|^2}.
+    \end{equation*}
+    Với $|1 + \Gamma_{\text{opt}}|^2 = |1 + 0{,}412\angle 104^\circ|^2 = 0{,}9706$:
+    \begin{itemize}
+        \item Khi $\Gamma_S = \Gamma_{MS}$:
+        \begin{equation*}
+            F = 1{,}5136 + \frac{4 \times 0{,}276 \times |0{,}810\angle 178{,}1^\circ - 0{,}412\angle 104^\circ|^2}{(1 - 0{,}810^2) \times 0{,}9706} = 3{,}6407 \implies 5{,}61\text{ dB}.
+        \end{equation*}
+        \item Khi $\Gamma_S = \Gamma_{\text{opt}}$: $F = F_{\min} = 1{,}80\text{ dB}$.
+        \item Trở kháng nguồn tối ưu $Z_{\text{opt}}$:
+        \begin{equation*}
+            Z_{\text{opt}} = Z_0 \frac{1 + \Gamma_{\text{opt}}}{1 - \Gamma_{\text{opt}}} = 50 \times \frac{1 + 0{,}412\angle 104^\circ}{1 - 0{,}412\angle 104^\circ} = 30{,}32 + j29{,}20\ \Omega.
+        \end{equation*}
+    \end{itemize}
+
+    \item \textbf{Tìm tâm và bán kính vòng tròn tạp âm $F = 2\text{ dB}$.}
+    
+    Với $F = 2\text{ dB} = 1{,}5849$:
+    \begin{align*}
+        N &= \frac{F - F_{\min}}{4r_n} |1 + \Gamma_{\text{opt}}|^2 = \frac{1{,}5849 - 1{,}5136}{4 \times 0{,}276} \times 0{,}9706 = 0{,}0627, \\
+        C_F &= \frac{\Gamma_{\text{opt}}}{N + 1} = \frac{0{,}412\angle 104^\circ}{1{,}0627} = 0{,}3877\angle 104{,}00^\circ, \\
+        R_F &= \frac{\sqrt{N(N + 1 - |\Gamma_{\text{opt}}|^2)}}{N + 1} = 0{,}2227.
+    \end{align*}
+
+    \item \textbf{Trên vòng tròn $F = 2\text{ dB}$, chọn $\Gamma_S$ cho độ lợi ngõ vào $G_S$ lớn nhất.}
+    
+    Độ lợi $G_S = \frac{1 - |\Gamma_S|^2}{|1 - S_{11}\Gamma_S|^2}$ đạt cực đại theo hướng về điểm $S_{11}^* = 0{,}570\angle 163^\circ$.
+    \begin{itemize}
+        \item Phương pháp hình học (giao điểm của đoạn nối $C_F \to S_{11}^*$ với vòng tròn $F = 2\text{ dB}$):
+        \begin{equation*}
+            \Gamma_S = C_F + R_F \frac{S_{11}^* - C_F}{|S_{11}^* - C_F|} = 0{,}4089\angle 136{,}32^\circ \implies G_S = 1{,}3057 \ (1{,}16\text{ dB}).
+        \end{equation*}
+        \item Tối ưu giải tích chính xác (tiếp điểm với họ vòng tròn đẳng $G_S$):
+        \begin{equation*}
+            \Gamma_S = 0{,}3947\angle 137{,}05^\circ \implies G_S = 1{,}3068 \ (1{,}16\text{ dB}).
+        \end{equation*}
+    \end{itemize}
+
+    \item \textbf{Tính hệ số tạp âm và độ lợi của chuỗi thu (LNA + Mixer + IF).}
+    
+    Các tầng: LNA ($G_1 = 15\text{ dB} = 31{,}62, F_1 = 2\text{ dB} = 1{,}585$), Mixer ($G_2 = -6\text{ dB} = 0{,}251, F_2 = 9\text{ dB} = 7{,}943$), IF ($G_3 = 20\text{ dB} = 100, F_3 = 4\text{ dB} = 2{,}512$).
+    \begin{itemize}
+        \item \textbf{Khi chưa có cáp:}
+        \begin{align*}
+            G_{\text{cas}} &= 15 - 6 + 20 = 29\text{ dB} \ (794{,}33\text{ lần}), \\
+            F_{\text{cas}} &= F_1 + \frac{F_2 - 1}{G_1} + \frac{F_3 - 1}{G_1 G_2} = 1{,}5849 + 0{,}2196 + 0{,}1903 = 1{,}9948 \implies 3{,}00\text{ dB}.
+        \end{align*}
+        \item \textbf{Khi có đoạn cáp suy hao $2\text{ dB}$ ($L_c = 1{,}5849, F_c = 2\text{ dB}$) đặt trước LNA:}
+        \begin{align*}
+            G'_{\text{cas}} &= 29\text{ dB} - 2\text{ dB} = 27\text{ dB}, \\
+            F'_{\text{cas}} &= L_c \cdot F_{\text{cas}} = 1{,}5849 \times 1{,}9948 = 3{,}1615 \implies 5{,}00\text{ dB}.
+        \end{align*}
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.8]
+    \smithgrid
+
+    \coordinate (Gopt) at (104:0.412);
+    \coordinate (CF) at (104:0.3877);
+    \coordinate (S11conj) at (163:0.570);
+    \coordinate (GMS) at (178.1:0.810);
+    \coordinate (GSopt) at (136.32:0.4089);
+    \coordinate (cS4) at (163:0.5228);
+
+    \draw[blue!75!black, dashed, thick] (cS4) circle (0.2414);
+    \draw[red!80!black, very thick, fill=red!10, fill opacity=0.35] (CF) circle (0.2227);
+    \draw[gray!90!black, dotted, thick] (CF) -- (S11conj);
+
+    \fill[orange!85!black] (Gopt) circle (0.025) node[above right, font=\scriptsize] {$\Gamma_{\text{opt}}$};
+    \fill[red!80!black] (CF) circle (0.022) node[below right, font=\scriptsize] {$C_F$};
+    \fill[blue!80!black] (S11conj) circle (0.025) node[below left, font=\scriptsize] {$S_{11}^*$};
+    \fill[purple!80!black] (GMS) circle (0.028) node[below left, font=\scriptsize] {$\Gamma_{MS} (F=5{,}61\text{ dB})$};
+    \fill[green!50!black] (GSopt) circle (0.032) node[above left=1pt, font=\scriptsize] {$\Gamma_S (0{,}40\angle 137^\circ)$};
+
+    \node[red!80!black, font=\scriptsize] at (0.22, 0.68) {Vòng $F = 2\text{ dB}$};
+    \node[blue!75!black, font=\scriptsize] at (-0.65, -0.18) {Vòng $G_S = 1{,}16\text{ dB}$};
+\end{tikzpicture}
+\caption{Đồ thị Smith minh họa vòng tròn tạp âm $F = 2\text{ dB}$, vòng tròn đẳng độ lợi tiếp xúc $G_S = 1{,}16\text{ dB}$, điểm $\Gamma_{\text{opt}}$ và điểm chọn $\Gamma_S$.}
+\end{figure}
+
+\newpage
+\subsection{Bài 5. Phối hợp trở kháng đồng thời ngõ vào -- ngõ ra bằng mạng L}
+
+\paragraph{Đề bài:} BJT ở $2\text{ GHz}$ ($Z_0 = 50\ \Omega$):
+\begin{align*}
+S_{11} &= 0{,}55\angle -150^\circ, & S_{12} &= 0{,}04\angle 20^\circ, \\
+S_{21} &= 3{,}20\angle 70^\circ, & S_{22} &= 0{,}45\angle -45^\circ.
+\end{align*}
+
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item \textbf{Kiểm tra ổn định ($K, |\Delta|, \mu$).}
+    \begin{align*}
+        \Delta &= S_{11}S_{22} - S_{12}S_{21} = 0{,}2475\angle -165{,}03^\circ \implies |\Delta| = 0{,}2475 < 1, \\
+        K &= \frac{1 - |S_{11}|^2 - |S_{22}|^2 + |\Delta|^2}{2|S_{12}S_{21}|} 
+          = \frac{1 - 0{,}55^2 - 0{,}45^2 + 0{,}2475^2}{2 \times 0{,}128} = 2{,}1728 > 1, \\
+        \mu &= \frac{1 - |S_{11}|^2}{|S_{22} - \Delta S_{11}^*| + |S_{12}S_{21}|} = 1{,}4936 > 1.
+    \end{align*}
+    Transistor \textbf{ổn định vô điều kiện}.
+
+    \item \textbf{Tính $\Gamma_{MS}, \Gamma_{ML}$ và kiểm tra điều kiện $\Gamma_{in} = \Gamma_{MS}^*, \Gamma_{out} = \Gamma_{ML}^*$.}
+    \begin{align*}
+        B_1 &= 1{,}0388, & C_1 &= 0{,}4569\angle -156{,}99^\circ \implies \Gamma_{MS} = 0{,}5963\angle 156{,}99^\circ, \\
+        B_2 &= 0{,}8388, & C_2 &= 0{,}3390\angle -56{,}57^\circ \implies \Gamma_{ML} = 0{,}5088\angle 56{,}57^\circ.
+    \end{align*}
+    Kiểm tra:
+    \begin{align*}
+        \Gamma_{in} &= S_{11} + \frac{S_{12}S_{21}\Gamma_{ML}}{1 - S_{22}\Gamma_{ML}} = 0{,}5963\angle -156{,}99^\circ = \Gamma_{MS}^* \quad (\text{thỏa mãn}), \\
+        \Gamma_{out} &= S_{22} + \frac{S_{12}S_{21}\Gamma_{MS}}{1 - S_{11}\Gamma_{MS}} = 0{,}5088\angle -56{,}57^\circ = \Gamma_{ML}^* \quad (\text{thỏa mãn}).
+    \end{align*}
+
+    \item \textbf{Tính $G_{T\max}$; so sánh với $|S_{21}|^2$ và với MSG.}
+    \begin{align*}
+        G_{T\max} &= \mathrm{MAG} = \frac{|S_{21}|}{|S_{12}|} \left(K - \sqrt{K^2 - 1}\right) = 19{,}5034 \implies 12{,}90\text{ dB}, \\
+        |S_{21}|^2 &= 3{,}20^2 = 10{,}24 \implies 10{,}10\text{ dB}, \\
+        \mathrm{MSG} &= \frac{|S_{21}|}{|S_{12}|} = \frac{3{,}20}{0{,}04} = 80 \implies 19{,}03\text{ dB}.
+    \end{align*}
+
+    \item \textbf{Tính $Z_S, Z_L$ và thiết kế mạng phối hợp hình L ở $f = 2\text{ GHz}$ ($\omega = 4\pi \times 10^9\text{ rad/s}$).}
+    
+    Trở kháng transistor cần nhìn thấy:
+    \begin{align*}
+        Z_S &= Z_0 \frac{1 + \Gamma_{MS}}{1 - \Gamma_{MS}} = 13{,}13 + j9{,}50\ \Omega \quad (z_S = 0{,}2627 + j0{,}1900), \\
+        Z_L &= Z_0 \frac{1 + \Gamma_{ML}}{1 - \Gamma_{ML}} = 53{,}07 + j60{,}81\ \Omega \quad (z_L = 1{,}0614 + j1{,}2161).
+    \end{align*}
+
+    \begin{itemize}
+        \item \textbf{Mạng phối hợp ngõ vào ($Z_S = 13{,}13 + j9{,}50\ \Omega$):} Vì $\mathrm{Re}(Z_S) < Z_0$ ($\Gamma_{MS}$ nằm ngoài đường tròn $r=1$), cấu trúc gồm phần tử song song $jB$ ở phía nguồn $50\ \Omega$ (đi dọc theo vòng tròn dẫn nạp $g=1$) và phần tử nối tiếp $jX$ ở phía transistor (đi dọc theo vòng tròn trở kháng $r = r_S = 0{,}2627$):
+        \begin{equation*}
+            B = \pm \frac{1}{Z_0}\sqrt{\frac{Z_0}{R_S} - 1} = \pm 33{,}51\text{ mS}, \quad X = X_S + R_S B Z_0.
+        \end{equation*}
+        \begin{itemize}
+            \item \textbf{Nghiệm 1} ($B = +33{,}51\text{ mS}, X = +31{,}50\ \Omega$):
+            \begin{align*}
+                \text{Song song (phía $50\ \Omega$):} \quad C_p &= \frac{B}{\omega} = \mathbf{2{,}666\text{ pF}}, \\
+                \text{Nối tiếp (phía transistor):} \quad L_s &= \frac{X}{\omega} = \mathbf{2{,}507\text{ nH}}.
+            \end{align*}
+            \item \textbf{Nghiệm 2} ($B = -33{,}51\text{ mS}, X = -12{,}51\ \Omega$):
+            \begin{align*}
+                \text{Song song (phía $50\ \Omega$):} \quad L_p &= \frac{-1}{\omega B} = \mathbf{2{,}375\text{ nH}}, \\
+                \text{Nối tiếp (phía transistor):} \quad C_s &= \frac{-1}{\omega X} = \mathbf{6{,}364\text{ pF}}.
+            \end{align*}
+        \end{itemize}
+
+        \item \textbf{Mạng phối hợp ngõ ra ($Z_L = 53{,}07 + j60{,}81\ \Omega$):} Vì $\mathrm{Re}(Z_L) > Z_0$ ($\Gamma_{ML}$ nằm trong đường tròn $r=1$, ngoài đường tròn $g=1$), cấu trúc gồm phần tử nối tiếp $jX$ ở phía tải $50\ \Omega$ (đi dọc theo vòng tròn $r=1$) và phần tử song song $jB$ ở phía transistor (đi dọc theo vòng tròn dẫn nạp $g = g_L = 0{,}4074$):
+        \begin{equation*}
+            X = \pm \sqrt{\frac{Z_0}{G_L} - Z_0^2} = \pm 60{,}31\ \Omega, \quad B = B_L + \frac{X G_L}{Z_0}.
+        \end{equation*}
+        \begin{itemize}
+            \item \textbf{Nghiệm 1} ($X = +60{,}31\ \Omega, B = +0{,}492\text{ mS}$):
+            \begin{align*}
+                \text{Nối tiếp (phía $50\ \Omega$):} \quad L_s &= \frac{X}{\omega} = \mathbf{4{,}799\text{ nH}}, \\
+                \text{Song song (phía transistor):} \quad C_p &= \frac{B}{\omega} = \mathbf{0{,}039\text{ pF}}.
+            \end{align*}
+            \item \textbf{Nghiệm 2} ($X = -60{,}31\ \Omega, B = -19{,}162\text{ mS}$):
+            \begin{align*}
+                \text{Nối tiếp (phía $50\ \Omega$):} \quad C_s &= \frac{-1}{\omega X} = \mathbf{1{,}320\text{ pF}}, \\
+                \text{Song song (phía transistor):} \quad L_p &= \frac{-1}{\omega B} = \mathbf{4{,}153\text{ nH}}.
+            \end{align*}
+        \end{itemize}
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.7]
+    \smithgrid
+    \smithadmittanceone
+
+    \draw[blue!70!black, thick] (0.5,0) circle (0.5);
+    \node[blue!70!black, font=\scriptsize] at (0.62, -0.15) {Vòng $r=1$};
+    \node[teal!70!black, font=\scriptsize] at (-0.62, -0.15) {Vòng $g=1$};
+
+    \coordinate (GMS) at (156.99:0.5963);
+    \coordinate (GML) at (56.57:0.5088);
+    \coordinate (A1) at (-0.5835, -0.4918);
+    \coordinate (A2) at (-0.5835, 0.4918);
+    \coordinate (B1) at (0.2665, 0.4418);
+    \coordinate (B2) at (0.2665, -0.4418);
+
+    \fill[red!85!black] (GMS) circle (0.03) node[above left, font=\scriptsize] {$\Gamma_{MS} (r_S < 1)$};
+    \fill[purple!85!black] (GML) circle (0.03) node[above right, font=\scriptsize] {$\Gamma_{ML} (r_L > 1)$};
+    \fill[teal!80!black] (A1) circle (0.022) node[below left, font=\tiny] {$A_1 (B>0)$};
+    \fill[teal!80!black] (A2) circle (0.022) node[above left, font=\tiny] {$A_2 (B<0)$};
+    \fill[blue!80!black] (B1) circle (0.022) node[above left, font=\tiny] {$B_1 (X>0)$};
+    \fill[blue!80!black] (B2) circle (0.022) node[below right, font=\tiny] {$B_2 (X<0)$};
+\end{tikzpicture}
+\caption{Đồ thị Smith biểu diễn vị trí của $\Gamma_{MS}$ và $\Gamma_{ML}$ cùng các điểm trung gian $A_1, A_2$ (trên vòng $g=1$) và $B_1, B_2$ (trên vòng $r=1$).}
+\end{figure}

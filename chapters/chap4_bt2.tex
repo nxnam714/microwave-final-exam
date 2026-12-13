@@ -1,0 +1,526 @@
+\section{Chương 4 -- Bài tập 2: Thiết kế LNA thực tế (FR-4, RO4350B và SiGe BiCMOS)}
+
+\subsection{Bài 1. LNA $2{,}4\text{ GHz}$ trên PCB FR-4: tạp âm cực tiểu và phối hợp bằng dây chêm}
+
+\paragraph{Đề bài:} pHEMT GaAs đóng vỏ SOT-343 trên PCB FR-4 dày $0{,}8\text{ mm}$ ở $f = 2{,}4\text{ GHz}$ ($Z_0 = 50\ \Omega$, đường vi dải $50\ \Omega$ có $\varepsilon_{\text{eff}} = 3{,}30$), phân cực $V_{DS} = 3\text{ V}, I_D = 20\text{ mA}$:
+\begin{align*}
+S_{11} &= 0{,}60\angle -120^\circ, & S_{12} &= 0{,}06\angle 40^\circ, \\
+S_{21} &= 4{,}20\angle 95^\circ, & S_{22} &= 0{,}30\angle -90^\circ, \\
+F_{\min} &= 0{,}45\text{ dB} = 1{,}1092, & \Gamma_{\text{opt}} &= 0{,}30\angle 55^\circ, \quad R_n = 4\ \Omega \ (r_n = 0{,}08).
+\end{align*}
+
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item \textbf{Kiểm tra ổn định ($\Delta, K, \mu$).}
+
+    Định thức ma trận $S$:
+    \begin{align*}
+        \Delta &= S_{11}S_{22} - S_{12}S_{21} \\
+               &= (0{,}60\angle -120^\circ)(0{,}30\angle -90^\circ) - (0{,}06\angle 40^\circ)(4{,}20\angle 95^\circ) \\
+               &= 0{,}18\angle 150^\circ - 0{,}252\angle 135^\circ = 0{,}0223 - j0{,}0882 = 0{,}0910\angle -75{,}81^\circ.
+    \end{align*}
+    Suy ra $|\Delta| = 0{,}0910 < 1$.
+
+    Hệ số ổn định Rollett $K$:
+    \begin{equation*}
+        K = \frac{1 - |S_{11}|^2 - |S_{22}|^2 + |\Delta|^2}{2|S_{12}S_{21}|}
+          = \frac{1 - 0{,}60^2 - 0{,}30^2 + 0{,}0910^2}{2 \times 0{,}252}
+          = \frac{0{,}5583}{0{,}5040} = 1{,}1077 > 1.
+    \end{equation*}
+
+    Thông số ổn định $\mu$ (Edwards -- Sinsky):
+    \begin{align*}
+        \mu &= \frac{1 - |S_{11}|^2}{|S_{22} - \Delta S_{11}^*| + |S_{12}S_{21}|} \\
+            &= \frac{1 - 0{,}60^2}{|0{,}30\angle -90^\circ - (0{,}0910\angle -75{,}81^\circ)(0{,}60\angle 120^\circ)| + 0{,}252} \\
+            &= \frac{0{,}64}{0{,}3403 + 0{,}252} = 1{,}0805 > 1.
+    \end{align*}
+    \textbf{Kết luận:} Vì $K > 1$ và $|\Delta| < 1$ (hoặc $\mu > 1$), transistor \textbf{ổn định vô điều kiện} tại $2{,}4\text{ GHz}$.
+
+    \item \textbf{Chọn $\Gamma_S = \Gamma_{\text{opt}}$ để có tạp âm nhỏ nhất. Tính $\Gamma_{\text{out}}$, chọn $\Gamma_L = \Gamma_{\text{out}}^*$ và tính $F, G_T$.}
+
+    Với $\Gamma_S = \Gamma_{\text{opt}} = 0{,}30\angle 55^\circ$, hệ số phản xạ ngõ ra của transistor là:
+    \begin{align*}
+        \Gamma_{\text{out}} &= S_{22} + \frac{S_{12}S_{21}\Gamma_S}{1 - S_{11}\Gamma_S} \\
+                            &= 0{,}30\angle -90^\circ + \frac{(0{,}252\angle 135^\circ)(0{,}30\angle 55^\circ)}{1 - (0{,}60\angle -120^\circ)(0{,}30\angle 55^\circ)} \\
+                            &= -0{,}0806 - j0{,}3000 = \mathbf{0{,}3106\angle -105{,}04^\circ}.
+    \end{align*}
+    Chọn phối hợp liên hợp tại ngõ ra:
+    \begin{equation*}
+        \Gamma_L = \Gamma_{\text{out}}^* = -0{,}0806 + j0{,}3000 = \mathbf{0{,}3106\angle 105{,}04^\circ}.
+    \end{equation*}
+    \begin{itemize}
+        \item \textbf{Hệ số tạp âm:} Do $\Gamma_S = \Gamma_{\text{opt}}$, bộ khuếch đại đạt tạp âm cực tiểu:
+        \begin{equation*}
+            F = F_{\min} = \mathbf{0{,}45\text{ dB}} \quad (1{,}1092\text{ lần}).
+        \end{equation*}
+        \item \textbf{Độ lợi truyền đạt $G_T$:} Vì $\Gamma_L = \Gamma_{\text{out}}^*$, độ lợi truyền đạt đúng bằng độ lợi khả dụng tại $\Gamma_S = \Gamma_{\text{opt}}$:
+        \begin{align*}
+            G_T = G_A(\Gamma_{\text{opt}}) &= \frac{1 - |\Gamma_S|^2}{|1 - S_{11}\Gamma_S|^2} |S_{21}|^2 \frac{1}{1 - |\Gamma_{\text{out}}|^2} \\
+                                           &= \frac{1 - 0{,}30^2}{|1 - 0{,}18\angle -65^\circ|^2} \times 4{,}20^2 \times \frac{1}{1 - 0{,}3106^2} \\
+                                           &= 20{,}1834 \implies \mathbf{13{,}05\text{ dB}}.
+        \end{align*}
+    \end{itemize}
+
+    \item \textbf{Tính $\Gamma_{\text{in}}$, $|\Gamma_a|$, suy ra VSWR ngõ vào; so sánh với phối hợp liên hợp đồng thời ($\Gamma_{MS}, G_{T\max}, F$) và nhận xét.}
+
+    \begin{itemize}
+        \item \textbf{Hệ số phản xạ ngõ vào và VSWR ngõ vào:}
+        \begin{align*}
+            \Gamma_{\text{in}} &= S_{11} + \frac{S_{12}S_{21}\Gamma_L}{1 - S_{22}\Gamma_L} \\
+                               &= 0{,}60\angle -120^\circ + \frac{(0{,}252\angle 135^\circ)(0{,}3106\angle 105{,}04^\circ)}{1 - (0{,}30\angle -90^\circ)(0{,}3106\angle 105{,}04^\circ)} \\
+                               &= -0{,}3410 - j0{,}5952 = \mathbf{0{,}6860\angle -119{,}80^\circ}.
+        \end{align*}
+        Với mạng phối hợp ngõ vào không tổn hao biến nguồn $50\ \Omega$ thành $\Gamma_S$, biên độ hệ số phản xạ nhìn từ nguồn $50\ \Omega$ vào ngõ vào LNA là:
+        \begin{align*}
+            |\Gamma_a| &= \left|\frac{\Gamma_{\text{in}} - \Gamma_S^*}{1 - \Gamma_{\text{in}}\Gamma_S}\right|
+                        = \left|\frac{0{,}6860\angle -119{,}80^\circ - 0{,}30\angle -55^\circ}{1 - (0{,}6860\angle -119{,}80^\circ)(0{,}30\angle 55^\circ)}\right| \\
+                       &= \mathbf{0{,}6666} \quad (\text{RL}_{\text{in}} = 3{,}52\text{ dB}).
+        \end{align*}
+        Tỷ số sóng đứng điện áp ngõ vào:
+        \begin{equation*}
+            \mathrm{VSWR}_{\text{in}} = \frac{1 + |\Gamma_a|}{1 - |\Gamma_a|} = \frac{1 + 0{,}6666}{1 - 0{,}6666} = \mathbf{5{,}00} \quad (4{,}999).
+        \end{equation*}
+
+        \item \textbf{Trường hợp phối hợp liên hợp đồng thời:}
+        \begin{align*}
+            B_1 &= 1 + |S_{11}|^2 - |S_{22}|^2 - |\Delta|^2 = 1{,}2617, \\
+            C_1 &= S_{11} - \Delta S_{22}^* = 0{,}6193\angle -121{,}81^\circ, \\
+            \Gamma_{MS} &= \frac{B_1 - \sqrt{B_1^2 - 4|C_1|^2}}{2C_1} = \mathbf{0{,}8248\angle 121{,}81^\circ} \quad (\text{kèm } \Gamma_{ML} = 0{,}7076\angle 96{,}60^\circ).
+        \end{align*}
+        Độ lợi truyền đạt cực đại và hệ số tạp âm tương ứng (với $|1 + \Gamma_{\text{opt}}|^2 = |1 + 0{,}30\angle 55^\circ|^2 = 1{,}4341$):
+        \begin{align*}
+            G_{T\max} &= \frac{|S_{21}|}{|S_{12}|}\left(K - \sqrt{K^2 - 1}\right)
+                       = \frac{4{,}20}{0{,}06}\left(1{,}1077 - \sqrt{1{,}1077^2 - 1}\right) \\
+                      &= 44{,}1889 \implies \mathbf{16{,}45\text{ dB}}, \\
+            F(\Gamma_{MS}) &= F_{\min} + \frac{4r_n |\Gamma_{MS} - \Gamma_{\text{opt}}|^2}{(1 - |\Gamma_{MS}|^2)|1 + \Gamma_{\text{opt}}|^2} \\
+                           &= 1{,}1092 + \frac{4 \times 0{,}08 \times |0{,}8248\angle 121{,}81^\circ - 0{,}30\angle 55^\circ|^2}{(1 - 0{,}8248^2) \times 1{,}4341} \\
+                           &= 1{,}5107 \implies \mathbf{1{,}79\text{ dB}}.
+        \end{align*}
+
+        \item \textbf{Nhận xét:}
+        \begin{center}
+        \small
+        \begin{tabular}{lcccc}
+            \toprule
+            \textbf{Phương án thiết kế} & $\Gamma_S$ & $F$ (dB) & $G_T$ (dB) & $\mathrm{VSWR}_{\text{in}}$ \\
+            \midrule
+            Tạp âm cực tiểu ($\Gamma_S = \Gamma_{\text{opt}}$) & $0{,}300\angle 55{,}0^\circ$ & $0{,}45$ & $13{,}05$ & $5{,}00$ \\
+            Phối hợp đồng thời ($\Gamma_S = \Gamma_{MS}$) & $0{,}825\angle 121{,}8^\circ$ & $1{,}79$ & $16{,}45$ & $1{,}00$ \\
+            \bottomrule
+        \end{tabular}
+        \end{center}
+        Thiết kế tạp âm cực tiểu giúp cải thiện hệ số tạp âm tới $1{,}34\text{ dB}$ ($0{,}45\text{ dB}$ so với $1{,}79\text{ dB}$), nhưng phải đánh đổi bằng độ lợi giảm $3{,}40\text{ dB}$ và phản xạ ngõ vào lớn ($\mathrm{VSWR}_{\text{in}} = 5{,}00$, $\text{RL}_{\text{in}} = 3{,}52\text{ dB}$) do $\Gamma_{\text{opt}}$ nằm xa $\Gamma_{\text{in}}^* = 0{,}6860\angle 119{,}80^\circ$. Trong máy thu thực tế, nếu bộ lọc trước LNA (như SAW/BAW filter) yêu cầu $\mathrm{VSWR}_{\text{in}} < 2$, ta thường dùng thêm điện cảm suy biến cực nguồn (source degeneration) hoặc chọn $\Gamma_S$ dung hòa giữa vòng tròn tạp âm và độ lợi.
+    \end{itemize}
+
+    \item \textbf{Thiết kế mạng phối hợp ngõ vào gồm đoạn vi dải $50\ \Omega$ dài $d$ nối vào cực cổng và dây chêm hở mạch $50\ \Omega$ dài $l$ mắc song song phía nguồn $50\ \Omega$.}
+
+    Nhìn từ cực cổng về phía nguồn, tại nút ghép song song giữa nguồn $50\ \Omega$ ($g = 1$) và dây chêm hở mạch dẫn nạp chuẩn hóa $jb = j\tan(\beta l)$, dẫn nạp tổng là $y_J = 1 + jb$, ứng với hệ số phản xạ:
+    \begin{equation*}
+        \Gamma_J = \frac{1 - y_J}{1 + y_J} = \frac{-jb}{2 + jb}.
+    \end{equation*}
+    Đoạn đường truyền $50\ \Omega$ dài $d$ không tổn hao chỉ làm dịch pha $\Gamma_S = \Gamma_J e^{-j2\beta d}$, nên $|\Gamma_J| = |\Gamma_S| = |\Gamma_{\text{opt}}| = 0{,}30$:
+    \begin{equation*}
+        \frac{|b|}{\sqrt{4 + b^2}} = |\Gamma_{\text{opt}}| \implies b = \pm \frac{2|\Gamma_{\text{opt}}|}{\sqrt{1 - |\Gamma_{\text{opt}}|^2}} = \pm \frac{2 \times 0{,}30}{\sqrt{1 - 0{,}30^2}} = \pm 0{,}6290.
+    \end{equation*}
+    Chiều dài điện của đoạn truyền dẫn và dây chêm hở mạch:
+    \begin{equation*}
+        \frac{d}{\lambda_g} = \frac{\angle\Gamma_J - \angle\Gamma_{\text{opt}}}{720^\circ} \pmod{0{,}5}, \qquad
+        \frac{l}{\lambda_g} = \frac{\arctan(b)}{2\pi} \pmod{0{,}5}.
+    \end{equation*}
+    Bước sóng dẫn sóng trên vi dải FR-4 tại $f = 2{,}4\text{ GHz}$ (lấy $c = 3 \times 10^8\text{ m/s}$):
+    \begin{equation*}
+        \lambda_0 = \frac{c}{f} = \frac{3 \times 10^8}{2{,}4 \times 10^9} = 125\text{ mm} \implies \lambda_g = \frac{\lambda_0}{\sqrt{\varepsilon_{\text{eff}}}} = \frac{125}{\sqrt{3{,}30}} = 68{,}81\text{ mm}.
+    \end{equation*}
+    \begin{itemize}
+        \item \textbf{Nghiệm 1 ($b = +0{,}6290$):} $\Gamma_{J1} = 0{,}30\angle -107{,}46^\circ$:
+        \begin{align*}
+            d_1 &= \frac{-107{,}46^\circ - 55^\circ + 360^\circ}{720^\circ}\lambda_g = \mathbf{0{,}2744\lambda_g} = \mathbf{18{,}88\text{ mm}}, \\
+            l_1 &= \frac{\arctan(0{,}6290)}{2\pi}\lambda_g = \mathbf{0{,}0894\lambda_g} = \mathbf{6{,}15\text{ mm}} \quad (\text{tổng } d_1 + l_1 = 25{,}03\text{ mm}).
+        \end{align*}
+        \item \textbf{Nghiệm 2 ($b = -0{,}6290$):} $\Gamma_{J2} = 0{,}30\angle +107{,}46^\circ$:
+        \begin{align*}
+            d_2 &= \frac{107{,}46^\circ - 55^\circ}{720^\circ}\lambda_g = \mathbf{0{,}0729\lambda_g} = \mathbf{5{,}01\text{ mm}}, \\
+            l_2 &= \frac{\pi - \arctan(0{,}6290)}{2\pi}\lambda_g = \mathbf{0{,}4106\lambda_g} = \mathbf{28{,}26\text{ mm}} \quad (\text{tổng } d_2 + l_2 = 33{,}27\text{ mm}).
+        \end{align*}
+    \end{itemize}
+    \textbf{Lựa chọn:} Chọn \textbf{Nghiệm 1} ($d_1 = 18{,}88\text{ mm}, l_1 = 6{,}15\text{ mm}$) vì gọn hơn: tổng chiều dài đường vi dải nhỏ hơn ($25{,}03\text{ mm}$ so với $33{,}27\text{ mm}$), đặc biệt dây chêm rẽ nhánh chỉ dài $6{,}15\text{ mm}$ thay vì $28{,}26\text{ mm}$ (gần $\lambda_g/2$), giúp tiết kiệm diện tích chiều ngang PCB, giảm suy hao điện môi trên nền FR-4 (vốn có $\tan\delta$ lớn, làm tăng $F$ nếu đường truyền dài) và hạn chế bức xạ ký sinh tại đầu hở.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.25]
+    \smithgrid
+    \coordinate (Gopt) at (55:0.30);
+    \coordinate (GinC) at (119.80:0.6860);
+    \coordinate (GMS) at (121.81:0.8248);
+    \coordinate (GL) at (105.04:0.3106);
+
+    \draw[gray!80, dotted, thick] (Gopt) -- (GinC);
+    \fill[red!85!black] (Gopt) circle (0.03) node[right=2pt, font=\scriptsize] {$\Gamma_S = \Gamma_{\text{opt}}$};
+    \fill[blue!80!black] (GinC) circle (0.028) node[below left, font=\scriptsize] {$\Gamma_{\text{in}}^*$};
+    \fill[purple!85!black] (GMS) circle (0.028) node[above left, font=\scriptsize] {$\Gamma_{MS}$};
+    \fill[green!50!black] (GL) circle (0.028) node[above, font=\scriptsize] {$\Gamma_L$};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(a) Các điểm phản xạ ở $2{,}4\text{ GHz}$};
+\end{tikzpicture}
+\hspace{0.4cm}
+\begin{tikzpicture}[scale=2.25]
+    \smithgrid
+    \smithadmittanceone
+    \draw[blue!60, dashed] (0,0) circle (0.30);
+    \draw[red!80!black, thick, ->] (-107.46:0.30) arc (-107.46:-305.0:0.30);
+    \fill[blue!80!black] (55:0.30) circle (0.03) node[above right, font=\scriptsize] {$\Gamma_{\text{opt}}$};
+    \fill[red!80!black] (-107.46:0.30) circle (0.03) node[below=2pt, font=\scriptsize] {$\Gamma_{J1} (b>0)$};
+    \fill[purple!80!black] (107.46:0.30) circle (0.03) node[above=2pt, font=\scriptsize] {$\Gamma_{J2} (b<0)$};
+    \node[teal!70!black, font=\scriptsize] at (-0.66, -0.18) {$g=1$};
+    \node[red!80!black, font=\tiny] at (-0.43, 0.08) {$2\beta d_1$};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(b) Phối hợp dây chêm ($\Gamma_S = \Gamma_{\text{opt}}$)};
+\end{tikzpicture}
+\caption{Đồ thị Smith cho Bài 1: (a) So sánh điểm $\Gamma_{\text{opt}}$ với $\Gamma_{\text{in}}^*$ và $\Gamma_{MS}$; (b) Quỹ đạo phối hợp trở kháng ngõ vào bằng dây chêm hở mạch song song (Nghiệm 1).}
+\end{figure}
+
+\newpage
+\subsection{Bài 2. LNA $5{,}8\text{ GHz}$ trên PCB RO4350B: đánh đổi tạp âm -- độ lợi}
+
+\paragraph{Đề bài:} pHEMT trên tấm Rogers RO4350B ở $f = 5{,}8\text{ GHz}$ ($Z_0 = 50\ \Omega$), phân cực $V_{DS} = 2\text{ V}, I_D = 15\text{ mA}$, các mạng phối hợp dùng tụ và cuộn cảm SMD cỡ 0402:
+\begin{align*}
+S_{11} &= 0{,}55\angle -155^\circ, & S_{12} &= 0{,}08\angle 20^\circ, \\
+S_{21} &= 2{,}90\angle 60^\circ, & S_{22} &= 0{,}25\angle -120^\circ, \\
+F_{\min} &= 0{,}70\text{ dB} = 1{,}1749, & \Gamma_{\text{opt}} &= 0{,}45\angle 110^\circ, \quad R_n = 6\ \Omega \ (r_n = 0{,}12).
+\end{align*}
+Yêu cầu thiết kế: hệ số tạp âm của transistor $F \le 1{,}0\text{ dB}$, độ lợi càng lớn càng tốt.
+
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item \textbf{Kiểm tra ổn định và tính $Z_{\text{opt}}$.}
+    \begin{align*}
+        \Delta &= S_{11}S_{22} - S_{12}S_{21} = 0{,}1375\angle 85^\circ - 0{,}2320\angle 80^\circ \\
+               &= -0{,}0283 - j0{,}0915 = 0{,}0958\angle -107{,}19^\circ, \\
+        |\Delta| &= 0{,}0958 < 1, \\
+        K &= \frac{1 - |S_{11}|^2 - |S_{22}|^2 + |\Delta|^2}{2|S_{12}S_{21}|}
+          = \frac{1 - 0{,}55^2 - 0{,}25^2 + 0{,}0958^2}{2 \times 0{,}2320} = 1{,}3883 > 1, \\
+        \mu &= \frac{1 - |S_{11}|^2}{|S_{22} - \Delta S_{11}^*| + |S_{12}S_{21}|} = 1{,}3069 > 1.
+    \end{align*}
+    Do đó, transistor \textbf{ổn định vô điều kiện} tại $5{,}8\text{ GHz}$.
+
+    Trở kháng nguồn tối ưu cho tạp âm cực tiểu:
+    \begin{equation*}
+        Z_{\text{opt}} = Z_0 \frac{1 + \Gamma_{\text{opt}}}{1 - \Gamma_{\text{opt}}} = 50 \times \frac{1 + 0{,}45\angle 110^\circ}{1 - 0{,}45\angle 110^\circ} = \mathbf{26{,}40 + j28{,}00\ \Omega} \quad (z_{\text{opt}} = 0{,}5280 + j0{,}5600).
+    \end{equation*}
+
+    \item \textbf{Tìm tâm và bán kính vòng tròn tạp âm $F = 1{,}0\text{ dB}$.}
+
+    Với $F = 1{,}0\text{ dB} = 1{,}2589$ và $|1 + \Gamma_{\text{opt}}|^2 = |1 + 0{,}45\angle 110^\circ|^2 = 0{,}8947$:
+    \begin{align*}
+        N &= \frac{F - F_{\min}}{4r_n}|1 + \Gamma_{\text{opt}}|^2 = \frac{1{,}2589 - 1{,}1749}{4 \times 0{,}12} \times 0{,}8947 = 0{,}1566, \\
+        C_F &= \frac{\Gamma_{\text{opt}}}{N + 1} = \frac{0{,}45\angle 110^\circ}{1{,}1566} = \mathbf{0{,}3891\angle 110{,}00^\circ}, \\
+        R_F &= \frac{\sqrt{N(N + 1 - |\Gamma_{\text{opt}}|^2)}}{N + 1} = \frac{\sqrt{0{,}1566 \times (1{,}1566 - 0{,}45^2)}}{1{,}1566} = \mathbf{0{,}3342}.
+    \end{align*}
+
+    \item \textbf{Tính $G_A$ khi $\Gamma_S = \Gamma_{\text{opt}}$. Trên vòng tròn $F = 1{,}0\text{ dB}$, tìm $\Gamma_S$ cho $G_A$ lớn nhất, chọn $\Gamma_L = \Gamma_{\text{out}}^*$ và tính $G_T$.}
+
+    \begin{itemize}
+        \item \textbf{Khi $\Gamma_S = \Gamma_{\text{opt}} = 0{,}45\angle 110^\circ$:}
+        \begin{align*}
+            \Gamma_{\text{out}}(\Gamma_{\text{opt}}) &= S_{22} + \frac{S_{12}S_{21}\Gamma_{\text{opt}}}{1 - S_{11}\Gamma_{\text{opt}}} = 0{,}3270\angle -139{,}53^\circ, \\
+            G_A(\Gamma_{\text{opt}}) &= \frac{1 - |\Gamma_{\text{opt}}|^2}{|1 - S_{11}\Gamma_{\text{opt}}|^2} \frac{|S_{21}|^2}{1 - |\Gamma_{\text{out}}|^2} \\
+                                     &= \frac{1 - 0{,}45^2}{|1 - 0{,}2475\angle -45^\circ|^2} \times \frac{2{,}90^2}{1 - 0{,}3270^2} = 10{,}5588 \implies \mathbf{10{,}24\text{ dB}}.
+        \end{align*}
+
+        \item \textbf{Tìm $\Gamma_S$ trên vòng tròn $F = 1{,}0\text{ dB}$ để $G_A$ lớn nhất:}
+        Điểm phối hợp liên hợp đồng thời $\Gamma_{MS} = 0{,}6836\angle 155{,}51^\circ$ (cho $\mathrm{MAG} = 11{,}88\text{ dB}$) có $|\Gamma_{MS} - C_F| = 0{,}4967 > R_F = 0{,}3342$, nên nằm ngoài vòng tròn $F = 1{,}0\text{ dB}$. Do đó, $G_A$ đạt cực đại ngay trên biên vòng tròn $F = 1{,}0\text{ dB}$ tại điểm tiếp xúc ngoài với họ vòng tròn đẳng độ lợi khả dụng $G_A$:
+        \begin{equation*}
+            C_A(g_a) = \frac{g_a C_1^*}{1 + g_a(|S_{11}|^2 - |\Delta|^2)}, \qquad
+            R_A(g_a) = \frac{\sqrt{1 - 2K|S_{12}S_{21}|g_a + |S_{12}S_{21}|^2 g_a^2}}{|1 + g_a(|S_{11}|^2 - |\Delta|^2)|},
+        \end{equation*}
+        trong đó $g_a = G_A / |S_{21}|^2$ và $C_1 = S_{11} - \Delta S_{22}^* = 0{,}5734\angle -155{,}51^\circ$.
+        Giải điều kiện tiếp xúc ngoài $|C_A(g_a) - C_F| = R_A(g_a) + R_F$ (tương ứng $g_a = 1{,}7328$, $C_A = 0{,}6588\angle 155{,}51^\circ$, $R_A = 0{,}1413$), ta thu được:
+        \begin{align*}
+            G_{A\max} &= 14{,}5726 \implies \mathbf{11{,}64\text{ dB}}, \\
+            \Gamma_S &= C_F + R_F \frac{C_A - C_F}{|C_A - C_F|} = -0{,}4609 + j0{,}3006 = \mathbf{0{,}5503\angle 146{,}89^\circ}.
+        \end{align*}
+        \textit{(Lưu ý: Nếu xấp xỉ hình học bằng giao điểm tia nối từ $C_F$ hướng về $\Gamma_{MS}$, ta được $\Gamma_S \approx 0{,}5570\angle 146{,}16^\circ$ và $G_A = 11{,}634\text{ dB}$, sai lệch dưới $0{,}002\text{ dB}$.)}
+
+        \item \textbf{Chọn $\Gamma_L = \Gamma_{\text{out}}^*$ và tính $G_T$:}
+        Tại $\Gamma_S = 0{,}5503\angle 146{,}89^\circ$:
+        \begin{align*}
+            \Gamma_{\text{out}} &= S_{22} + \frac{S_{12}S_{21}\Gamma_S}{1 - S_{11}\Gamma_S} = -0{,}2572 - j0{,}3415 = 0{,}4275\angle -126{,}98^\circ, \\
+            \Gamma_L &= \Gamma_{\text{out}}^* = -0{,}2572 + j0{,}3415 = \mathbf{0{,}4275\angle 126{,}98^\circ}.
+        \end{align*}
+        Vì ngõ ra được phối hợp liên hợp ($\Gamma_L = \Gamma_{\text{out}}^*$), toàn bộ công suất khả dụng tại ngõ ra được truyền cho tải:
+        \begin{equation*}
+            G_T = G_A(\Gamma_S) = 14{,}5726 \implies \mathbf{11{,}64\text{ dB}}.
+        \end{equation*}
+        So với khi chọn $\Gamma_S = \Gamma_{\text{opt}}$, việc cho phép tạp âm tăng thêm $0{,}30\text{ dB}$ (từ $0{,}70\text{ dB}$ lên $1{,}00\text{ dB}$) giúp độ lợi tăng thêm $1{,}40\text{ dB}$ (chỉ kém $\mathrm{MAG} = 11{,}88\text{ dB}$ có $0{,}24\text{ dB}$).
+    \end{itemize}
+
+    \item \textbf{Tính VSWR ngõ vào của thiết kế ở câu c).}
+    \begin{align*}
+        \Gamma_{\text{in}} &= S_{11} + \frac{S_{12}S_{21}\Gamma_L}{1 - S_{22}\Gamma_L} = -0{,}5966 - j0{,}2842 = 0{,}6608\angle -154{,}53^\circ, \\
+        |\Gamma_a| &= \left|\frac{\Gamma_{\text{in}} - \Gamma_S^*}{1 - \Gamma_{\text{in}}\Gamma_S}\right|
+                    = \left|\frac{0{,}6608\angle -154{,}53^\circ - 0{,}5503\angle -146{,}89^\circ}{1 - (0{,}6608\angle -154{,}53^\circ)(0{,}5503\angle 146{,}89^\circ)}\right| \\
+                   &= 0{,}2131 \quad (\text{RL}_{\text{in}} = 13{,}43\text{ dB}), \\
+        \mathrm{VSWR}_{\text{in}} &= \frac{1 + |\Gamma_a|}{1 - |\Gamma_a|} = \frac{1 + 0{,}2131}{1 - 0{,}2131} = \mathbf{1{,}54}.
+    \end{align*}
+    Nhờ dịch $\Gamma_S$ về phía $\Gamma_{MS}$, phối hợp ngõ vào đồng thời được cải thiện rất tốt ($\mathrm{VSWR}_{\text{in}} = 1{,}54 < 2$).
+
+    \item \textbf{Tính $Z_S, Z_L$ và thiết kế hai mạng phối hợp hình L (phần tử tập trung) ở $f = 5{,}8\text{ GHz}$ ($\omega = 2\pi f = 3{,}6442 \times 10^{10}\text{ rad/s}$).}
+
+    Trở kháng mà transistor phải nhìn thấy ở cực cổng và cực máng:
+    \begin{align*}
+        Z_S &= Z_0 \frac{1 + \Gamma_S}{1 - \Gamma_S} = \mathbf{15{,}67 + j13{,}51\ \Omega} \quad (z_S = 0{,}3134 + j0{,}2703), \\
+        Z_L &= Z_0 \frac{1 + \Gamma_L}{1 - \Gamma_L} = \mathbf{24{,}08 + j20{,}12\ \Omega} \quad (z_L = 0{,}4815 + j0{,}4024).
+    \end{align*}
+    Vì cả $R_S < Z_0$ và $R_L < Z_0$, cả hai mạng hình L đều có cấu trúc: \textbf{phần tử song song $jB$ ở phía nguồn/tải $50\ \Omega$} và \textbf{phần tử nối tiếp $jX$ ở phía transistor}, với công thức thiết kế:
+    \begin{equation*}
+        B = \pm \frac{1}{Z_0}\sqrt{\frac{Z_0}{R} - 1}, \qquad X = X_{\text{target}} + R B Z_0.
+    \end{equation*}
+
+    \begin{itemize}
+        \item \textbf{Mạng phối hợp ngõ vào ($50\ \Omega \to Z_S = 15{,}67 + j13{,}51\ \Omega$):} $B = \pm 29{,}603\text{ mS}$.
+        \begin{itemize}
+            \item \textbf{Nghiệm 1} ($B = +29{,}603\text{ mS}, X = +36{,}707\ \Omega$):
+            \begin{align*}
+                \text{Song song (phía nguồn $50\ \Omega$):} \quad C_p &= \frac{B}{\omega} = \mathbf{0{,}812\text{ pF}}, \\
+                \text{Nối tiếp (phía cực cổng):} \quad L_s &= \frac{X}{\omega} = \mathbf{1{,}007\text{ nH}}.
+            \end{align*}
+            \item \textbf{Nghiệm 2} ($B = -29{,}603\text{ mS}, X = -9{,}681\ \Omega$):
+            \begin{align*}
+                \text{Song song (phía nguồn $50\ \Omega$):} \quad L_p &= \frac{-1}{\omega B} = \mathbf{0{,}927\text{ nH}}, \\
+                \text{Nối tiếp (phía cực cổng):} \quad C_s &= \frac{-1}{\omega X} = \mathbf{2{,}835\text{ pF}}.
+            \end{align*}
+        \end{itemize}
+
+        \item \textbf{Mạng phối hợp ngõ ra ($50\ \Omega \to Z_L = 24{,}08 + j20{,}12\ \Omega$):} $B = \pm 20{,}754\text{ mS}$.
+        \begin{itemize}
+            \item \textbf{Nghiệm 1} ($B = +20{,}754\text{ mS}, X = +45{,}105\ \Omega$):
+            \begin{align*}
+                \text{Song song (phía tải $50\ \Omega$):} \quad C_p &= \frac{B}{\omega} = \mathbf{0{,}570\text{ pF}}, \\
+                \text{Nối tiếp (phía cực máng):} \quad L_s &= \frac{X}{\omega} = \mathbf{1{,}238\text{ nH}}.
+            \end{align*}
+            \item \textbf{Nghiệm 2} ($B = -20{,}754\text{ mS}, X = -4{,}861\ \Omega$):
+            \begin{align*}
+                \text{Song song (phía tải $50\ \Omega$):} \quad L_p &= \frac{-1}{\omega B} = \mathbf{1{,}322\text{ nH}}, \\
+                \text{Nối tiếp (phía cực máng):} \quad C_s &= \frac{-1}{\omega X} = \mathbf{5{,}645\text{ pF}}.
+            \end{align*}
+        \end{itemize}
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.8]
+    \smithgrid
+
+    \coordinate (Gopt) at (110:0.45);
+    \coordinate (CF) at (110:0.3891);
+    \coordinate (CA) at (155.51:0.6588);
+    \coordinate (GMS) at (155.51:0.6836);
+    \coordinate (GS) at (146.89:0.5503);
+    \coordinate (GL) at (126.98:0.4275);
+
+    \draw[blue!75!black, dashed, very thick, fill=blue!10, fill opacity=0.3] (CA) circle (0.1413);
+    \draw[red!80!black, very thick, fill=red!10, fill opacity=0.35] (CF) circle (0.3342);
+    \draw[gray!90!black, dotted, thick] (CF) -- (CA);
+
+    \fill[orange!85!black] (Gopt) circle (0.025) node[above right, font=\scriptsize] {$\Gamma_{\text{opt}}$};
+    \fill[red!80!black] (CF) circle (0.022) node[below right, font=\scriptsize] {$C_F$};
+    \fill[blue!80!black] (CA) circle (0.022);
+    \draw[blue!80!black, thin] (CA) -- (-1.04, 0.12) node[left, font=\scriptsize] {$C_A$};
+    \fill[purple!85!black] (GMS) circle (0.025);
+    \draw[purple!85!black, thin] (GMS) -- (-1.04, 0.36) node[left, font=\scriptsize] {$\Gamma_{MS}$};
+    \fill[green!50!black] (GS) circle (0.032);
+    \draw[green!50!black, thin] (GS) -- (-0.65, 0.68) node[above left, font=\scriptsize] {$\Gamma_S (0{,}55\angle 146{,}9^\circ)$};
+    \fill[teal!80!black] (GL) circle (0.028);
+    \draw[teal!80!black, thin] (GL) -- (-0.22, -0.34) node[below, font=\scriptsize] {$\Gamma_L (0{,}43\angle 127{,}0^\circ)$};
+
+    \node[red!80!black, font=\scriptsize] at (0.25, 0.75) {Vòng $F = 1{,}0\text{ dB}$};
+    \draw[blue!75!black, thin, dashed] ($(CA) + (-105:0.1413)$) -- (-1.04, -0.15) node[left, font=\scriptsize] {Vòng $G_A = 11{,}64\text{ dB}$};
+\end{tikzpicture}
+\caption{Đồ thị Smith minh họa đánh đổi tạp âm -- độ lợi ở $5{,}8\text{ GHz}$: tiếp điểm $\Gamma_S$ giữa vòng tròn tạp âm $F = 1{,}0\text{ dB}$ và vòng tròn độ lợi khả dụng $G_A = 11{,}64\text{ dB}$.}
+\end{figure}
+
+\newpage
+\subsection{Bài 3. LNA $28\text{ GHz}$ trên chip SiGe BiCMOS: ảnh hưởng của cuộn cảm tích hợp có $Q$ hữu hạn}
+
+\paragraph{Đề bài:} HBT SiGe trên chip ở $f = 28\text{ GHz}$ ($Z_0 = 50\ \Omega, \omega = 2\pi f = 1{,}7593 \times 10^{11}\text{ rad/s}$), phân cực $V_{CE} = 1{,}5\text{ V}, I_C = 6\text{ mA}$. Thông số đã khử pad tại $28\text{ GHz}$:
+\begin{align*}
+S_{11} &= 0{,}40\angle -150^\circ, & S_{12} &= 0{,}10\angle 45^\circ, \\
+S_{21} &= 2{,}40\angle 70^\circ, & S_{22} &= 0{,}45\angle -100^\circ, \\
+F_{\min} &= 1{,}60\text{ dB} = 1{,}4454, & \Gamma_{\text{opt}} &= 0{,}42\angle 135^\circ, \quad R_n = 12\ \Omega \ (r_n = 0{,}24).
+\end{align*}
+
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item \textbf{Kiểm tra ổn định và tính $Z_{\text{opt}}$.}
+    \begin{align*}
+        \Delta &= S_{11}S_{22} - S_{12}S_{21} = 0{,}18\angle 110^\circ - 0{,}24\angle 115^\circ = 0{,}0399 - j0{,}0484 = 0{,}0627\angle -50{,}51^\circ, \\
+        |\Delta| &= 0{,}0627 < 1, \\
+        K &= \frac{1 - |S_{11}|^2 - |S_{22}|^2 + |\Delta|^2}{2|S_{12}S_{21}|}
+          = \frac{1 - 0{,}40^2 - 0{,}45^2 + 0{,}0627^2}{2 \times 0{,}24} = 1{,}3363 > 1, \\
+        \mu &= \frac{1 - |S_{11}|^2}{|S_{22} - \Delta S_{11}^*| + |S_{12}S_{21}|} = 1{,}1770 > 1.
+    \end{align*}
+    Transistor \textbf{ổn định vô điều kiện} tại $28\text{ GHz}$.
+
+    Trở kháng nguồn tối ưu cho tạp âm cực tiểu:
+    \begin{equation*}
+        Z_{\text{opt}} = Z_0 \frac{1 + \Gamma_{\text{opt}}}{1 - \Gamma_{\text{opt}}} = 50 \times \frac{1 + 0{,}42\angle 135^\circ}{1 - 0{,}42\angle 135^\circ} = \mathbf{23{,}26 + j16{,}78\ \Omega} \quad (z_{\text{opt}} = 0{,}4652 + j0{,}3355).
+    \end{equation*}
+
+    \item \textbf{Thiết kế mạng ngõ vào hình L không tổn hao biến $50\ \Omega \to Z_{\text{opt}}$ gồm tụ $C$ song song phía pad RF và cuộn cảm $L$ nối tiếp vào cực gốc.}
+
+    Vì $R_{\text{opt}} = 23{,}261\ \Omega < Z_0 = 50\ \Omega$, nhánh song song tụ $C$ ($B_C > 0$) mắc tại pad RF $50\ \Omega$ biến đổi phần thực về đúng $R_{\text{opt}}$:
+    \begin{align*}
+        B_C &= \frac{1}{Z_0}\sqrt{\frac{Z_0}{R_{\text{opt}}} - 1} = \frac{1}{50}\sqrt{\frac{50}{23{,}2607} - 1} = 21{,}443\text{ mS}, \\
+        C &= \frac{B_C}{\omega} = \frac{21{,}443 \times 10^{-3}}{1{,}7593 \times 10^{11}} = \mathbf{121{,}89\text{ fF}}.
+    \end{align*}
+    Nhánh cuộn cảm $L$ nối tiếp vào cực gốc bù phần điện kháng để đạt $X_{\text{opt}} = +16{,}775\ \Omega$:
+    \begin{align*}
+        X_L &= X_{\text{opt}} + R_{\text{opt}} B_C Z_0 = 16{,}775 + 23{,}2607 \times 0{,}021443 \times 50 = 41{,}715\ \Omega, \\
+        L &= \frac{X_L}{\omega} = \frac{41{,}715}{1{,}7593 \times 10^{11}} = \mathbf{237{,}11\text{ pH}}.
+    \end{align*}
+
+    \item \textbf{Ảnh hưởng của cuộn cảm tích hợp có $Q = 15$ (mô hình điện trở nối tiếp $r = \omega L / Q$, tụ lý tưởng).}
+
+    Điện trở nối tiếp ký sinh của cuộn cảm ở $28\text{ GHz}$:
+    \begin{equation*}
+        r = \frac{\omega L}{Q} = \frac{X_L}{Q} = \frac{41{,}715}{15} = 2{,}781\ \Omega.
+    \end{equation*}
+    \begin{itemize}
+        \item \textbf{Hệ số phản xạ $\Gamma_S$ thực tế mà transistor nhìn thấy:}
+        Vì tổ hợp $(50\ \Omega \parallel C) + j\omega L$ không tổn hao có trở kháng bằng $Z_{\text{opt}}$, khi tính thêm điện trở nối tiếp $r$ của cuộn cảm, cực gốc HBT nhìn thấy trở kháng nguồn thực tế là:
+        \begin{equation*}
+            Z_{S,\text{thực}} = Z_{\text{opt}} + r = (R_{\text{opt}} + r) + jX_{\text{opt}} = 26{,}04 + j16{,}78\ \Omega.
+        \end{equation*}
+        Do đó:
+        \begin{equation*}
+            \Gamma_S = \frac{Z_{S,\text{thực}} - Z_0}{Z_{S,\text{thực}} + Z_0} = -0{,}2540 + j0{,}2766 = \mathbf{0{,}3756\angle 132{,}56^\circ}.
+        \end{equation*}
+
+        \item \textbf{Độ lợi khả dụng của mạng ngõ vào ($G_{A,\text{IMN}}$):}
+        Xét nguồn tín hiệu $V_s$ nội trở $Z_0 = 50\ \Omega$ tại pad RF (công suất khả dụng nguồn $P_{\text{avs}} = \frac{|V_s|^2}{8Z_0}$). Điện áp hở mạch Thévenin tại ngõ ra mạng phối hợp là $V_{\text{th}} = \frac{V_s}{1 + j\omega C Z_0}$, thỏa mãn $|V_{\text{th}}|^2 = \frac{|V_s|^2}{1 + (B_C Z_0)^2} = |V_s|^2 \frac{R_{\text{opt}}}{Z_0}$, với điện trở ra Thévenin bằng $\mathrm{Re}(Z_{S,\text{thực}}) = R_{\text{opt}} + r$. Suy ra độ lợi khả dụng của mạng ngõ vào là:
+        \begin{align*}
+            G_{A,\text{IMN}} &= \frac{P_{\text{avn}}}{P_{\text{avs}}} = \frac{|V_{\text{th}}|^2 / [8(R_{\text{opt}} + r)]}{|V_s|^2 / (8Z_0)} \\
+                             &= \frac{R_{\text{opt}}}{R_{\text{opt}} + r} = \frac{23{,}261}{23{,}261 + 2{,}781} = \mathbf{0{,}8932} \quad (\mathbf{-0{,}49\text{ dB}}).
+        \end{align*}
+
+        \item \textbf{Hệ số tạp âm của mạng ngõ vào ($F_{\text{IMN}}$):}
+        Vì mạng ngõ vào là mạng hai cửa thụ động ở nhiệt độ chuẩn $T_0 = 290\text{ K}$, hệ số tạp âm của nó bằng nghịch đảo độ lợi khả dụng:
+        \begin{equation*}
+            F_{\text{IMN}} = \frac{1}{G_{A,\text{IMN}}} = 1 + \frac{r}{R_{\text{opt}}} = \mathbf{1{,}1196} \quad (\mathbf{0{,}49\text{ dB}}).
+        \end{equation*}
+
+        \item \textbf{Hệ số tạp âm tổng của LNA ($F_{\text{tot}}$) và so sánh với $F_{\min}$:}
+        Khi HBT nhìn thấy $\Gamma_S = 0{,}3756\angle 132{,}56^\circ$ (với $|1 + \Gamma_{\text{opt}}|^2 = |1 + 0{,}42\angle 135^\circ|^2 = 0{,}5804$), hệ số tạp âm của riêng HBT là:
+        \begin{align*}
+            F_{\text{HBT}}(\Gamma_S) &= F_{\min} + \frac{4r_n |\Gamma_S - \Gamma_{\text{opt}}|^2}{(1 - |\Gamma_S|^2)|1 + \Gamma_{\text{opt}}|^2} \\
+                                     &= 1{,}4454 + \frac{4 \times 0{,}24 \times |0{,}3756\angle 132{,}56^\circ - 0{,}42\angle 135^\circ|^2}{(1 - 0{,}3756^2) \times 0{,}5804} \\
+                                     &= 1{,}4498 \quad (1{,}613\text{ dB}).
+        \end{align*}
+        Theo công thức Friis cho chuỗi nối tầng (mạng ngõ vào + HBT):
+        \begin{equation*}
+            F_{\text{tot}} = F_{\text{IMN}} + \frac{F_{\text{HBT}}(\Gamma_S) - 1}{G_{A,\text{IMN}}} = \frac{F_{\text{HBT}}(\Gamma_S)}{G_{A,\text{IMN}}} = \frac{1{,}4498}{0{,}8932} = \mathbf{1{,}6231} \implies \mathbf{2{,}10\text{ dB}}.
+        \end{equation*}
+        \textbf{So sánh:} Hệ số tạp âm tổng ($2{,}1035\text{ dB}$) cao hơn $F_{\min} = 1{,}60\text{ dB}$ một lượng $\Delta F = \mathbf{0{,}50\text{ dB}}$, trong đó $0{,}4905\text{ dB}$ đến trực tiếp từ tổn hao nhiệt của cuộn cảm trên chip ($Q = 15$) và chỉ $0{,}013\text{ dB}$ đến từ sự lệch phối hợp $\Gamma_S$ khỏi $\Gamma_{\text{opt}}$.
+    \end{itemize}
+
+    \item \textbf{Tìm $Q$ tối thiểu của cuộn cảm để $F_{\text{tot}} \le F_{\min} + 0{,}3\text{ dB} = 1{,}90\text{ dB}$ ($1{,}5488$ lần).}
+
+    Với $Y_S = \frac{1}{Z_{\text{opt}} + r}$ và $Y_{\text{opt}} = \frac{1}{Z_{\text{opt}}}$, ta có $|Y_S - Y_{\text{opt}}|^2 = \frac{r^2}{|Z_{\text{opt}}|^2 |Z_{\text{opt}} + r|^2}$ và $G_S = \frac{R_{\text{opt}} + r}{|Z_{\text{opt}} + r|^2}$. Do đó:
+    \begin{equation*}
+        F_{\text{HBT}}(r) = F_{\min} + \frac{R_n}{G_S}|Y_S - Y_{\text{opt}}|^2 = F_{\min} + \frac{R_n r^2}{(R_{\text{opt}} + r)|Z_{\text{opt}}|^2}.
+    \end{equation*}
+    Nhân với $\frac{1}{G_{A,\text{IMN}}} = \frac{R_{\text{opt}} + r}{R_{\text{opt}}}$, hệ số tạp âm tổng là hàm bậc hai chính xác theo $r$:
+    \begin{equation*}
+        F_{\text{tot}}(r) = F_{\min}\left(1 + \frac{r}{R_{\text{opt}}}\right) + \frac{R_n}{R_{\text{opt}}|Z_{\text{opt}}|^2}r^2 \le F_{\text{max}} = 1{,}5488.
+    \end{equation*}
+    Thay số với $R_{\text{opt}} = 23{,}2607\ \Omega$, $|Z_{\text{opt}}|^2 = 23{,}2607^2 + 16{,}7753^2 = 822{,}47\ \Omega^2$, $F_{\min} = 1{,}4454$, $R_n = 12\ \Omega$:
+    \begin{equation*}
+        6{,}2725 \times 10^{-4}\,r^2 + 0{,}06214\,r - 0{,}10338 \le 0 \implies r \le r_{\max} = 1{,}6366\ \Omega.
+    \end{equation*}
+    Suy ra hệ số phẩm chất tối thiểu cần thiết của cuộn cảm:
+    \begin{equation*}
+        Q_{\min} = \frac{\omega L}{r_{\max}} = \frac{41{,}715}{1{,}6366} = \mathbf{25{,}49} \quad (\text{tức } Q \ge 25{,}5).
+    \end{equation*}
+
+    \item \textbf{Với $\Gamma_S = 0{,}3756\angle 132{,}56^\circ$ ở câu c ($Q = 15$): chọn $\Gamma_L = \Gamma_{\text{out}}^*$, tính $G_T$ của LNA, VSWR ngõ vào và thiết kế mạng ngõ ra hình L không tổn hao.}
+
+    \begin{itemize}
+        \item \textbf{Phối hợp liên hợp ngõ ra và độ lợi $G_T$ toàn mạch:}
+        \begin{align*}
+            \Gamma_{\text{out}} &= S_{22} + \frac{S_{12}S_{21}\Gamma_S}{1 - S_{11}\Gamma_S} = -0{,}1233 - j0{,}5380 = 0{,}5520\angle -102{,}91^\circ, \\
+            \Gamma_L &= \Gamma_{\text{out}}^* = -0{,}1233 + j0{,}5380 = \mathbf{0{,}5520\angle 102{,}91^\circ}.
+        \end{align*}
+        Độ lợi truyền đạt (khả dụng) của riêng tầng HBT khi nhìn thấy $\Gamma_S$:
+        \begin{equation*}
+            G_{T,\text{HBT}} = \frac{1 - |\Gamma_S|^2}{|1 - S_{11}\Gamma_S|^2}\frac{|S_{21}|^2}{1 - |\Gamma_{\text{out}}|^2} = 9{,}6690 \quad (9{,}85\text{ dB}).
+        \end{equation*}
+        Kể cả suy hao của mạng phối hợp ngõ vào ($G_{A,\text{IMN}} = 0{,}8932$), độ lợi truyền đạt tổng của LNA là:
+        \begin{equation*}
+            G_{T,\text{LNA}} = G_{A,\text{IMN}} \cdot G_{T,\text{HBT}} = 0{,}8932 \times 9{,}6690 = \mathbf{8{,}6364} \implies \mathbf{9{,}36\text{ dB}}.
+        \end{equation*}
+
+        \item \textbf{VSWR ngõ vào tại pad RF $50\ \Omega$:}
+        Vì mạng ngõ vào có tổn hao ($r = 2{,}781\ \Omega$), ta tính trực tiếp trở kháng nhìn vào từ pad RF:
+        \begin{align*}
+            \Gamma_{\text{in,HBT}} &= S_{11} + \frac{S_{12}S_{21}\Gamma_L}{1 - S_{22}\Gamma_L} = 0{,}5747\angle -147{,}29^\circ \\
+                                   &\implies Z_{\text{in,HBT}} = 14{,}58 - j13{,}52\ \Omega, \\
+            Z_{\text{in,sau }L} &= Z_{\text{in,HBT}} + r + j\omega L = 17{,}36 + j28{,}20\ \Omega, \\
+            Z_{\text{in,pad}} &= \left(jB_C + \frac{1}{Z_{\text{in,sau }L}}\right)^{-1} = 58{,}87 + j15{,}90\ \Omega.
+        \end{align*}
+        Hệ số phản xạ và VSWR tại pad RF $50\ \Omega$:
+        \begin{align*}
+            \Gamma_{\text{in,pad}} &= \frac{Z_{\text{in,pad}} - Z_0}{Z_{\text{in,pad}} + Z_0} = 0{,}1655\angle 52{,}53^\circ \quad (\text{RL}_{\text{in}} = 15{,}62\text{ dB}), \\
+            \mathrm{VSWR}_{\text{in}} &= \frac{1 + |\Gamma_{\text{in,pad}}|}{1 - |\Gamma_{\text{in,pad}}|} = \frac{1 + 0{,}1655}{1 - 0{,}1655} = \mathbf{1{,}40} \quad (1{,}397).
+        \end{align*}
+
+        \item \textbf{Thiết kế mạng ngõ ra hình L không tổn hao ở $28\text{ GHz}$:}
+        Trở kháng tải mà cực góp (collector) cần nhìn thấy:
+        \begin{equation*}
+            Z_L = Z_0 \frac{1 + \Gamma_L}{1 - \Gamma_L} = \mathbf{22{,}41 + j34{,}68\ \Omega} \quad (z_L = 0{,}4482 + j0{,}6937).
+        \end{equation*}
+        Vì $R_L = 22{,}411\ \Omega < Z_0 = 50\ \Omega$, mạng hình L gồm \textbf{phần tử song song $jB$ phía tải $50\ \Omega$} và \textbf{phần tử nối tiếp $jX$ phía collector}:
+        \begin{equation*}
+            B = \pm \frac{1}{Z_0}\sqrt{\frac{Z_0}{R_L} - 1} = \pm 22{,}191\text{ mS}, \qquad X = X_L + R_L B Z_0 = 34{,}684 \pm 24{,}866\ \Omega.
+        \end{equation*}
+        \begin{itemize}
+            \item \textbf{Nghiệm 1} ($B = +22{,}191\text{ mS}, X = +59{,}550\ \Omega$):
+            \begin{align*}
+                \text{Song song (phía tải $50\ \Omega$):} \quad C_p &= \frac{B}{\omega} = \mathbf{126{,}14\text{ fF}}, \\
+                \text{Nối tiếp (phía collector):} \quad L_s &= \frac{X}{\omega} = \mathbf{338{,}49\text{ pH}}.
+            \end{align*}
+            \item \textbf{Nghiệm 2} ($B = -22{,}191\text{ mS}, X = +9{,}818\ \Omega$ --- lưu ý $X > 0$ nên cả hai phần tử đều là cuộn cảm):
+            \begin{align*}
+                \text{Song song (phía tải $50\ \Omega$):} \quad L_p &= \frac{-1}{\omega B} = \mathbf{256{,}15\text{ pH}}, \\
+                \text{Nối tiếp (phía collector):} \quad L_s &= \frac{X}{\omega} = \mathbf{55{,}81\text{ pH}}.
+            \end{align*}
+        \end{itemize}
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.75]
+    \smithgrid
+    \smithadmittanceone
+
+    \coordinate (A) at (-0.2232, -0.4164);
+    \coordinate (Gopt) at (135:0.42);
+    \coordinate (GSact) at (132.56:0.3756);
+    \coordinate (Gpad) at (52.53:0.1655);
+    \coordinate (GL) at (102.91:0.5520);
+
+    \draw[teal!80!black, very thick, ->] (0,0) arc (0:-56.38:0.5);
+    \draw[blue!80!black, very thick, ->] (A) arc (217.60:154.20:0.6825);
+    \draw[red!85!black, very thick, ->] (Gopt) -- (GSact);
+
+    \fill[teal!80!black] (A) circle (0.025) node[below=3pt, font=\scriptsize] {$A (50\ \Omega \parallel C)$};
+    \fill[blue!80!black] (Gopt) circle (0.028);
+    \draw[blue!80!black, thin] (Gopt) -- (-1.02, 0.42) node[left, font=\scriptsize] {$\Gamma_{\text{opt}} (Q=\infty)$};
+    \fill[red!85!black] (GSact) circle (0.03);
+    \draw[red!85!black, thin] (GSact) -- (-0.06, 0.14) node[below, font=\scriptsize] {$\Gamma_S (Q=15)$};
+    \fill[orange!85!black] (Gpad) circle (0.028);
+    \draw[orange!85!black, thin] (Gpad) -- (1.02, 0.22) node[right, font=\scriptsize] {$\Gamma_{\text{in,pad}} (\mathrm{VSWR}=1{,}40)$};
+    \fill[purple!85!black] (GL) circle (0.028) node[above=2pt, font=\scriptsize] {$\Gamma_L (0{,}55\angle 102{,}9^\circ)$};
+
+    \node[teal!70!black, font=\scriptsize] at (-0.66, -0.15) {$g=1$};
+    \node[blue!80!black, font=\tiny] at (-0.52, -0.02) {$+j\omega L$};
+\end{tikzpicture}
+\caption{Đồ thị Smith minh họa mạng ngõ vào hình L ở $28\text{ GHz}$: quỹ đạo không tổn hao $0 \to A \to \Gamma_{\text{opt}}$, sự dịch chuyển tới $\Gamma_S$ khi cuộn cảm có $Q = 15$ ($+r$), điểm $\Gamma_{\text{in,pad}}$ và $\Gamma_L$.}
+\end{figure}

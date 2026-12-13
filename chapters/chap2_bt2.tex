@@ -1,0 +1,305 @@
+\section{Chương 2 -- Bài tập 2: Thiết kế phối hợp trở kháng trên mạch vi dải và vi mạch RF}
+
+\subsection{Bài 1. Phối hợp trở kháng hình L cho anten chip BLE $2{,}45\text{ GHz}$ và chọn linh kiện E24}
+
+\paragraph{Đề bài:} Trên bo mạch BLE làm bằng FR-4 dày $0{,}8\text{ mm}$, chân RF của SoC nối với anten chip bằng đường microstrip $Z_0 = 50\ \Omega$. Ở $f = 2{,}45\text{ GHz}$, trở kháng anten đo tại mặt phẳng chân anten là $Z_A = 20 - j15\ \Omega$.
+(a) Dùng đồ thị Smith thiết kế mạng phối hợp hình L hai phần tử đưa $Z_A$ về $50\ \Omega$; cho cả hai cách ghép và tính giá trị $L, C$.
+(b) Chọn giá trị linh kiện chuẩn E24 gần nhất cho cách ghép có cuộn cảm nối tiếp và tụ song song; tính hệ số phản xạ, suy hao phản hồi (return loss) và VSWR thực tế đạt được.
+
+\paragraph{Lời giải:}
+Tần số góc tại $f = 2{,}45\text{ GHz}$: $\omega = 2\pi \times 2{,}45 \times 10^9 = 1{,}53938 \times 10^{10}\text{ rad/s}$.
+Chuẩn hóa trở kháng và dẫn nạp của anten theo $Z_0 = 50\ \Omega$:
+\begin{equation*}
+    z_A = \frac{20 - j15}{50} = 0{,}4 - j0{,}3, \qquad
+    y_A = \frac{1}{z_A} = \frac{1}{0{,}4 - j0{,}3} = 1{,}6 + j1{,}2.
+\end{equation*}
+\textit{Phân tích cấu trúc mạng L trên đồ thị Smith:} Vì $r_A = 0{,}4 < 1$ và $g_A = 1{,}6 > 1$, điểm $z_A$ nằm \textbf{ngoài vòng tròn $r = 1$ và nằm trong vòng tròn $g = 1$}. Do đó, để đưa $z_A$ về tâm đồ thị Smith ($z = 1$), phần tử đầu tiên nối sát phía anten $Z_A$ \textbf{bắt buộc là phần tử nối tiếp $jx$} (đi dọc vòng tròn $r = 0{,}4$ ra cắt vòng tròn dẫn nạp $g = 1$), sau đó phần tử thứ hai ở phía đường truyền $50\ \Omega$ là \textbf{phần tử song song $jb$} xuống đất (đi dọc vòng tròn $g = 1$ về tâm).
+
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Hai cách ghép mạng hình L và giá trị $L, C$:}
+    Giao điểm của vòng tròn $r = 0{,}4$ với vòng tròn $g = 1$ thỏa mãn:
+    \begin{equation*}
+        \mathrm{Re}\!\left(\frac{1}{0{,}4 + jx_1}\right) = 1 \iff 0{,}4^2 + x_1^2 = 0{,}4 \implies x_1 = \pm\sqrt{0{,}24} = \pm 0{,}4899.
+    \end{equation*}
+    Tại giao điểm $z_1 = 0{,}4 + jx_1$, dẫn nạp chuẩn hóa là $y_1 = \frac{0{,}4 - jx_1}{0{,}4} = 1 - j\frac{x_1}{0{,}4} = 1 \mp j1{,}2247$. Để đưa $y_{\text{in}} = y_1 + jb = 1$, ta cần $x = x_1 - (-0{,}3) = 0{,}3 + x_1$ và $b = \pm 1{,}2247$:
+
+    \begin{itemize}
+        \item \textbf{Cách ghép 1 (Mạng thông thấp -- Cuộn cảm nối tiếp phía anten, tụ điện song song phía $50\ \Omega$):}
+        Chọn giao điểm nửa trên $z_{1}^{(+)} = 0{,}4 + j0{,}4899$:
+        \begin{align*}
+            x &= 0{,}3 + 0{,}4899 = +0{,}7899 \implies X = x Z_0 = +39{,}495\ \Omega \implies L_s = \frac{X}{\omega} = \mathbf{2{,}566\text{ nH}}, \\
+            b &= +1{,}2247 \implies B = \frac{b}{Z_0} = +24{,}495\text{ mS} \implies C_p = \frac{B}{\omega} = \mathbf{1{,}591\text{ pF}}.
+        \end{align*}
+
+        \item \textbf{Cách ghép 2 (Mạng thông cao -- Tụ điện nối tiếp phía anten, cuộn cảm song song phía $50\ \Omega$):}
+        Chọn giao điểm nửa dưới $z_{1}^{(-)} = 0{,}4 - j0{,}4899$:
+        \begin{align*}
+            x &= 0{,}3 - 0{,}4899 = -0{,}1899 \implies X = x Z_0 = -9{,}495\ \Omega \implies C_s = \frac{-1}{\omega X} = \mathbf{6{,}842\text{ pF}}, \\
+            b &= -1{,}2247 \implies B = \frac{b}{Z_0} = -24{,}495\text{ mS} \implies L_p = \frac{-1}{\omega B} = \mathbf{2{,}652\text{ nH}}.
+        \end{align*}
+    \end{itemize}
+
+    \item \textbf{Chọn linh kiện chuẩn E24 và đánh giá hiệu năng thực tế (Cách ghép 1):}
+    Trong dãy chuẩn E24 ($\dots 1{,}5;\, 1{,}6;\, 1{,}8;\, 2{,}0;\, 2{,}2;\, 2{,}4;\, 2{,}7\dots$):
+    \begin{itemize}
+        \item Với $L_s = 2{,}566\text{ nH}$: giá trị E24 gần nhất là $\mathbf{L_{s,\text{E24}} = 2{,}7\text{ nH}}$ (sai lệch $+0{,}134\text{ nH}$, gần hơn so với $2{,}4\text{ nH}$ lệch $-0{,}166\text{ nH}$).
+        \item Với $C_p = 1{,}591\text{ pF}$: giá trị E24 gần nhất là $\mathbf{C_{p,\text{E24}} = 1{,}6\text{ pF}}$ (sai lệch chỉ $+0{,}009\text{ pF}$).
+    \end{itemize}
+    Kiểm tra lại trở kháng nhìn vào tại $2{,}45\text{ GHz}$ với $L_s = 2{,}7\text{ nH}$ ($\omega L_s = 41{,}563\ \Omega$) và $C_p = 1{,}6\text{ pF}$ ($\omega C_p = 24{,}630\text{ mS}$):
+    \begin{align*}
+        Z_1 &= Z_A + j\omega L_s = 20 + j(-15 + 41{,}563) = 20 + j26{,}563\ \Omega, \\
+        Y_{\text{in}} &= \frac{1}{Z_1} + j\omega C_p = (18{,}090 - j24{,}026)\text{ mS} + j24{,}630\text{ mS} = 18{,}090 + j0{,}604\text{ mS}, \\
+        Z_{\text{in}} &= \frac{1}{Y_{\text{in}}} = 55{,}22 - j1{,}84\ \Omega.
+    \end{align*}
+    Hệ số phản xạ, suy hao phản hồi và VSWR thực tế đạt được:
+    \begin{align*}
+        \Gamma_{\text{in}} &= \frac{Z_{\text{in}} - 50}{Z_{\text{in}} + 50} = \mathbf{0{,}0526\angle -18{,}46^\circ} \quad (|\Gamma_{\text{in}}| = 0{,}0526), \\
+        \mathrm{RL} &= -20\log_{10}|\Gamma_{\text{in}}| = \mathbf{25{,}58\text{ dB}}, \\
+        \mathrm{VSWR} &= \frac{1 + |\Gamma_{\text{in}}|}{1 - |\Gamma_{\text{in}}|} = \mathbf{1{,}11}.
+    \end{align*}
+    \textit{(Rất tốt cho anten BLE thực tế, vượt xa ngưỡng yêu cầu thương mại $\mathrm{RL} \ge 10\text{ dB}$ hay $\mathrm{VSWR} \le 2$; ngay cả nếu dùng $L_s = 2{,}4\text{ nH}$ và $C_p = 1{,}6\text{ pF}$ cũng đạt $|\Gamma| = 0{,}0632$, $\mathrm{RL} = 23{,}98\text{ dB}$, $\mathrm{VSWR} = 1{,}14$.)}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.5]
+    \smithgrid
+    \smithadmittanceone
+    \coordinate (ZA) at (-0.3659, -0.2927);
+    \coordinate (A1) at (-0.2727, 0.4454);
+    \coordinate (A2) at (-0.2727, -0.4454);
+
+    % Cách 1: ZA -> A1 (dọc r = 0.4) -> O (dọc g = 1)
+    \draw[red!85!black, very thick, ->] (ZA) arc (204.19:141.43:0.7143);
+    \draw[red!85!black, very thick, ->] (A1) arc (62.96:0:0.5000);
+
+    % Cách 2: ZA -> A2 (dọc r = 0.4) -> O (dọc g = 1)
+    \draw[blue!80!black, very thick, dashed, ->] (ZA) arc (-155.81:-141.43:0.7143);
+    \draw[blue!80!black, very thick, dashed, ->] (A2) arc (-62.96:0:0.5000);
+
+    \fill[purple!85!black] (ZA) circle (0.03);
+    \draw[purple!85!black, thin] (ZA) -- (-1.05, -0.35) node[left, font=\scriptsize] {$z_A = 0{,}4 - j0{,}3$};
+    \fill[red!85!black] (A1) circle (0.026);
+    \draw[red!85!black, thin] (A1) -- (-1.02, 0.55) node[left, font=\scriptsize] {$A_1 (+j\omega L_s)$};
+    \fill[blue!80!black] (A2) circle (0.026);
+    \draw[blue!80!black, thin] (A2) -- (-1.02, -0.62) node[left, font=\scriptsize] {$A_2 (-j/\omega C_s)$};
+    \fill[green!50!black] (0,0) circle (0.03) node[below right, font=\scriptsize] {$50\ \Omega$};
+    \node[teal!70!black, font=\scriptsize] at (-0.65, 0.12) {$g = 1$};
+\end{tikzpicture}
+\caption{Đồ thị Smith thiết kế hai mạng phối hợp hình L cho anten BLE $2{,}45\text{ GHz}$ (đỏ liền: $L_s$ nối tiếp + $C_p$ song song; xanh đứt: $C_s$ nối tiếp + $L_p$ song song).}
+\end{figure}
+
+\subsection{Bài 2. Phép đo VNA qua đường microstrip trên FR-4 ở $2{,}4\text{ GHz}$}
+
+\paragraph{Đề bài:} Một IC thu $2{,}4\text{ GHz}$ được hàn trên bo FR-4 ($h = 1{,}6\text{ mm},\ \varepsilon_r = 4{,}4$). Chân $\text{RF}_{\text{IN}}$ của IC nối với đầu nối SMA bằng một đường microstrip $Z_0 = 50\ \Omega$ dài $l = 25\text{ mm}$, rộng $W = 3{,}0\text{ mm}$, hằng số điện môi hiệu dụng $\varepsilon_{\text{eff}} = 3{,}3$. Theo datasheet, ở $2{,}4\text{ GHz}$ trở kháng vào của IC là $Z_{\text{IC}} = 20 - j30\ \Omega$.
+(a) Tính bước sóng trên đường microstrip và chiều dài điện của đoạn dây.
+(b) Dùng đồ thị Smith xác định trở kháng mà VNA đo được tại đầu nối SMA và VSWR trên đoạn dây.
+(c) Nếu muốn điểm đo tại SMA nhìn thấy trở kháng thuần trở, cần cắt ngắn đoạn dây đến chiều dài nào gần nhất với $25\text{ mm}$? Khi đó trở kháng đo được bằng bao nhiêu?
+
+\paragraph{Lời giải:}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Bước sóng dẫn sóng $\lambda_g$ và chiều dài điện của đoạn microstrip:}
+    Tại $f = 2{,}4\text{ GHz}$ ($\lambda_0 = c/f = 125\text{ mm}$) với $\varepsilon_{\text{eff}} = 3{,}3$:
+    \begin{align*}
+        \lambda_g &= \frac{\lambda_0}{\sqrt{\varepsilon_{\text{eff}}}} = \frac{125}{\sqrt{3{,}3}} = \mathbf{68{,}81\text{ mm}}, \\
+        \frac{l}{\lambda_g} &= \frac{25}{68{,}8102} = \mathbf{0{,}3633\lambda_g} \iff \theta = \beta l = 360^\circ \times 0{,}3633 = \mathbf{130{,}79^\circ}.
+    \end{align*}
+
+    \item \textbf{Trở kháng đo được tại SMA và VSWR trên đoạn dây:}
+    Chuẩn hóa trở kháng IC theo $Z_0 = 50\ \Omega$:
+    \begin{equation*}
+        z_{\text{IC}} = \frac{20 - j30}{50} = 0{,}4 - j0{,}6 \implies \Gamma_{\text{IC}} = \frac{z_{\text{IC}} - 1}{z_{\text{IC}} + 1} = \frac{-0{,}6 - j0{,}6}{1{,}4 - j0{,}6} = \mathbf{0{,}5571\angle -111{,}80^\circ}.
+    \end{equation*}
+    Hệ số sóng đứng trên đoạn microstrip không tổn hao:
+    \begin{equation*}
+        \mathrm{VSWR} = \frac{1 + |\Gamma_{\text{IC}}|}{1 - |\Gamma_{\text{IC}}|} = \frac{1 + 0{,}5571}{1 - 0{,}5571} = \mathbf{3{,}52} \quad (3{,}5155).
+    \end{equation*}
+    Đi từ chân IC về phía đầu nối SMA (quay theo chiều kim đồng hồ trên đồ thị Smith một khoảng $0{,}3633\lambda_g$, tức góc quay $-2\theta = -261{,}59^\circ$):
+    \begin{align*}
+        \Gamma_{\text{SMA}} &= \Gamma_{\text{IC}} e^{-j2\theta} = 0{,}5571\angle (-111{,}80^\circ - 261{,}59^\circ) = 0{,}5571\angle (-373{,}39^\circ) = 0{,}5571\angle -13{,}39^\circ, \\
+        z_{\text{SMA}} &= \frac{1 + \Gamma_{\text{SMA}}}{1 - \Gamma_{\text{SMA}}} = 3{,}0453 - j1{,}1394, \\
+        Z_{\text{SMA}} &= 50 \, z_{\text{SMA}} = \mathbf{152{,}27 - j56{,}97\ \Omega}.
+    \end{align*}
+
+    \item \textbf{Chiều dài cắt ngắn gần $25\text{ mm}$ nhất để $Z_{\text{SMA}}$ thuần trở:}
+    Trên đồ thị Smith, khi quay theo chiều kim đồng hồ từ $\Gamma_{\text{IC}}$ ($\angle\Gamma_{\text{IC}} = -111{,}80^\circ$) tới $\Gamma_{\text{SMA}}$ ($\angle\Gamma_{\text{SMA}} = -373{,}39^\circ = -13{,}39^\circ$), quỹ đạo vừa đi vượt qua trục thực dương ($\angle\Gamma = -360^\circ \equiv 0^\circ$, điểm bụng áp $V_{\max}$) một góc $13{,}39^\circ$.
+    Do đó, để dừng ngay tại trục thực dương (thuần trở và gần $25\text{ mm}$ nhất), góc quay cần thiết là $2\beta l' = 360^\circ - 111{,}80^\circ = 248{,}20^\circ$:
+    \begin{equation*}
+        l' = \frac{248{,}20^\circ}{720^\circ}\lambda_g = 0{,}34472\lambda_g = 0{,}34472 \times 68{,}8102 = \mathbf{23{,}72\text{ mm}} \quad (\text{cắt bớt } 1{,}28\text{ mm}).
+    \end{equation*}
+    Tại chiều dài $l' = 23{,}72\text{ mm}$, điểm đo nằm tại $V_{\max}$ nên trở kháng thuần trở đo được là:
+    \begin{equation*}
+        Z_{\text{SMA}}(l') = R_{\max} = Z_0 \cdot \mathrm{VSWR} = 50 \times 3{,}5155 = \mathbf{175{,}78\ \Omega}.
+    \end{equation*}
+    \textit{(Chú thích: Điểm thuần trở ngắn hơn tiếp theo nằm tại $V_{\min}$ ứng với $l'' = l' - \lambda_g/4 = 6{,}52\text{ mm}$, cho $R_{\min} = 14{,}22\ \Omega$, cách xa $25\text{ mm}$ hơn nhiều. Nếu tính theo giá trị chính xác từ công thức Hammerstad $\varepsilon_{\text{eff}} = 3{,}324,\ Z_0 = 50{,}81\ \Omega$ thì $\lambda_g = 68{,}56\text{ mm}$, $Z_{\text{SMA}}(25\text{ mm}) = 149{,}14 - j64{,}20\ \Omega$ và $l' = 23{,}54\text{ mm}$ với $R_{\max} = 179{,}7\ \Omega$.)}
+\end{enumerate}
+
+\subsection{Bài 3. Phối hợp anten patch $5{,}8\text{ GHz}$ trên Rogers RO4350B bằng dây chêm hở mạch}
+
+\paragraph{Đề bài:} Một anten patch $5{,}8\text{ GHz}$ được in trên tấm Rogers RO4350B ($h = 0{,}508\text{ mm},\ \varepsilon_r = 3{,}66$) và được cấp bằng đường microstrip $Z_0 = 50\ \Omega$ ($W \approx 1{,}1\text{ mm},\ \varepsilon_{\text{eff}} = 2{,}9$). Tại mép cấp, trở kháng của anten đo được là $Z_A = 85 - j45\ \Omega$. Phối hợp trở kháng bằng một dây chêm microstrip hở mạch mắc song song.
+(a) Dùng đồ thị Smith tìm khoảng cách $d$ từ anten đến dây chêm và chiều dài $l$ của dây chêm, cho cả hai lời giải.
+(b) Chọn lời giải có dây chêm ngắn hơn và đổi ra $\text{mm}$ (có xét hiệu ứng kéo dài đường dây $\Delta l$ ở đầu hở).
+(c) Vì sao trong thực tế người ta thường tránh dây chêm dài gần $\lambda/2$?
+
+\paragraph{Lời giải:}
+Chuẩn hóa trở kháng và dẫn nạp của anten theo $Z_0 = 50\ \Omega$:
+\begin{equation*}
+    z_A = \frac{85 - j45}{50} = 1{,}7 - j0{,}9 \implies \Gamma_A = \frac{z_A - 1}{z_A + 1} = 0{,}4006\angle -33{,}69^\circ, \quad y_A = \frac{1}{z_A} = 0{,}4595 + j0{,}2432.
+\end{equation*}
+
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Tìm $(d, l)$ theo bước sóng $\lambda_g$ cho cả hai lời giải:}
+    Đi từ anten về phía nguồn một đoạn $d$ trên đường dây $50\ \Omega$ tới vị trí đặt dây chêm sao cho dẫn nạp nhìn về phía anten đạt phần thực bằng $1$: $y(d) = 1 - jb_s$. Khi đó hệ số phản xạ điện áp tại điểm nối (ngay trước dây chêm) là:
+    \begin{equation*}
+        \Gamma(d) = \frac{1 - y(d)}{1 + y(d)} = \frac{jb_s}{2 - jb_s}, \qquad |\Gamma(d)| = |\Gamma_A| = 0{,}4006.
+    \end{equation*}
+    Suy ra hai nghiệm dẫn nạp cần bù của dây chêm $y_s = +jb_s = j\tan(\beta l_{\text{điện}})$:
+    \begin{equation*}
+        b_s = \pm \frac{2|\Gamma_A|}{\sqrt{1 - |\Gamma_A|^2}} = \pm \frac{2 \times 0{,}4006}{\sqrt{1 - 0{,}4006^2}} = \pm 0{,}8745.
+    \end{equation*}
+    \begin{itemize}
+        \item \textbf{Lời giải 1 ($b_s = +0{,}8745$, dây chêm có tính dung):}
+        Tại vị trí nối, $y(d_1) = 1 - j0{,}8745 \implies \Gamma(d_1) = 0{,}4006\angle +113{,}62^\circ$:
+        \begin{align*}
+            d_1 &= \frac{\angle\Gamma_A - \angle\Gamma(d_1) \pmod{360^\circ}}{720^\circ}\lambda_g = \frac{-33{,}69^\circ - 113{,}62^\circ + 360^\circ}{720^\circ}\lambda_g = \mathbf{0{,}2954\lambda_g}, \\
+            l_{1,\text{điện}} &= \frac{\arctan(0{,}8745)}{2\pi}\lambda_g = \frac{41{,}17^\circ}{360^\circ}\lambda_g = \mathbf{0{,}1144\lambda_g}.
+        \end{align*}
+
+        \item \textbf{Lời giải 2 ($b_s = -0{,}8745$, dây chêm có tính cảm):}
+        Tại vị trí nối, $y(d_2) = 1 + j0{,}8745 \implies \Gamma(d_2) = 0{,}4006\angle -113{,}62^\circ$:
+        \begin{align*}
+            d_2 &= \frac{-33{,}69^\circ - (-113{,}62^\circ)}{720^\circ}\lambda_g = \mathbf{0{,}1110\lambda_g}, \\
+            l_{2,\text{điện}} &= \frac{180^\circ - 41{,}17^\circ}{360^\circ}\lambda_g = \mathbf{0{,}3856\lambda_g}.
+        \end{align*}
+    \end{itemize}
+
+    \item \textbf{Chọn lời giải có dây chêm ngắn hơn và đổi ra $\text{mm}$:}
+    Chọn \textbf{Lời giải 1} ($d_1 = 0{,}2954\lambda_g,\ l_{1,\text{điện}} = 0{,}1144\lambda_g$).
+    Với $f = 5{,}8\text{ GHz}$ ($\lambda_0 = 51{,}724\text{ mm}$) và $\varepsilon_{\text{eff}} = 2{,}9$:
+    \begin{equation*}
+        \lambda_g = \frac{51{,}724}{\sqrt{2{,}9}} = \mathbf{30{,}37\text{ mm}} \quad (\approx 30{,}4\text{ mm}).
+    \end{equation*}
+    Chiều dài chưa hiệu chỉnh mép hở:
+    \begin{align*}
+        d_1 &= 0{,}2954 \times 30{,}374 = \mathbf{8{,}97\text{ mm}} \ (\approx 9{,}0\text{ mm}), \\
+        l_{1,\text{điện}} &= 0{,}1144 \times 30{,}374 = \mathbf{3{,}47\text{ mm}} \ (\approx 3{,}5\text{ mm}).
+    \end{align*}
+    \textit{Hiệu chỉnh điện dung mép hở (Hammerstad):} Với $W = 1{,}1\text{ mm},\ h = 0{,}508\text{ mm} \implies W/h = 2{,}1654$ (kiểm tra công thức Hammerstad với $\varepsilon_r = 3{,}66$ cho $\varepsilon_{\text{eff}} = 2{,}85,\ Z_0 = 50{,}59\ \Omega$):
+    \begin{equation*}
+        \Delta l = 0{,}412 h \frac{(\varepsilon_{\text{eff}} + 0{,}3)(W/h + 0{,}264)}{(\varepsilon_{\text{eff}} - 0{,}258)(W/h + 0{,}8)} \approx 0{,}21\text{ mm}.
+    \end{equation*}
+    Do đó chiều dài vật lý thực tế cần chế tạo trên PCB của dây chêm là:
+    \begin{equation*}
+        l_{1,\text{vật lý}} = l_{1,\text{điện}} - \Delta l = 3{,}47 - 0{,}21 = \mathbf{3{,}26\text{ mm}} \quad (\text{hoặc } 3{,}30\text{ mm nếu tính với } \varepsilon_{\text{eff}} = 2{,}85).
+    \end{equation*}
+
+    \item \textbf{Lý do thực tế thường tránh dây chêm hở mạch dài gần $\lambda_g/2$ (như $l_2 = 0{,}3856\lambda_g$):}
+    \begin{enumerate}[label=\arabic*.]
+        \item \textbf{Băng thông hẹp và độ nhạy tần số cao:} Dẫn nạp $y_s = j\tan(\beta l)$ của dây chêm dài có đạo hàm theo tần số $\dv{b_s}{\omega} = \frac{l}{v_p}\sec^2(\beta l)$ tỉ lệ thuận với chiều dài $l$; đặc biệt vùng $\lambda_g/4 < l < \lambda_g/2$ đã đi qua điểm cộng hưởng nối tiếp $\lambda_g/4$ (ngắn mạch ảo), khiến trở kháng biến thiên nhanh theo tần số và sai số gia công ăn mòn mạch in.
+        \item \textbf{Suy hao và bức xạ ký sinh lớn:} Dây chêm dài gấp hơn 3 lần ($11{,}7\text{ mm}$ so với $3{,}5\text{ mm}$) làm tăng tổn hao đồng và điện môi ở $5{,}8\text{ GHz}$, đồng thời đoạn vi dải hở mạch dài gần $\lambda_g/2$ hoạt động giống một chấn tử bức xạ cộng hưởng, gây bức xạ ký sinh làm méo giản đồ hướng của anten patch và xuyên nhiễu với mạch lân cận.
+        \item \textbf{Chiếm diện tích bo mạch:} Dây chêm rẽ nhánh vuông góc dài gần $12\text{ mm}$ tốn nhiều diện tích bố trí layout PCB.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Bài 4. Phối hợp trở kháng trên chip cho LNA $28\text{ GHz}$ công nghệ CMOS $22\text{ nm}$}
+
+\paragraph{Đề bài:} Tầng vào của một LNA $28\text{ GHz}$ cho 5G trên công nghệ CMOS $22\text{ nm}$ có trở kháng nhìn vào cổng transistor $M_1$ (kể cả ESD) là $Z_{\text{gate}} = 15 - j45\ \Omega$. Mạng phối hợp nằm trên chip, chỉ gồm một cuộn xoắn (spiral inductor) và một tụ kim loại MOM đưa $Z_{\text{gate}}$ về $Z_0 = 50\ \Omega$.
+(a) Tính điện dung tương đương tại cổng.
+(b) Dùng đồ thị Smith thiết kế mạng hình L đưa $Z_{\text{gate}}$ về $50\ \Omega$; cho cả hai lời giải và giá trị linh kiện.
+(c) Lời giải nào khả thi hơn trên chip? Ước lượng hệ số phẩm chất $Q$ của nút phối hợp và nhận xét về băng thông.
+
+\paragraph{Lời giải:}
+Tại $f = 28\text{ GHz}$, tần số góc là $\omega = 2\pi \times 28 \times 10^9 = 1{,}75929 \times 10^{11}\text{ rad/s}$.
+
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Điện dung tương đương tại cổng transistor:}
+    \begin{itemize}
+        \item Theo mô hình nối tiếp $Z_{\text{gate}} = R_g - \frac{j}{\omega C_{g,s}} = 15 - j45\ \Omega$:
+        \begin{equation*}
+            C_{g,s} = \frac{1}{\omega |X_{\text{gate}}|} = \frac{1}{1{,}75929 \times 10^{11} \times 45} = \mathbf{126{,}31\text{ fF}}.
+        \end{equation*}
+        \item \textit{(Nếu quy đổi sang mô hình song song $Y_{\text{gate}} = \frac{1}{15 - j45} = 6{,}667 + j20{,}00\text{ mS}$ thì $C_{g,p} = \frac{B_{\text{gate}}}{\omega} = \mathbf{113{,}68\text{ fF}}$.)}
+    \end{itemize}
+
+    \item \textbf{Thiết kế mạng phối hợp hình L gồm 1 cuộn xoắn và 1 tụ MOM:}
+    Chuẩn hóa theo $Z_0 = 50\ \Omega$:
+    \begin{equation*}
+        z_{\text{gate}} = \frac{15 - j45}{50} = 0{,}3 - j0{,}9, \qquad
+        y_{\text{gate}} = \frac{1}{z_{\text{gate}}} = \frac{1}{3} + j1{,}0 \approx 0{,}3333 + j1{,}0000.
+    \end{equation*}
+    Vì $r_{\text{gate}} = 0{,}3 < 1$ và $g_{\text{gate}} = 1/3 < 1$, điểm $z_{\text{gate}}$ nằm ngoài cả hai vòng tròn $r = 1$ và $g = 1$. Do đó cả hai cấu hình hình L đều thực hiện được; yêu cầu mạng \textbf{chỉ gồm 1 cuộn cảm và 1 tụ MOM} xác định đúng hai lời giải (hai nghiệm còn lại dùng hai cuộn cảm $L$-$L$ nên bị loại):
+
+    \begin{itemize}
+        \item \textbf{Lời giải 1 (Cuộn cảm $L_s$ nối tiếp tại cổng $M_1$, tụ MOM $C_p$ song song tại pad $50\ \Omega$):}
+        Đi từ $z_{\text{gate}} = 0{,}3 - j0{,}9$ dọc theo vòng tròn $r = 0{,}3$ lên nửa trên đồ thị Smith tới giao điểm với vòng $g = 1$ tại $z_1 = 0{,}3 + j\sqrt{0{,}3(1 - 0{,}3)} = 0{,}3 + j0{,}4583$ ($y_1 = 1 - j1{,}5275$):
+        \begin{align*}
+            X_L &= 50 \times [0{,}4583 - (-0{,}9)] = +67{,}913\ \Omega \implies L_s = \frac{X_L}{\omega} = \mathbf{386{,}02\text{ pH}}, \\
+            B_C &= \frac{+1{,}5275}{50} = +30{,}551\text{ mS} \implies C_p = \frac{B_C}{\omega} = \mathbf{173{,}65\text{ fF}}.
+        \end{align*}
+
+        \item \textbf{Lời giải 2 (Cuộn cảm $L_p$ song song tại cổng $M_1$, tụ MOM $C_s$ nối tiếp tại pad $50\ \Omega$):}
+        Đi từ $y_{\text{gate}} = \frac{1}{3} + j1{,}0$ dọc theo vòng tròn dẫn nạp $g = \frac{1}{3}$ xuống nửa dưới dẫn nạp tới giao điểm với vòng $r = 1$ tại $y_2 = \frac{1}{3} - j\sqrt{\frac{1}{3}\left(1 - \frac{1}{3}\right)} = \frac{1}{3} - j\frac{\sqrt{2}}{3} \approx 0{,}3333 - j0{,}4714$ (ứng với $z_2 = \frac{1}{y_2} = 1 + j\sqrt{2} \approx 1 + j1{,}4142$):
+        \begin{align*}
+            B_L &= \frac{-0{,}4714 - 1{,}0}{50} = -29{,}428\text{ mS} \implies L_p = \frac{-1}{\omega B_L} = \mathbf{193{,}15\text{ pH}}, \\
+            X_C &= 50 \times (-\sqrt{2}) = -70{,}711\ \Omega \implies C_s = \frac{-1}{\omega X_C} = \mathbf{80{,}39\text{ fF}}.
+        \end{align*}
+    \end{itemize}
+
+    \item \textbf{Đánh giá tính khả thi trên chip CMOS $22\text{ nm}$, ước lượng hệ số phẩm chất $Q$ và băng thông:}
+    \begin{itemize}
+        \item \textbf{So sánh tính khả thi trên chip:} \textbf{Lời giải 2 ($L_p = 193{,}2\text{ pH},\ C_s = 80{,}4\text{ fF}$)} khả thi và tối ưu hơn rõ rệt trên CMOS $22\text{ nm}$ ở $28\text{ GHz}$ vì:
+        \begin{enumerate}[label=\arabic*.]
+            \item Cuộn xoắn $L_p \approx 193\text{ pH}$ nhỏ bằng đúng một nửa so với $L_s \approx 386\text{ pH}$, chỉ cần vòng kim loại đỉnh rất ngắn nên chiếm ít diện tích silicon, có tần số tự cộng hưởng (SRF) rất cao và tổn hao ký sinh thấp (giữ hệ số tạp âm NF nhỏ; trong khi ở Lời giải 1, điện trở mất mát của cuộn cảm lớn $386\text{ pH}$ mắc nối tiếp trực tiếp với $R_g = 15\ \Omega$ sẽ làm suy giảm NF đáng kể).
+            \item Tụ MOM nối tiếp $C_s = 80{,}4\text{ fF}$ vừa nhỏ gọn, vừa đóng vai trò \textbf{tụ chặn DC (DC-block)} ngay tại pad RF; đồng thời cuộn cảm song song $L_p$ ở cổng có thể cấp thiên áp DC $V_{GS}$ (qua tụ bypass AC-ground ở đầu dưới) và hỗ trợ bảo vệ ESD. \textit{(Ưu điểm riêng của Lời giải 1 là tụ song song $C_p = 173{,}7\text{ fF}$ ở phía pad có thể hấp thụ một phần điện dung ký sinh của pad RF).}
+        \end{enumerate}
+
+        \item \textbf{Ước lượng $Q$ của nút phối hợp và nhận xét băng thông:}
+        Hệ số phẩm chất nội tại tại nút cổng transistor và tại nút biến đổi trở kháng là:
+        \begin{equation*}
+            Q_{\text{gate}} = \frac{|X_{\text{gate}}|}{R_{\text{gate}}} = \frac{45}{15} = \mathbf{3{,}0}, \qquad
+            Q_{L1} = \sqrt{\frac{50}{15} - 1} = 1{,}53, \qquad
+            Q_{L2} = \sqrt{\frac{150}{50} - 1} = 1{,}41.
+        \end{equation*}
+        Hệ số phẩm chất có tải của toàn mạch phối hợp vào cỡ $Q_{\text{mạch}} \approx \frac{1}{2}Q_{\text{gate}} \div Q_{\text{gate}} \approx 1{,}5 \div 3{,}0$ (khá thấp). Do $Q$ nhỏ, mạng phối hợp có \textbf{băng thông rộng}: ước lượng băng thông tương đối $\frac{\mathrm{BW}}{f_0} \sim \frac{1}{Q_{\text{gate}}} \approx 33\%$ (cụ thể, băng thông phối hợp đạt $\mathrm{RL} \ge 10\text{ dB}$ tính chính xác là $\mathbf{4{,}4\text{ GHz}}$ hay $15{,}7\%$ cho Lời giải 1 và $\mathbf{5{,}4\text{ GHz}}$ hay $19{,}3\%$ từ $25{,}9\text{--}31{,}3\text{ GHz}$ cho Lời giải 2), hoàn toàn đáp ứng dư dả băng tần 5G NR FR2 ($26{,}5\text{--}29{,}5\text{ GHz}$).
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.25]
+    \smithgrid
+    \smithadmittanceone
+    \draw[blue!60, dashed] (0,0) circle (0.4006);
+    \draw[red!80!black, thick, ->] (-33.69:0.4006) arc (-33.69:-246.38:0.4006);
+    \draw[teal!80!black, very thick, ->] (-0.1605, 0.3671) arc (47.23:0:0.5000);
+    \fill[blue!80!black] (-33.69:0.4006) circle (0.03) node[below right, font=\scriptsize] {$z_A$};
+    \fill[red!80!black] (113.62:0.4006) circle (0.03);
+    \draw[red!80!black, thin] (113.62:0.4006) -- (-0.98, 0.58) node[left, font=\scriptsize] {$d_1 = 0{,}295\lambda_g$};
+    \fill[purple!80!black] (-113.62:0.4006) circle (0.028);
+    \draw[purple!80!black, thin] (-113.62:0.4006) -- (-0.98, -0.58) node[left, font=\scriptsize] {$d_2 = 0{,}111\lambda_g$};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(a) Bài 3: Dây chêm hở mạch $5{,}8\text{ GHz}$};
+\end{tikzpicture}
+\hspace{0.3cm}
+\begin{tikzpicture}[scale=2.25]
+    \smithgrid
+    \smithadmittanceone
+    \coordinate (ZG) at (-0.0400, -0.7200);
+    \coordinate (P1) at (-0.3684, 0.4824);
+    \coordinate (P2) at (0.3333, 0.4714);
+    % Lời giải 1 (đỏ đứt): dọc r=0.3 lên P1, rồi dọc g=1 về 0
+    \draw[red!80!black, thick, dashed, ->] (ZG) arc (249.39:141.16:0.7692);
+    \draw[red!80!black, thick, dashed, ->] (P1) arc (74.74:0:0.5000);
+    % Lời giải 2 (xanh đậm): dọc g=1/3 lên P2, rồi dọc r=1 về 0
+    \draw[blue!85!black, very thick, ->] (ZG) arc (-73.74:38.94:0.7500);
+    \draw[blue!85!black, very thick, ->] (P2) arc (109.47:180.00:0.5000);
+
+    \fill[purple!85!black] (ZG) circle (0.03);
+    \draw[purple!85!black, thin] (ZG) -- (0.55, -0.95) node[right, font=\scriptsize] {$z_{\text{gate}}$};
+    \fill[red!80!black] (P1) circle (0.026);
+    \draw[red!80!black, thin] (P1) -- (-0.98, 0.65) node[left, font=\tiny] {$P_1 (L_s+C_p)$};
+    \fill[blue!85!black] (P2) circle (0.026);
+    \draw[blue!85!black, thin] (P2) -- (0.98, 0.65) node[right, font=\tiny] {$P_2 (L_p+C_s)$};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(b) Bài 4: LNA CMOS $28\text{ GHz}$};
+\end{tikzpicture}
+\caption{Đồ thị Smith cho Bài 3 (phối hợp dây chêm anten patch $5{,}8\text{ GHz}$) và Bài 4 (hai mạng hình L dùng 1 cuộn xoắn + 1 tụ MOM cho LNA $28\text{ GHz}$).}
+\end{figure}

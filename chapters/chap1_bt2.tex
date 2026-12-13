@@ -1,0 +1,242 @@
+\section{Chương 1 -- Bài tập 2: Bộ biến đổi trở kháng $\lambda/4$ và phối hợp nhiều nguồn/tải}
+
+\subsection{Bài 1. Mạng cấp điện cho mảng hai anten qua đoạn dây $\lambda/4$}
+
+\paragraph{Đề bài:} Hai anten được nối với nhau qua một đoạn đường truyền sóng không tổn hao dài $\lambda/4$ như hình vẽ. Anten A có trở kháng $Z_A = 80 + j20\ \Omega$, anten B có trở kháng $Z_B = 45 + j30\ \Omega$ và được mắc nối tiếp với một phần tử thuần kháng $jX$. Yêu cầu dòng điện qua anten A là $I_A = 1{,}5\angle 0^\circ\text{ A}$ và dòng điện qua anten B là $I_B = 2\angle 90^\circ\text{ A}$.
+(a) Xác định $Z_0$ của đoạn $\lambda/4$ và giá trị $X$.
+(b) Tính công suất trên mỗi anten.
+(c) Tính trở kháng tổng nhìn từ đường truyền cấp tín hiệu $50\ \Omega$ và hệ số phản xạ trên đường truyền này.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0, >=Latex]
+    % Đường truyền 50 Ohm
+    \draw[thick] (-3.5, 1.2) -- (0, 1.2);
+    \draw[thick] (-3.5, -1.2) -- (0, -1.2);
+    \node[font=\footnotesize] at (-2.0, 0) {$Z_{0,\text{cấp}} = 50\ \Omega$};
+
+    % Nhánh B tại nút 1 (x = 0)
+    \draw[thick] (0, 1.2) -- (0, 0.85);
+    \draw[thick] (-0.22, 0.85) rectangle (0.22, 0.25);
+    \node[right=4pt, font=\footnotesize] at (0.22, 0.55) {$jX = ?$};
+    \draw[thick] (0, 0.25) -- (0, -0.15);
+    \draw[thick] (-0.22, -0.15) rectangle (0.22, -0.85);
+    \node[right=4pt, font=\footnotesize] at (0.22, -0.50) {$Z_B = 45 + j30\ \Omega$};
+    \draw[thick] (0, -0.85) -- (0, -1.2);
+    \draw[->, red!80!black, semithick] (-0.45, 0.9) -- (-0.45, -0.5) node[midway, left, font=\scriptsize] {$I_B$};
+
+    % Đoạn lambda/4 đến anten A (x = 3.8)
+    \draw[very thick] (0, 1.2) -- (3.8, 1.2);
+    \draw[very thick] (0, -1.2) -- (3.8, -1.2);
+    \draw[<->, thin] (0, 1.55) -- (3.8, 1.55) node[midway, above, font=\footnotesize] {$\lambda/4,\ Z_0 = ?$};
+
+    % Anten A
+    \draw[thick] (3.8, 1.2) -- (3.8, 0.45);
+    \draw[thick] (3.58, 0.45) rectangle (4.02, -0.45);
+    \node[right=4pt, font=\footnotesize] at (4.02, 0) {$Z_A = 80 + j20\ \Omega$};
+    \draw[thick] (3.8, -0.45) -- (3.8, -1.2);
+    \draw[->, blue!80!black, semithick] (3.3, 0.6) -- (3.3, -0.6) node[midway, left, font=\scriptsize] {$I_A$};
+\end{tikzpicture}
+\caption{Sơ đồ mạng cấp nguồn hai anten A và B qua đoạn đường truyền $\lambda/4$.}
+\end{figure}
+
+\paragraph{Lời giải:}
+Gọi $(V_1, I_{1,\text{dây}})$ là điện áp và dòng điện đi vào đầu trái của đoạn đường truyền $\lambda/4$ (tại nút rẽ nhánh B), và $(V_A, I_A)$ là điện áp, dòng điện tại đầu phải nối với anten A.
+
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Xác định $Z_0$ và $X$:}
+    Với đoạn đường truyền không tổn hao có chiều dài $l = \lambda/4$ ($\beta l = \pi/2 \implies \cos\beta l = 0,\ \sin\beta l = 1$), quan hệ truyền đạt điện áp -- dòng điện theo ma trận ABCD là:
+    \begin{equation*}
+        \begin{bmatrix} V_1 \\ I_{1,\text{dây}} \end{bmatrix}
+        = \begin{bmatrix} 0 & jZ_0 \\ j/Z_0 & 0 \end{bmatrix}
+          \begin{bmatrix} V_A \\ I_A \end{bmatrix}
+        \implies V_1 = j Z_0 I_A.
+    \end{equation*}
+    Mặt khác, nhánh nối tiếp $(jX + Z_B)$ mắc song song ngay tại nút $1$, nên điện áp trên nhánh này cũng chính là $V_1$:
+    \begin{equation*}
+        V_1 = I_B (Z_B + jX).
+    \end{equation*}
+    Thay $I_A = 1{,}5\angle 0^\circ = 1{,}5\text{ A}$, $I_B = 2\angle 90^\circ = j2\text{ A}$ và $Z_B = 45 + j30\ \Omega$ vào điều kiện $j Z_0 I_A = I_B(Z_B + jX)$:
+    \begin{align*}
+        j 1{,}5 Z_0 &= j2 \left[45 + j(30 + X)\right] \\
+        \iff j 1{,}5 Z_0 &= -2(30 + X) + j90.
+    \end{align*}
+    Đồng nhất phần thực và phần ảo hai vế (với $Z_0 > 0,\ X \in \mathbb{R}$):
+    \begin{align*}
+        \text{Phần thực:} \quad -2(30 + X) = 0 &\implies X = \mathbf{-30\ \Omega} \quad (\text{tụ điện bù } +j30\ \Omega \text{ của } Z_B), \\
+        \text{Phần ảo:} \quad 1{,}5 Z_0 = 90 &\implies Z_0 = \mathbf{60\ \Omega}.
+    \end{align*}
+
+    \item \textbf{Công suất bức xạ/tiêu thụ trên mỗi anten:}
+    Theo quy ước phasor biên độ đỉnh chuẩn (tương tự Bài 4 của đề):
+    \begin{align*}
+        P_A &= \frac{1}{2}|I_A|^2 \mathrm{Re}(Z_A) = \frac{1}{2} \times 1{,}5^2 \times 80 = \mathbf{90\text{ W}}, \\
+        P_B &= \frac{1}{2}|I_B|^2 \mathrm{Re}(Z_B) = \frac{1}{2} \times 2{,}0^2 \times 45 = \mathbf{90\text{ W}}.
+    \end{align*}
+    Tổng công suất cấp cho hai anten là $P_{\text{tổng}} = P_A + P_B = 180\text{ W}$.
+    \textit{(Chú thích: Nếu đề quy ước $1{,}5\text{ A}$ và $2\text{ A}$ là giá trị hiệu dụng RMS thì $P_A = |I_A|^2 R_A = 180\text{ W}$ và $P_B = |I_B|^2 R_B = 180\text{ W}$.)}
+
+    \item \textbf{Trở kháng tổng nhìn từ đường dây $50\ \Omega$ và hệ số phản xạ:}
+    \begin{itemize}
+        \item Trở kháng nhánh B sau khi bù $jX = -j30\ \Omega$:
+        \begin{equation*}
+            Z_{\text{nhánh B}} = Z_B + jX = (45 + j30) - j30 = 45\ \Omega.
+        \end{equation*}
+        \item Trở kháng nhìn vào đoạn đường truyền $\lambda/4$ ($Z_0 = 60\ \Omega$) mang tải $Z_A$:
+        \begin{equation*}
+            Z_{\text{in},\lambda/4} = \frac{Z_0^2}{Z_A} = \frac{60^2}{80 + j20} = \frac{3600(80 - j20)}{6800} = \frac{720 - j180}{17} \approx 42{,}353 - j10{,}588\ \Omega.
+        \end{equation*}
+        \item Trở kháng tổng tại điểm cấp nguồn (hai nhánh mắc song song):
+        \begin{align*}
+            Z_{\text{tổng}} &= Z_{\text{nhánh B}} \parallel Z_{\text{in},\lambda/4}
+                             = \left(\frac{1}{45} + \frac{80 + j20}{3600}\right)^{-1} = \frac{3600}{160 + j20} \\
+                            &= \frac{288 - j36}{13} \approx \mathbf{22{,}15 - j2{,}77\ \Omega} \quad (22{,}33\angle -7{,}13^\circ\ \Omega).
+        \end{align*}
+        \item Hệ số phản xạ trên đường truyền cấp tín hiệu $Z_{0,\text{cấp}} = 50\ \Omega$:
+        \begin{align*}
+            \Gamma &= \frac{Z_{\text{tổng}} - 50}{Z_{\text{tổng}} + 50}
+                    = \frac{(22{,}1538 - 50) - j2{,}7692}{(22{,}1538 + 50) - j2{,}7692} \\
+                   &= -0{,}3839 - j0{,}0531 = \mathbf{0{,}3875\angle -172{,}12^\circ}.
+        \end{align*}
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Bài 2. Bộ biến đổi trở kháng $\lambda/4$}
+
+\paragraph{Đề bài:} Một đoạn đường truyền sóng không tổn hao được dùng làm bộ biến đổi trở kháng để phối hợp tải $Z_L = 50\ \Omega$ với đường truyền chính có trở kháng đặc tính $Z_{01} = 200\ \Omega$ tại tần số $f = 300\text{ MHz}$. Vận tốc truyền sóng trên đoạn biến đổi là $v_p = 2 \times 10^8\text{ m/s}$. Tìm: (a) chiều dài của đoạn biến đổi; (b) trở kháng đặc tính của nó; (c) hệ số phản xạ tại tải và tỉ số sóng đứng trên đoạn biến đổi.
+
+\paragraph{Lời giải:}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Chiều dài đoạn biến đổi:}
+    Bước sóng trên đoạn đường dây biến đổi tại $f = 300\text{ MHz}$:
+    \begin{equation*}
+        \lambda = \frac{v_p}{f} = \frac{2 \times 10^8}{300 \times 10^6} = \frac{2}{3}\text{ m} \approx 66{,}67\text{ cm}.
+    \end{equation*}
+    Để phối hợp hai trở kháng thuần trở $200\ \Omega$ và $50\ \Omega$, đoạn biến đổi ngắn nhất có chiều dài một phần tư bước sóng:
+    \begin{equation*}
+        l = \frac{\lambda}{4} = \frac{1}{6}\text{ m} \approx \mathbf{16{,}67\text{ cm}} \qquad \left(\text{tổng quát: } l = (2k + 1)\frac{\lambda}{4},\ k \in \mathbb{N}\right).
+    \end{equation*}
+
+    \item \textbf{Trở kháng đặc tính của đoạn biến đổi ($Z_{0T}$):}
+    Điều kiện phối hợp $Z_{\text{in}} = Z_{0T}^2 / Z_L = Z_{01}$ cho ta:
+    \begin{equation*}
+        Z_{0T} = \sqrt{Z_{01} Z_L} = \sqrt{200 \times 50} = \mathbf{100\ \Omega}.
+    \end{equation*}
+
+    \item \textbf{Hệ số phản xạ tại tải và tỉ số sóng đứng (VSWR) trên đoạn biến đổi:}
+    Nhìn từ đoạn biến đổi ($Z_{0T} = 100\ \Omega$) về phía tải $Z_L = 50\ \Omega$:
+    \begin{align*}
+        \Gamma_L &= \frac{Z_L - Z_{0T}}{Z_L + Z_{0T}} = \frac{50 - 100}{50 + 100} = \mathbf{-\frac{1}{3} \approx -0{,}3333} \quad (0{,}3333\angle 180^\circ), \\
+        \mathrm{VSWR} &= \frac{1 + |\Gamma_L|}{1 - |\Gamma_L|} = \frac{1 + 1/3}{1 - 1/3} = \mathbf{2{,}0}.
+    \end{align*}
+    \textit{(Trong khi đó, trên đường truyền chính $200\ \Omega$ phía trước bộ biến đổi, mạch đã phối hợp hoàn toàn nên $\Gamma_{\text{in}} = 0$ và $\mathrm{VSWR}_1 = 1{,}0$.)}
+\end{enumerate}
+
+\subsection{Bài 3. Xác định thông số đường truyền và tải từ phép đo ngắn mạch -- hở mạch}
+
+\paragraph{Đề bài:} Trở kháng ngõ vào của một đường truyền sóng không tổn hao đo được là $Z_{\text{in}} = 37{,}5 + j24{,}1\ \Omega$ khi đầu cuối nối với tải $Z_L$, là $Z_{\text{sc}} = j89{,}4\ \Omega$ khi ngắn mạch đầu cuối và $Z_{\text{oc}} = -j62{,}9\ \Omega$ khi hở mạch đầu cuối. Tìm trở kháng đặc tính của đường truyền, trở kháng tải và chiều dài điện của đường truyền.
+
+\paragraph{Lời giải:}
+Với đường truyền không tổn hao có trở kháng đặc tính $Z_0$ và độ dài điện $\theta = \beta l$:
+\begin{equation*}
+    Z_{\text{sc}} = j Z_0 \tan(\beta l) = j89{,}4\ \Omega, \qquad
+    Z_{\text{oc}} = -j Z_0 \cot(\beta l) = -j62{,}9\ \Omega.
+\end{equation*}
+
+\begin{itemize}
+    \item \textbf{Trở kháng đặc tính $Z_0$:}
+    Nhân hai biểu thức trên ta được $Z_{\text{sc}} Z_{\text{oc}} = Z_0^2$:
+    \begin{equation*}
+        Z_0 = \sqrt{Z_{\text{sc}} Z_{\text{oc}}} = \sqrt{(j89{,}4)(-j62{,}9)} = \sqrt{5623{,}26} = \mathbf{74{,}99\ \Omega} \quad (\approx 75\ \Omega).
+    \end{equation*}
+
+    \item \textbf{Chiều dài điện của đường truyền:}
+    Chia $Z_{\text{sc}}$ cho $jZ_0$:
+    \begin{equation*}
+        \tan(\beta l) = \frac{Z_{\text{sc}}}{j Z_0} = \sqrt{-\frac{Z_{\text{sc}}}{Z_{\text{oc}}}} = \sqrt{\frac{89{,}4}{62{,}9}} = 1{,}1922.
+    \end{equation*}
+    Do $\tan(\beta l) > 0$, nghiệm cơ bản nhỏ nhất là:
+    \begin{align*}
+        \theta = \beta l &= \arctan(1{,}1922) = \mathbf{50{,}01^\circ} = \mathbf{0{,}8728\text{ rad}}, \\
+        \frac{l}{\lambda} &= \frac{50{,}01^\circ}{360^\circ} = \mathbf{0{,}1389} \quad \left(l = 0{,}1389\lambda + k\frac{\lambda}{2},\ k \in \mathbb{N}\right).
+    \end{align*}
+
+    \item \textbf{Trở kháng tải $Z_L$:}
+    Từ công thức biến đổi trở kháng đường truyền:
+    \begin{equation*}
+        Z_{\text{in}} = Z_0 \frac{Z_L + j Z_0 \tan(\beta l)}{Z_0 + j Z_L \tan(\beta l)}
+        \implies Z_L = Z_0 \frac{Z_{\text{in}} - Z_{\text{sc}}}{Z_0 - j Z_{\text{in}} \tan(\beta l)}.
+    \end{equation*}
+    Thay $Z_0 = 74{,}988\ \Omega$, $Z_{\text{sc}} = j89{,}4\ \Omega$, $\tan(\beta l) = 1{,}1922$ và $Z_{\text{in}} = 37{,}5 + j24{,}1\ \Omega$:
+    \begin{align*}
+        Z_L &= 74{,}988 \times \frac{37{,}5 + j(24{,}1 - 89{,}4)}{74{,}988 - j(37{,}5 + j24{,}1) \times 1{,}1922} \\
+            &= 74{,}988 \times \frac{37{,}5 - j65{,}3}{103{,}72 - j44{,}71} = \mathbf{40{,}03 - j29{,}96\ \Omega} \quad (\approx \mathbf{40 - j30\ \Omega}).
+    \end{align*}
+\end{itemize}
+
+\subsection{Bài 4. Cộng công suất hai nguồn qua các đoạn đường truyền $\lambda/4$}
+
+\paragraph{Đề bài:} Hai nguồn tín hiệu A và B được nối với nhau qua một đường truyền sóng không tổn hao dài $\lambda/4$ có trở kháng đặc tính $Z_0 = 75\ \Omega$. Mỗi nguồn có biên độ sức điện động $10\text{ V}$ và trở kháng nguồn $R_s = 75\ \Omega$ ($E_A = 10\angle 0^\circ\text{ V}$, $E_B = 10\angle\varphi\text{ V}$). Tổ hợp này lái một tải $Z_L = 25\ \Omega$ qua một đoạn $\lambda/4$ thứ hai có trở kháng đặc tính $Z_0 = 75\ \Omega$.
+(a) Tính công suất trên tải khi hai nguồn cùng pha ($\varphi = 0^\circ$).
+(b) Tính công suất trên tải khi $\varphi = 90^\circ$.
+(c) Góc pha $\varphi$ của nguồn B bằng bao nhiêu thì công suất trên tải lớn nhất, giá trị lớn nhất đó bằng bao nhiêu?
+
+\paragraph{Lời giải:}
+Ta tìm mạch tương đương Thévenin tại nút B (điểm nối chung giữa đầu ra đoạn $\lambda/4$ thứ nhất, nhánh nguồn B và đầu vào đoạn $\lambda/4$ thứ hai):
+\begin{itemize}
+    \item \textbf{Nhánh từ nguồn A qua đoạn $\lambda/4$ thứ nhất ($Z_0 = 75\ \Omega$):}
+    Vì nội trở nguồn A là $R_A = 75\ \Omega = Z_0$, trở kháng tương đương Thévenin nhìn ngược từ nút B về phía nguồn A là:
+    \begin{equation*}
+        Z_{\text{th},A} = \frac{Z_0^2}{R_A} = \frac{75^2}{75} = 75\ \Omega.
+    \end{equation*}
+    Khi để hở tại nút B ($I_{\text{ra},1} = 0$), theo quan hệ đoạn $\lambda/4$ ta có $V_A = jZ_0 I_{\text{ra},1} = 0$ (ngắn mạch tại đầu A), nên dòng đi vào đầu A là $I_A = \frac{E_A}{R_A} = \frac{10\angle 0^\circ}{75}\text{ A}$. Mặt khác $I_A = j\frac{V_{\text{oc},B}}{Z_0}$, suy ra điện áp hở mạch Thévenin do nguồn A tạo ra tại nút B bị trễ pha $90^\circ$:
+    \begin{equation*}
+        V_{\text{th},A} = -j Z_0 I_A = -j E_A = 10\angle -90^\circ\text{ V} = -j10\text{ V}.
+    \end{equation*}
+
+    \item \textbf{Tổng hợp hai nhánh song song tại nút B:}
+    Kết hợp $(V_{\text{th},A} = -j10\text{ V},\ Z_{\text{th},A} = 75\ \Omega)$ mắc song song với nhánh nguồn B $(E_B = 10\angle\varphi\text{ V},\ R_B = 75\ \Omega)$, mạch tương đương Thévenin tổng tại nút B là:
+    \begin{align*}
+        Z_{\text{th},B} &= Z_{\text{th},A} \parallel R_B = 75 \parallel 75 = 37{,}5\ \Omega, \\
+        V_{\text{th},B} &= \frac{V_{\text{th},A} + E_B}{2} = 5(-j + e^{j\varphi})\text{ (V)}.
+    \end{align*}
+
+    \item \textbf{Công suất truyền tới tải $Z_L = 25\ \Omega$:}
+    Nhìn từ nút B vào đoạn đường truyền $\lambda/4$ thứ hai ($Z_0 = 75\ \Omega$) nối tải $Z_L = 25\ \Omega$, trở kháng vào là thuần trở:
+    \begin{equation*}
+        Z_{\text{in},2} = \frac{Z_0^2}{Z_L} = \frac{75^2}{25} = 225\ \Omega.
+    \end{equation*}
+    Vì đoạn $\lambda/4$ thứ hai không tổn hao, công suất tác dụng trên tải $Z_L$ đúng bằng công suất đi vào $Z_{\text{in},2}$:
+    \begin{align*}
+        I_{\text{in},2} &= \frac{V_{\text{th},B}}{Z_{\text{th},B} + Z_{\text{in},2}} = \frac{5(-j + e^{j\varphi})}{37{,}5 + 225} = \frac{-j + e^{j\varphi}}{52{,}5}\text{ (A)}, \\
+        P_L(\varphi) &= \frac{1}{2} |I_{\text{in},2}|^2 Z_{\text{in},2}
+                      = \frac{1}{2} \frac{|-j + e^{j\varphi}|^2}{52{,}5^2} \times 225 \\
+                     &= \frac{2}{49} \left|\cos\varphi + j(\sin\varphi - 1)\right|^2
+                      = \frac{4}{49}(1 - \sin\varphi)\text{ (W)}.
+    \end{align*}
+    \textit{(Kiểm tra bằng dòng qua tải: $|I_L| = \frac{|V_{\text{in},2}|}{Z_0} = \frac{225|I_{\text{in},2}|}{75} = 3|I_{\text{in},2}| \implies P_L = \frac{1}{2}(9|I_{\text{in},2}|^2)\times 25 = \frac{1}{2}|I_{\text{in},2}|^2 \times 225$, hoàn toàn khớp.)}
+\end{itemize}
+
+Áp dụng công thức tổng quát $P_L(\varphi) = \frac{4}{49}(1 - \sin\varphi)\text{ (W)}$ cho từng câu:
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Khi hai nguồn cùng pha ($\varphi = 0^\circ$):}
+    \begin{equation*}
+        P_L(0^\circ) = \frac{4}{49}(1 - 0) = \frac{4}{49}\text{ W} \approx \mathbf{0{,}0816\text{ W}} = \mathbf{81{,}63\text{ mW}}.
+    \end{equation*}
+
+    \item \textbf{Khi $\varphi = 90^\circ$:}
+    \begin{equation*}
+        P_L(90^\circ) = \frac{4}{49}(1 - 1) = \mathbf{0\text{ W}}.
+    \end{equation*}
+    \textit{(Giải thích vật lý: Sóng từ nguồn A truyền qua đoạn $\lambda/4$ đến nút B mang pha $-90^\circ$, ngược pha $180^\circ$ với nguồn B có pha $+90^\circ$, nên hai nguồn triệt tiêu hoàn toàn tại nút B: $V_{\text{th},B} = 0$.)}
+
+    \item \textbf{Góc pha $\varphi$ để công suất trên tải cực đại:}
+    $P_L(\varphi) = \frac{4}{49}(1 - \sin\varphi)$ đạt cực đại khi $\sin\varphi = -1$, tức là:
+    \begin{equation*}
+        \varphi = \mathbf{-90^\circ} \quad (\text{hay } \mathbf{270^\circ}),
+    \end{equation*}
+    khi đó nguồn B trễ pha $90^\circ$ để cộng đồng pha hoàn toàn với sóng từ nguồn A truyền tới nút B. Giá trị công suất cực đại trên tải là:
+    \begin{equation*}
+        P_{L,\max} = \frac{4}{49}\left[1 - (-1)\right] = \frac{8}{49}\text{ W} \approx \mathbf{0{,}1633\text{ W}} = \mathbf{163{,}27\text{ mW}}.
+    \end{equation*}
+\end{enumerate}

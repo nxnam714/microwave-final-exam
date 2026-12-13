@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{a4paper, margin=2cm, headheight=15pt}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{physics}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,positioning,decorations.pathreplacing}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!75!black,
+    urlcolor=blue!75!black,
+    citecolor=blue!75!black,
+    pdftitle={Tổng hợp Bài tập Ôn thi Siêu cao tần EE5430},
+    pdfauthor={Nguyễn Xuân Nam - 2570462}
+}
+
+% Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{EE5430 -- Kỹ thuật Siêu cao tần}}
+\fancyhead[R]{\small\textit{Nguyễn Xuân Nam -- MSSV: 2570462}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Macro vẽ lưới đồ thị Smith chuẩn trên mặt phẳng Gamma (bán kính R_smith = 1 trong hệ tọa độ TikZ)
+\newcommand{\smithgrid}{%
+    % Vòng tròn trở kháng thực r = const: tâm (r/(r+1), 0), bán kính 1/(r+1)
+    \foreach \r in {0.2, 0.5, 1, 2, 5} {
+        \pgfmathsetmacro{\cx}{\r/(\r+1)}
+        \pgfmathsetmacro{\rad}{1/(\r+1)}
+        \draw[gray!40, thin] (\cx,0) circle (\rad);
+    }
+    % Vòng tròn r = 1 đậm hơn một chút
+    \draw[gray!70, semithick] (0.5,0) circle (0.5);
+    % Cung điện kháng x = const: tâm (1, 1/x), bán kính |1/x|, cắt trong |Gamma| <= 1
+    \begin{scope}
+        \clip (0,0) circle (1);
+        \foreach \x in {0.2, 0.5, 1, 2, 5} {
+            \pgfmathsetmacro{\cy}{1/\x}
+            \draw[gray!35, thin] (1,\cy) circle (\cy);
+            \draw[gray!35, thin] (1,-\cy) circle (\cy);
+        }
+    \end{scope}
+    % Trục thực và trục ảo
+    \draw[gray!60, thin] (-1,0) -- (1,0);
+    \draw[gray!40, thin, dashed] (0,-1) -- (0,1);
+    % Đường tròn đơn vị |Gamma| = 1
+    \draw[black, thick] (0,0) circle (1);
+    % Tâm đồ thị Smith
+    \fill[black] (0,0) circle (0.02);
+}
+
+% Thêm lưới dẫn nạp g = 1 (đối xứng qua gốc tọa độ của r = 1)
+\newcommand{\smithadmittanceone}{%
+    \draw[teal!70!black, dashed, semithick] (-0.5,0) circle (0.5);
+}
+
+\title{\textbf{TỔNG HỢP BÀI TẬP \& LỜI GIẢI CHI TIẾT}\\[4pt]
+\textbf{KỸ THUẬT SIÊU CAO TẦN (EE5430)}\\[6pt]
+\large Chương 1: Đường truyền sóng $\bullet$ Chương 2: Đồ thị Smith \& Phối hợp trở kháng\\
+\large Chương 3: Ma trận tán xạ $[S]$ $\bullet$ Chương 4: Bộ khuếch đại vi sóng}
+\author{\textbf{Nguyễn Xuân Nam}\\MSSV: 2570462}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% Chương 1: Đường truyền sóng (Transmission Lines)
+\include{chapters/chap1_bt1}
+\include{chapters/chap1_bt2}
+
+% Chương 2: Đồ thị Smith và Phối hợp trở kháng (Smith Chart & Impedance Matching)
+\include{chapters/chap2_bt1}
+\include{chapters/chap2_bt2}
+
+% Chương 3: Tham số tán xạ (Scattering Parameters)
+\include{chapters/chap3_bt1}
+
+% Chương 4: Thiết kế bộ khuếch đại vi sóng (Microwave Amplifiers)
+\include{chapters/chap4_bt1}
+\include{chapters/chap4_bt2}
+
+\end{document}

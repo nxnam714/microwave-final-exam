@@ -1,0 +1,327 @@
+\section{Chương 3 -- Bài tập 1: Ma trận tán xạ $[S]$ và phân tích mạng vi sóng}
+
+\subsection{Bài 1. Bộ suy giảm hình T phối hợp $50\ \Omega$ ($6\text{ dB}$)}
+
+\paragraph{Đề bài:} Một bộ suy giảm hình T gồm hai điện trở nối tiếp $R_1$ và một điện trở song song $R_2$ được thiết kế để phối hợp với $Z_0 = 50\ \Omega$ ở cả hai cửa và có độ suy giảm $A = 6\text{ dB}$.
+(a) Tính $R_1$ và $R_2$.
+(b) Viết ma trận $[S]$ của bộ suy giảm; mạng có thuận nghịch, phối hợp, không tổn hao không?
+(c) Cửa 2 được nối với tải $Z_L = 100\ \Omega$. Tính hệ số phản xạ $\Gamma_{\text{in}}$ nhìn vào cửa 1 và suy hao phản hồi (return loss) tại cửa 1. So sánh với suy hao phản hồi khi nối tải trực tiếp vào nguồn và rút ra công dụng của bộ suy giảm.
+(d) Trong trường hợp (c), với công suất tới $1\text{ mW}$ ở cửa 1, tính công suất phản xạ, công suất đến tải và công suất tiêu tán trong bộ suy giảm.
+
+\paragraph{Lời giải:}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Tính các điện trở $R_1$ và $R_2$:}
+    Độ suy giảm $A = 6\text{ dB}$ ứng với hệ số truyền đạt điện áp khi phối hợp là $S_{21} = 10^{-6/20} = 0{,}501187$ (tỷ số suy giảm điện áp $K_v = 1/S_{21} = 10^{6/20} = 1{,}99526$).
+    Từ hai điều kiện phối hợp trở kháng vào $Z_{\text{in}} = R_1 + \left[R_2 \parallel (R_1 + Z_0)\right] = Z_0$ và phân áp $S_{21} = \frac{V_2^-}{V_1^+} = \frac{R_2}{R_2 + R_1 + Z_0} = \frac{1}{K_v}$, ta suy ra công thức thiết kế chuẩn của bộ suy giảm hình T đối xứng:
+    \begin{align*}
+        R_1 &= Z_0 \frac{K_v - 1}{K_v + 1} = 50 \times \frac{1{,}99526 - 1}{1{,}99526 + 1} = \mathbf{16{,}61\ \Omega} \quad (16{,}6139\ \Omega), \\
+        R_2 &= \frac{2 Z_0 K_v}{K_v^2 - 1} = \frac{2 \times 50 \times 1{,}99526}{1{,}99526^2 - 1} = \mathbf{66{,}93\ \Omega} \quad (66{,}9310\ \Omega).
+    \end{align*}
+
+    \item \textbf{Ma trận tán xạ $[S]$ và tính chất mạng:}
+    Vì mạng đối xứng và phối hợp hoàn toàn ở hai cửa ($S_{11} = S_{22} = 0$) với $S_{12} = S_{21} = 10^{-6/20} = 0{,}5012$:
+    \begin{equation*}
+        [S] = \begin{bmatrix} 0 & 0{,}5012 \\ 0{,}5012 & 0 \end{bmatrix}.
+    \end{equation*}
+    \begin{itemize}
+        \item \textbf{Thuận nghịch:} \textbf{Có}, vì $[S]^T = [S]$ ($S_{12} = S_{21}$).
+        \item \textbf{Phối hợp:} \textbf{Có}, phối hợp ở cả hai cửa vì $S_{11} = S_{22} = 0$.
+        \item \textbf{Không tổn hao:} \textbf{Không} (mạng \textbf{có tổn hao}), vì $[S]^H [S] = \begin{bmatrix} 0{,}2512 & 0 \\ 0 & 0{,}2512 \end{bmatrix} \neq [I]$ ($|S_{11}|^2 + |S_{21}|^2 = 0{,}2512 < 1$).
+    \end{itemize}
+
+    \item \textbf{Hệ số phản xạ $\Gamma_{\text{in}}$ và suy hao phản hồi khi tải $Z_L = 100\ \Omega$:}
+    Hệ số phản xạ tại tải $Z_L = 100\ \Omega$:
+    \begin{equation*}
+        \Gamma_L = \frac{Z_L - Z_0}{Z_L + Z_0} = \frac{100 - 50}{100 + 50} = \frac{1}{3} \approx 0{,}3333.
+    \end{equation*}
+    Hệ số phản xạ nhìn vào cửa 1 của bộ suy giảm:
+    \begin{equation*}
+        \Gamma_{\text{in}} = S_{11} + \frac{S_{12} S_{21} \Gamma_L}{1 - S_{22} \Gamma_L} = S_{21}^2 \Gamma_L = 10^{-6/10} \times \frac{1}{3} = 0{,}25119 \times \frac{1}{3} = \mathbf{0{,}08373}.
+    \end{equation*}
+    Suy hao phản hồi tại cửa 1:
+    \begin{equation*}
+        \mathrm{RL}_1 = -20\log_{10}|\Gamma_{\text{in}}| = -20\log_{10}(0{,}08373) = \mathbf{21{,}54\text{ dB}}.
+    \end{equation*}
+    Khi nối trực tiếp tải $Z_L = 100\ \Omega$ vào nguồn $50\ \Omega$:
+    \begin{equation*}
+        \mathrm{RL}_{\text{trực tiếp}} = -20\log_{10}|\Gamma_L| = -20\log_{10}(1/3) = \mathbf{9{,}54\text{ dB}}.
+    \end{equation*}
+    \textbf{So sánh \& Công dụng:} Bộ suy giảm $A = 6\text{ dB}$ giúp tăng suy hao phản hồi thêm đúng $2A = \mathbf{12{,}00\text{ dB}}$ ($21{,}54\text{ dB}$ so với $9{,}54\text{ dB}$), vì sóng tới bị suy giảm $6\text{ dB}$ trên đường đi tới tải và sóng phản xạ bị suy giảm thêm $6\text{ dB}$ trên đường quay về nguồn. Nhờ đó, bộ suy giảm (attenuator pad) thường được chèn trước các tải/khối có phản xạ lớn để \textbf{cải thiện phối hợp trở kháng (giảm VSWR), chống dao động và bảo vệ nguồn phát hoặc bộ khuếch đại khỏi sóng phản xạ mạnh}.
+
+    \item \textbf{Phân bố công suất khi công suất sóng tới cửa 1 là $P_1^+ = 1\text{ mW}$:}
+    \begin{itemize}
+        \item \textbf{Công suất phản xạ tại cửa 1:}
+        \begin{equation*}
+            P_{\text{px},1} = |\Gamma_{\text{in}}|^2 P_1^+ = 0{,}08373^2 \times 1\text{ mW} = \mathbf{0{,}00701\text{ mW}} \quad (7{,}01\ \mu\text{W}).
+        \end{equation*}
+        \item \textbf{Công suất đưa đến tải $Z_L$:}
+        Vì $S_{22} = 0$, sóng đi ra khỏi cửa 2 hướng tới tải là $b_2 = S_{21} a_1$ (công suất sóng tới tải $|b_2|^2 = |S_{21}|^2 P_1^+ = 0{,}25119\text{ mW}$), và sóng phản xạ từ tải về cửa 2 là $|a_2|^2 = |\Gamma_L|^2 |b_2|^2$. Công suất tác dụng thực truyền cho tải là:
+        \begin{align*}
+            P_L &= |b_2|^2 (1 - |\Gamma_L|^2) = |S_{21}|^2 (1 - |\Gamma_L|^2) P_1^+ \\
+                &= 0{,}25119 \times \left(1 - \frac{1}{9}\right) = \mathbf{0{,}22328\text{ mW}} \quad (223{,}28\ \mu\text{W}).
+        \end{align*}
+        \item \textbf{Công suất tiêu tán nhiệt trong bộ suy giảm:}
+        Theo bảo toàn năng lượng giữa công suất đi vào cửa 1 ($P_{\text{in},1} = P_1^+ - P_{\text{px},1}$) và công suất ra tải $P_L$:
+        \begin{equation*}
+            P_{\text{tiêu tán}} = (P_1^+ - P_{\text{px},1}) - P_L = (1 - 0{,}00701) - 0{,}22328 = \mathbf{0{,}76971\text{ mW}} \quad (769{,}71\ \mu\text{W}).
+        \end{equation*}
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Bài 2. Bộ chia công suất Wilkinson hai nhánh trên FR-4 ở $2\text{ GHz}$}
+
+\paragraph{Đề bài:} Bộ chia Wilkinson hai nhánh chia đều thực hiện bằng microstrip trên FR-4 cho tần số $f = 2\text{ GHz}$, hệ thống $Z_0 = 50\ \Omega$, hằng số điện môi hiệu dụng của đường $70{,}7\ \Omega$ là $\varepsilon_{\text{eff}} = 3{,}17$.
+(a) Xác định trở kháng đặc tính và chiều dài vật lý của hai nhánh, giá trị điện trở cách ly $R$.
+(b) Giải thích ý nghĩa vật lý của từng phần tử trong $[S] = \frac{-j}{\sqrt{2}}\begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 0 \\ 1 & 0 & 0 \end{bmatrix}$. Mạng có thuận nghịch, không tổn hao không?
+(c) Tính công suất ra ở mỗi cửa và công suất tiêu tán trên $R$ trong 4 trường hợp kích thích.
+(d) Cấp tín hiệu vào cửa 1, cửa 2 nối máy thu $50\ \Omega$, cửa 3 bị nối nhầm với tải $75\ \Omega$. Tính hệ số phản xạ nhìn vào cửa 1 và hệ số truyền đến cửa 2.
+
+\paragraph{Lời giải:}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Thông số thiết kế vật lý của bộ chia Wilkinson:}
+    \begin{itemize}
+        \item Trở kháng đặc tính mỗi nhánh $\lambda_g/4$: $Z_{\text{nhánh}} = Z_0\sqrt{2} = 50\sqrt{2} = \mathbf{70{,}71\ \Omega}$.
+        \item Điện trở cách ly giữa cửa 2 và cửa 3: $R = 2 Z_0 = 2 \times 50 = \mathbf{100\ \Omega}$.
+        \item Bước sóng dẫn sóng và chiều dài vật lý của mỗi nhánh tại $f = 2\text{ GHz}$ ($\lambda_0 = 150\text{ mm}$):
+        \begin{equation*}
+            \lambda_g = \frac{\lambda_0}{\sqrt{\varepsilon_{\text{eff}}}} = \frac{150}{\sqrt{3{,}17}} = 84{,}25\text{ mm} \implies l = \frac{\lambda_g}{4} = \mathbf{21{,}06\text{ mm}}.
+        \end{equation*}
+    \end{itemize}
+
+    \item \textbf{Ý nghĩa vật lý của ma trận $[S]$ và tính chất mạng:}
+    \begin{itemize}
+        \item $S_{11} = S_{22} = S_{33} = 0$: Cả 3 cửa đều được \textbf{phối hợp trở kháng hoàn toàn} với $50\ \Omega$ khi các cửa còn lại kết cuối $50\ \Omega$.
+        \item $S_{23} = S_{32} = 0$: Hai cửa ra 2 và 3 \textbf{cách ly lý tưởng} với nhau (tín hiệu đi vào cửa 2 không lọt sang cửa 3 và ngược lại, độ cách ly $\to \infty\text{ dB}$).
+        \item $S_{21} = S_{31} = \frac{-j}{\sqrt{2}} = \frac{1}{\sqrt{2}}\angle -90^\circ$: Công suất cấp vào cửa 1 được \textbf{chia đều} cho cửa 2 và cửa 3 ($|S_{21}|^2 = |S_{31}|^2 = \frac{1}{2}$ hay $-3{,}01\text{ dB}$), đồng pha với nhau và trễ pha $90^\circ$ so với cửa 1 (do chiều dài nhánh $\lambda_g/4$).
+        \item $S_{12} = S_{13} = \frac{-j}{\sqrt{2}}$: Hệ số truyền ngược từ cửa 2 hoặc cửa 3 về cửa 1 có suy hao $3\text{ dB}$ và trễ pha $90^\circ$.
+        \item \textbf{Thuận nghịch:} \textbf{Có}, vì $[S]^T = [S]$.
+        \item \textbf{Không tổn hao:} \textbf{Không phải mạng không tổn hao tổng quát} vì $[S]$ không phải ma trận unita: $[S]^H[S] = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0{,}5 & 0{,}5 \\ 0 & 0{,}5 & 0{,}5 \end{bmatrix} \neq [I]$. Cụ thể, mạng không tổn hao khi cấp nguồn vào cửa 1 (hoặc kích thích chẵn ở cửa 2, 3 vì $V_2 = V_3 \implies I_R = 0$), nhưng \textbf{có tổn hao trên điện trở $R = 100\ \Omega$} khi kích thích không đối xứng (có thành phần mode lẻ) tại cửa 2, 3.
+    \end{itemize}
+
+    \item \textbf{Công suất ra các cửa (khi kết cuối $50\ \Omega$) và công suất tiêu tán trên $R$:}
+    Từ $[b] = [S][a]$ với quy ước chuẩn hóa công suất $P_k = |a_k|^2$ (sóng tới), $P_{k,\text{ra}} = |b_k|^2$ và $P_R = P_{\text{tổng vào}} - \sum_{k=1}^{3}|b_k|^2$:
+    \begin{enumerate}[label=\arabic*.]
+        \item \textbf{$1\text{ W}$ vào cửa 1} ($a_1 = 1,\ a_2 = a_3 = 0$):
+        $b_1 = 0,\ b_2 = b_3 = \frac{-j}{\sqrt{2}} \implies P_{1,\text{ra}} = 0,\ \mathbf{P_{2,\text{ra}} = 0{,}5\text{ W}},\ \mathbf{P_{3,\text{ra}} = 0{,}5\text{ W}},\ \mathbf{P_R = 0\text{ W}}$.
+        \item \textbf{$1\text{ W}$ vào cửa 2} ($a_2 = 1,\ a_1 = a_3 = 0$):
+        $b_1 = \frac{-j}{\sqrt{2}},\ b_2 = b_3 = 0 \implies \mathbf{P_{1,\text{ra}} = 0{,}5\text{ W}},\ P_{2,\text{ra}} = P_{3,\text{ra}} = 0,\ \mathbf{P_R = 0{,}5\text{ W}}$ (một nửa công suất truyền về cửa 1, một nửa tiêu tán trên $R$).
+        \item \textbf{$1\text{ W}$ vào mỗi cửa 2 và 3 cùng pha} ($a_2 = 1,\ a_3 = 1,\ a_1 = 0$, tổng $P_{\text{vào}} = 2\text{ W}$):
+        $b_1 = \frac{-j}{\sqrt{2}}(1 + 1) = -j\sqrt{2},\ b_2 = b_3 = 0 \implies \mathbf{P_{1,\text{ra}} = 2{,}0\text{ W}},\ P_{2,\text{ra}} = P_{3,\text{ra}} = 0,\ \mathbf{P_R = 0\text{ W}}$ (bộ cộng công suất đồng pha không tổn hao).
+        \item \textbf{$1\text{ W}$ vào mỗi cửa 2 và 3 ngược pha} ($a_2 = 1,\ a_3 = -1,\ a_1 = 0$, tổng $P_{\text{vào}} = 2\text{ W}$):
+        $b_1 = \frac{-j}{\sqrt{2}}(1 - 1) = 0,\ b_2 = b_3 = 0 \implies P_{1,\text{ra}} = P_{2,\text{ra}} = P_{3,\text{ra}} = \mathbf{0\text{ W}},\ \mathbf{P_R = 2{,}0\text{ W}}$ (toàn bộ công suất mode lẻ bị hấp thụ trên $R$).
+    \end{enumerate}
+
+    \item \textbf{Khi cửa 2 nối máy thu $50\ \Omega$ ($a_2 = 0$), cửa 3 nối nhầm tải $Z_{L3} = 75\ \Omega$:}
+    Hệ số phản xạ tại tải cửa 3 là $\Gamma_3 = \frac{75 - 50}{75 + 50} = 0{,}20$, nên $a_3 = \Gamma_3 b_3$. Khai triển $[b] = [S][a]$ với $a_2 = 0$:
+    \begin{align*}
+        b_3 &= S_{31} a_1 = \frac{-j}{\sqrt{2}} a_1 \implies a_3 = 0{,}20 \left(\frac{-j}{\sqrt{2}} a_1\right), \\
+        b_1 &= S_{13} a_3 = \left(\frac{-j}{\sqrt{2}}\right)^2 (0{,}20) a_1 = -0{,}10\,a_1 \implies \Gamma_{\text{in},1} = \frac{b_1}{a_1} = \mathbf{-0{,}10 = 0{,}10\angle 180^\circ}, \\
+        b_2 &= S_{21} a_1 + S_{23} a_3 = \frac{-j}{\sqrt{2}} a_1 \implies T_{21} = \frac{b_2}{a_1} = \mathbf{\frac{-j}{\sqrt{2}} = 0{,}7071\angle -90^\circ}.
+    \end{align*}
+    \textit{Nhận xét:} Nhờ $S_{23} = 0$ và $S_{33} = 0$, sóng phản xạ từ tải nối nhầm ở cửa 3 bị chia một nửa tiêu tán trên $R$ và một nửa quay về cửa 1, hoàn toàn \textbf{không ảnh hưởng tới tín hiệu truyền sang máy thu ở cửa 2}.
+\end{enumerate}
+
+\subsection{Bài 3. Bộ chia công suất điện trở ba cửa nối hình sao}
+
+\paragraph{Đề bài:} Bộ chia gồm ba điện trở $R_s = Z_0/3$ nối hình sao ($Z_0 = 50\ \Omega$).
+(a) Chứng minh mỗi cửa đều phối hợp khi hai cửa còn lại kết cuối bằng $50\ \Omega$.
+(b) Tìm ma trận $[S]$.
+(c) Khi cấp công suất vào cửa 1, công suất ra ở cửa 2 và 3 bằng bao nhiêu ($\text{dB}$)? Bao nhiêu công suất bị tiêu tán? Độ cách ly giữa cửa 2 và 3 bằng bao nhiêu?
+(d) Cửa 2 nối máy thu $50\ \Omega$, cửa 3 nối tải $75\ \Omega$. Tìm ma trận tán xạ rút gọn của mạng hai cửa từ cửa 1 đến cửa 2 và so sánh với Bài 2(d).
+
+\paragraph{Lời giải:}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Chứng minh điều kiện phối hợp ở mỗi cửa:}
+    Khi cửa 2 và cửa 3 kết cuối bằng tải $Z_0$, mỗi nhánh từ nút sao trung tâm nhìn ra cửa 2 (hoặc cửa 3) có tổng trở $\frac{Z_0}{3} + Z_0 = \frac{4}{3}Z_0$. Hai nhánh này mắc song song cho trở kháng tại nút tâm là $\frac{1}{2}\left(\frac{4}{3}Z_0\right) = \frac{2}{3}Z_0$. Cộng với điện trở nhánh cửa 1 ($\frac{Z_0}{3}$), trở kháng nhìn vào cửa 1 là:
+    \begin{equation*}
+        Z_{\text{in},1} = \frac{Z_0}{3} + \left[\left(\frac{Z_0}{3} + Z_0\right) \parallel \left(\frac{Z_0}{3} + Z_0\right)\right] = \frac{Z_0}{3} + \frac{2Z_0}{3} = Z_0 = 50\ \Omega.
+    \end{equation*}
+    Do tính đối xứng hoàn toàn giữa ba cửa, $Z_{\text{in},1} = Z_{\text{in},2} = Z_{\text{in},3} = Z_0 \implies S_{11} = S_{22} = S_{33} = 0$ (đpcm).
+
+    \item \textbf{Tìm ma trận $[S]$:}
+    Khi kích thích sóng tới $V_1^+$ vào cửa 1 (cửa 2 và 3 nối $Z_0$), vì cửa 1 phối hợp ($V_1^- = 0$) nên điện áp tại cửa 1 là $V_1 = V_1^+$. Điện áp tại nút sao trung tâm theo phân áp giữa $\frac{Z_0}{3}$ và $\frac{2}{3}Z_0$ là:
+    \begin{equation*}
+        V_{\text{tâm}} = V_1^+ \frac{\frac{2}{3}Z_0}{\frac{1}{3}Z_0 + \frac{2}{3}Z_0} = \frac{2}{3}V_1^+.
+    \end{equation*}
+    Điện áp ra trên tải $Z_0$ tại cửa 2 là:
+    \begin{equation*}
+        V_2^- = V_{\text{tâm}} \frac{Z_0}{\frac{Z_0}{3} + Z_0} = \left(\frac{2}{3}V_1^+\right)\frac{3}{4} = \frac{1}{2}V_1^+ \implies S_{21} = \frac{V_2^-}{V_1^+} = \frac{1}{2}.
+    \end{equation*}
+    Do đối xứng giữa mọi cặp cửa, $S_{ij} = 0{,}5$ với mọi $i \neq j$:
+    \begin{equation*}
+        [S] = \begin{bmatrix} 0 & 0{,}5 & 0{,}5 \\ 0{,}5 & 0 & 0{,}5 \\ 0{,}5 & 0{,}5 & 0 \end{bmatrix}.
+    \end{equation*}
+
+    \item \textbf{Suy hao chia công suất, tổn hao nhiệt và độ cách ly:}
+    \begin{itemize}
+        \item Công suất ra ở cửa 2 và cửa 3 so với cửa 1:
+        \begin{equation*}
+            \frac{P_2}{P_1} = \frac{P_3}{P_1} = |S_{21}|^2 = 0{,}25 \implies 10\log_{10}(0{,}25) = \mathbf{-6{,}02\text{ dB}}.
+        \end{equation*}
+        \item Phần trăm công suất bị tiêu tán trong ba điện trở:
+        \begin{equation*}
+            P_{\text{tiêu tán}} = P_1 - (P_2 + P_3) = P_1 - 0{,}50\,P_1 = \mathbf{0{,}50\,P_1} \quad (\text{tiêu tán } \mathbf{50\%}\text{ công suất vào}).
+        \end{equation*}
+        \item Độ cách ly giữa cửa 2 và cửa 3:
+        \begin{equation*}
+            I_{32} = -20\log_{10}|S_{32}| = -20\log_{10}(0{,}5) = \mathbf{6{,}02\text{ dB}}.
+        \end{equation*}
+    \end{itemize}
+
+    \item \textbf{Ma trận tán xạ rút gọn 2 cửa $(1, 2)$ khi cửa 3 kết cuối $Z_{L3} = 75\ \Omega$ và so sánh với Bài 2(d):}
+    Với $\Gamma_3 = \frac{75 - 50}{75 + 50} = 0{,}20$, ta có $a_3 = \Gamma_3 b_3$. Từ phương trình hàng 3 của ma trận $[S]$:
+    \begin{equation*}
+        b_3 = 0{,}5 a_1 + 0{,}5 a_2 \implies a_3 = 0{,}20(0{,}5 a_1 + 0{,}5 a_2) = 0{,}10 a_1 + 0{,}10 a_2.
+    \end{equation*}
+    Thế $a_3$ vào hai phương trình của $b_1$ và $b_2$:
+    \begin{align*}
+        b_1 &= 0{,}5 a_2 + 0{,}5 a_3 = 0{,}05 a_1 + 0{,}55 a_2, \\
+        b_2 &= 0{,}5 a_1 + 0{,}5 a_3 = 0{,}55 a_1 + 0{,}05 a_2.
+    \end{align*}
+    Vậy ma trận tán xạ rút gọn hai cửa $(1 \leftrightarrow 2)$ là:
+    \begin{equation*}
+        [S'] = \begin{bmatrix} \mathbf{0{,}05} & \mathbf{0{,}55} \\ \mathbf{0{,}55} & \mathbf{0{,}05} \end{bmatrix}.
+    \end{equation*}
+    \textbf{So sánh với bộ chia Wilkinson ở Bài 2(d):}
+    Khi cửa 2 nối máy thu $50\ \Omega$ ($a_2 = 0$), bộ chia điện trở có hệ số phản xạ cửa 1 nhỏ hơn ($|\Gamma_{\text{in},1}| = 0{,}05$ so với $0{,}10$ do suy hao nội lớn hơn), \textbf{nhưng} hệ số truyền sang cửa 2 bị biến đổi từ $0{,}50$ lên $0{,}55$ (lệch biên độ $+10\%$ hay $+0{,}83\text{ dB}$) và bản thân bộ chia điện trở mất tới $6\text{ dB}$ suy hao truyền đạt. Ngược lại, bộ chia Wilkinson vừa đạt suy hao chia lý tưởng $3\text{ dB}$ (không mất mát nhiệt ở mode chẵn), vừa cách ly hoàn toàn cửa 2 khỏi phản xạ lỗi từ cửa 3 ($T_{21}$ giữ nguyên không đổi bằng $-j/\sqrt{2}$).
+\end{enumerate}
+
+\subsection{Bài 4. Bộ khuếch đại transistor và tải không phối hợp ở $2\text{ GHz}$}
+
+\paragraph{Đề bài:} Một transistor ở $2\text{ GHz}$ có thông số tán xạ ($Z_0 = 50\ \Omega$): $S_{11} = 0{,}6\angle -160^\circ$, $S_{21} = 4\angle 60^\circ$, $S_{12} = 0{,}05\angle 40^\circ$, $S_{22} = 0{,}4\angle -45^\circ$. Nguồn có nội trở $R_s = 50\ \Omega$.
+(a) Với $Z_L = 50\ \Omega$: tính $\Gamma_{\text{in}}$.
+(b) Với $Z_L = 25\ \Omega$: tính $\Gamma_L,\ \Gamma_{\text{in}}$.
+(c) Tính $\Gamma_{\text{out}}$ và nhận xét về việc phối hợp trở kháng cần làm ở hai phía của transistor.
+
+\paragraph{Lời giải:}
+Ta có tích hồi tiếp nội $S_{12} S_{21} = (0{,}05\angle 40^\circ)(4\angle 60^\circ) = 0{,}20\angle 100^\circ$. Nguồn $R_s = 50\ \Omega = Z_0$ nên $\Gamma_S = 0$.
+
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Khi tải phối hợp $Z_L = 50\ \Omega$ ($\Gamma_L = 0$):}
+    \begin{equation*}
+        \Gamma_{\text{in}} = S_{11} + \frac{S_{12} S_{21} \Gamma_L}{1 - S_{22} \Gamma_L} = S_{11} = \mathbf{0{,}60\angle -160^\circ}.
+    \end{equation*}
+
+    \item \textbf{Khi tải không phối hợp $Z_L = 25\ \Omega$:}
+    \begin{align*}
+        \Gamma_L &= \frac{25 - 50}{25 + 50} = -\frac{1}{3} = \mathbf{0{,}3333\angle 180^\circ}, \\
+        \Gamma_{\text{in}} &= 0{,}6\angle -160^\circ + \frac{(0{,}20\angle 100^\circ)(-1/3)}{1 - (0{,}4\angle -45^\circ)(-1/3)}
+                            = (-0{,}5638 - j0{,}2052) + (0{,}0156 - j0{,}0587) \\
+                           &= -0{,}5482 - j0{,}2639 = \mathbf{0{,}6084\angle -154{,}30^\circ}.
+    \end{align*}
+
+    \item \textbf{Hệ số phản xạ ngõ ra $\Gamma_{\text{out}}$ và nhận xét phối hợp trở kháng:}
+    Vì nguồn có nội trở $R_s = 50\ \Omega$ ($\Gamma_S = 0$):
+    \begin{equation*}
+        \Gamma_{\text{out}} = S_{22} + \frac{S_{12} S_{21} \Gamma_S}{1 - S_{11} \Gamma_S} = S_{22} = \mathbf{0{,}40\angle -45^\circ}.
+    \end{equation*}
+    \textbf{Nhận xét:}
+    \begin{itemize}
+        \item Cả ngõ vào ($|\Gamma_{\text{in}}| \approx 0{,}60 \implies \mathrm{VSWR}_{\text{in}} = 4{,}0$, phản xạ mất $36\%$ công suất tới) và ngõ ra ($|\Gamma_{\text{out}}| = 0{,}40 \implies \mathrm{VSWR}_{\text{out}} = 2{,}33$, phản xạ mất $16\%$ công suất) đều bị lệch phối hợp đáng kể so với $50\ \Omega$; trong đó ngõ vào lệch mạnh hơn nên cần ưu tiên mạng phối hợp ngõ vào và ngõ ra để đạt độ lợi truyền đạt tối đa.
+        \item Do transistor có truyền ngược $S_{12} = 0{,}05 \neq 0$ (mạng song hướng), sự thay đổi tải từ $50\ \Omega$ sang $25\ \Omega$ làm dịch chuyển $\Gamma_{\text{in}}$ từ $0{,}600\angle -160^\circ$ sang $0{,}608\angle -154{,}3^\circ$; tuy nhiên mức dịch chuyển này khá nhỏ vì $|S_{12}S_{21}| = 0{,}20$ vừa phải. Để truyền công suất cực đại từ nguồn $50\ \Omega$ tới tải, cần thiết kế mạng phối hợp liên hợp đồng thời ($\Gamma_S = \Gamma_{\text{in}}^*,\ \Gamma_L = \Gamma_{\text{out}}^*$).
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Bài 5. Phân tích chuỗi nối tầng vi sóng và kiểm chứng bằng ma trận ABCD}
+
+\paragraph{Đề bài:} Ngõ ra của bộ khuếch đại ở Bài 4 được nối qua một đoạn đường truyền không tổn hao $50\ \Omega$ có độ dài điện $\theta = 45^\circ$ ($\lambda/8$), rồi qua bộ suy giảm $6\text{ dB}$ ở Bài 1, đến tải $Z_L = 25\ \Omega$. Nguồn $50\ \Omega$ nối vào ngõ vào bộ khuếch đại.
+(a) Tính lần lượt $\Gamma_L, \Gamma_B, \Gamma_A$ tại các mặt phẳng C, B, A.
+(b) Tính $\Gamma_{\text{in}}$ tại ngõ vào bộ khuếch đại (mặt phẳng P).
+(c) Tính độ lợi chuyển đổi của bộ khuếch đại, tỉ lệ công suất bộ suy giảm chuyển đến tải và độ lợi chuyển đổi của cả chuỗi từ nguồn đến tải ($\text{dB}$).
+(d) Kiểm tra kết quả bằng cách nhân ma trận ABCD của ba phần tử, đổi sang $[S]$ của cả chuỗi và áp dụng công thức $\Gamma_{\text{in}}, G_T$ cho mạng hai cửa có tải.
+
+\paragraph{Lời giải:}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Các hệ số phản xạ tại mặt phẳng C, B và A:}
+    \begin{itemize}
+        \item \textbf{Tại mặt phẳng C} (ngay trước tải $Z_L = 25\ \Omega$):
+        \begin{equation*}
+            \Gamma_L = \frac{25 - 50}{25 + 50} = -\frac{1}{3} = \mathbf{0{,}3333\angle 180^\circ}.
+        \end{equation*}
+        \item \textbf{Tại mặt phẳng B} (nhìn vào cửa 1 của bộ suy giảm $6\text{ dB}$ có $S_{11,\text{att}} = S_{22,\text{att}} = 0,\ S_{21,\text{att}} = 10^{-6/20} = 0{,}501187$):
+        \begin{equation*}
+            \Gamma_B = S_{21,\text{att}}^2 \Gamma_L = 0{,}251189 \times \left(-\frac{1}{3}\right) = -0{,}08373 = \mathbf{0{,}08373\angle 180^\circ}.
+        \end{equation*}
+        \item \textbf{Tại mặt phẳng A} (nhìn qua đoạn đường truyền $50\ \Omega$ không tổn hao có $\theta = 45^\circ \implies 2\theta = 90^\circ$):
+        \begin{equation*}
+            \Gamma_A = \Gamma_B e^{-j2\theta} = (0{,}08373\angle 180^\circ) e^{-j90^\circ} = \mathbf{0{,}08373\angle 90^\circ} = +j0{,}08373.
+        \end{equation*}
+    \end{itemize}
+
+    \item \textbf{Hệ số phản xạ $\Gamma_{\text{in}}$ tại ngõ vào bộ khuếch đại (mặt phẳng P):}
+    Bộ khuếch đại nhìn thấy hệ số phản xạ tải hiệu dụng là $\Gamma_A = 0{,}08373\angle 90^\circ$:
+    \begin{align*}
+        \Gamma_{\text{in}} &= S_{11} + \frac{S_{12} S_{21} \Gamma_A}{1 - S_{22} \Gamma_A}
+                            = 0{,}6\angle -160^\circ + \frac{(0{,}20\angle 100^\circ)(0{,}08373\angle 90^\circ)}{1 - (0{,}4\angle -45^\circ)(0{,}08373\angle 90^\circ)} \\
+                           &= -0{,}5807 - j0{,}2085 = \mathbf{0{,}6170\angle -160{,}24^\circ}.
+    \end{align*}
+
+    \item \textbf{Độ lợi chuyển đổi của bộ khuếch đại, hiệu suất truyền công suất của bộ suy giảm và độ lợi cả chuỗi:}
+    \begin{itemize}
+        \item \textbf{Độ lợi chuyển đổi (transducer power gain) của riêng bộ khuếch đại} (với nguồn $\Gamma_S = 0$ và tải hiệu dụng tại mặt phẳng A là $\Gamma_A$):
+        \begin{align*}
+            G_{T,\text{amp}} = \frac{P_A}{P_{\text{avs}}}
+                            &= |S_{21}|^2 \frac{1 - |\Gamma_A|^2}{|1 - S_{22}\Gamma_A|^2}
+                             = 4^2 \times \frac{1 - 0{,}08373^2}{|1 - (0{,}4\angle -45^\circ)(0{,}08373\angle 90^\circ)|^2} \\
+                            &= \frac{15{,}8878}{0{,}95376} = \mathbf{16{,}6582} \implies \mathbf{12{,}22\text{ dB}} \quad (12{,}2163\text{ dB}).
+        \end{align*}
+
+        \item \textbf{Tỉ lệ công suất bộ suy giảm chuyển đến tải} (độ lợi công suất tác dụng $G_{P,\text{att}} = P_L / P_B$, lưu ý đoạn dây $\lambda/8$ không tổn hao nên $P_B = P_A$):
+        Tại ngõ vào B của bộ suy giảm, công suất tác dụng đi vào là $P_B = |a_B|^2 (1 - |\Gamma_B|^2)$; tại ngõ ra C, do $S_{22,\text{att}} = 0$ nên công suất tác dụng đưa tới tải $Z_L$ là $P_L = |S_{21,\text{att}}|^2 |a_B|^2 (1 - |\Gamma_L|^2)$. Suy ra:
+        \begin{align*}
+            \eta_{\text{att}} = G_{P,\text{att}} &= \frac{P_L}{P_B} = |S_{21,\text{att}}|^2 \frac{1 - |\Gamma_L|^2}{1 - |\Gamma_B|^2} \\
+            &= 0{,}251189 \times \frac{1 - (1/3)^2}{1 - 0{,}08373^2} = \mathbf{0{,}22486} \implies \mathbf{-6{,}48\text{ dB}} \quad (-6{,}4810\text{ dB}).
+        \end{align*}
+
+        \item \textbf{Độ lợi chuyển đổi của toàn bộ chuỗi từ nguồn đến tải:}
+        \begin{align*}
+            G_{T,\text{chuỗi}} &= \frac{P_L}{P_{\text{avs}}} = \frac{P_A}{P_{\text{avs}}} \cdot \frac{P_B}{P_A} \cdot \frac{P_L}{P_B} = G_{T,\text{amp}} \cdot 1 \cdot G_{P,\text{att}} \\
+                               &= 16{,}6582 \times 0{,}22486 = \mathbf{3{,}7457} \implies 12{,}2163 - 6{,}4810 = \mathbf{5{,}74\text{ dB}} \quad (5{,}7353\text{ dB}).
+        \end{align*}
+    \end{itemize}
+
+    \item \textbf{Kiểm chứng độc lập bằng phép nhân ma trận ABCD của 3 phần tử:}
+    Chuyển từng phần tử sang ma trận $[ABCD]$ (với $Z_0 = 50\ \Omega$):
+    \begin{itemize}
+        \item \textbf{Bộ khuếch đại} (từ công thức đổi $[S] \to [ABCD]$):
+        \begin{equation*}
+            [T]_{\text{amp}} = \begin{bmatrix}
+                0{,}04726\angle -32{,}74^\circ & 4{,}9534\angle -107{,}42^\circ\ \Omega \\
+                2{,}9161 \times 10^{-3}\angle -40{,}33^\circ\text{ S} & 0{,}25369\angle -59{,}49^\circ
+            \end{bmatrix}.
+        \end{equation*}
+        \item \textbf{Đoạn đường truyền $50\ \Omega,\ \theta = 45^\circ$} ($\cos 45^\circ = \sin 45^\circ = \frac{\sqrt{2}}{2} = 0{,}70711$):
+        \begin{equation*}
+            [T]_{\text{dây}} = \begin{bmatrix} \cos\theta & jZ_0\sin\theta \\ j\frac{\sin\theta}{Z_0} & \cos\theta \end{bmatrix}
+                             = \begin{bmatrix} 0{,}70711 & j35{,}3553\ \Omega \\ j0{,}014142\text{ S} & 0{,}70711 \end{bmatrix}.
+        \end{equation*}
+        \item \textbf{Bộ suy giảm hình T $6\text{ dB}$} ($R_1 = 16{,}6139\ \Omega,\ R_2 = 66{,}9310\ \Omega$):
+        \begin{equation*}
+            [T]_{\text{att}} = \begin{bmatrix} 1 + \frac{R_1}{R_2} & 2R_1 + \frac{R_1^2}{R_2} \\ \frac{1}{R_2} & 1 + \frac{R_1}{R_2} \end{bmatrix}
+                             = \begin{bmatrix} 1{,}24823 & 37{,}3519\ \Omega \\ 0{,}014941\text{ S} & 1{,}24823 \end{bmatrix}.
+        \end{equation*}
+    \end{itemize}
+    Nhân ba ma trận theo thứ tự nối tầng $[T]_{\text{chuỗi}} = [T]_{\text{amp}} [T]_{\text{dây}} [T]_{\text{att}}$:
+    \begin{equation*}
+        [T]_{\text{chuỗi}} = \begin{bmatrix}
+            0{,}13990\angle -33{,}73^\circ & 5{,}1331\angle -49{,}03^\circ\ \Omega \\
+            8{,}1940 \times 10^{-3}\angle -3{,}69^\circ\text{ S} & 0{,}37893\angle -11{,}67^\circ
+        \end{bmatrix}.
+    \end{equation*}
+    Đổi ngược $[T]_{\text{chuỗi}}$ sang ma trận tán xạ tổng $[S]_{\text{chuỗi}}$ (chuẩn $Z_0 = 50\ \Omega$, với $\Sigma = A + B/Z_0 + C Z_0 + D$):
+    \begin{equation*}
+        [S]_{\text{chuỗi}} = \begin{bmatrix}
+            0{,}6000\angle -160{,}00^\circ & 0{,}02506\angle -5{,}00^\circ \\
+            2{,}0047\angle 15{,}00^\circ & 0{,}10047\angle -135{,}00^\circ
+        \end{bmatrix}.
+    \end{equation*}
+    \textit{(Lưu ý tính nhất quán vật lý rất đẹp: vì cả đoạn dây $50\ \Omega$ và bộ suy giảm $6\text{ dB}$ đều phối hợp hoàn hảo với $50\ \Omega$, ta thấy $S_{11,\text{chuỗi}} = S_{11,\text{amp}} = 0{,}6\angle -160^\circ$, $S_{21,\text{chuỗi}} = S_{21,\text{amp}} e^{-j45^\circ} S_{21,\text{att}} = 2{,}0047\angle 15^\circ$, $S_{12,\text{chuỗi}} = S_{12,\text{amp}} e^{-j45^\circ} S_{12,\text{att}} = 0{,}02506\angle -5^\circ$ và $S_{22,\text{chuỗi}} = S_{22,\text{amp}} e^{-j90^\circ} S_{21,\text{att}}^2 = 0{,}10047\angle -135^\circ$!)}
+
+    Áp dụng công thức hai cửa tổng cho $[S]_{\text{chuỗi}}$ với $\Gamma_S = 0$ và $\Gamma_L = -1/3$:
+    \begin{align*}
+        \Gamma_{\text{in}} &= S_{11,\text{chuỗi}} + \frac{S_{12,\text{chuỗi}} S_{21,\text{chuỗi}} \Gamma_L}{1 - S_{22,\text{chuỗi}} \Gamma_L} = \mathbf{0{,}6170\angle -160{,}24^\circ}, \\
+        G_{T,\text{chuỗi}} &= |S_{21,\text{chuỗi}}|^2 \frac{1 - |\Gamma_L|^2}{|1 - S_{22,\text{chuỗi}} \Gamma_L|^2} \\
+                           &= 2{,}00475^2 \times \frac{8/9}{|1 - (0{,}10047\angle -135^\circ)(-1/3)|^2} = \mathbf{3{,}7457} \implies \mathbf{5{,}7353\text{ dB}}.
+    \end{align*}
+    Hai kết quả $\Gamma_{\text{in}}$ và $G_{T,\text{chuỗi}}$ trùng khớp tuyệt đối với câu (b) và (c).
+\end{enumerate}

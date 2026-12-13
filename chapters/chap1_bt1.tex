@@ -1,0 +1,170 @@
+\section{Chương 1 -- Bài tập 1: Mô hình thông số rải và truyền sóng trên đường dây}
+
+\subsection{Bài 1. Tham số truyền sóng của đường dây có tổn hao}
+
+\paragraph{Đề bài:} Các thông số sơ cấp của một đường truyền sóng như sau: $R = 1{,}5\ \Omega/\text{m}$, $G = 0{,}4\text{ mS/m}$, $L = 10\text{ nH/m}$ và $C = 0{,}2\text{ pF/m}$. Nếu tần số của tín hiệu làm việc là $f = 2\text{ GHz}$, tính trở kháng đặc tính ($Z_0$) và hệ số truyền sóng ($\gamma$) của đường truyền sóng này. Từ $\gamma$ hãy suy ra hệ số suy hao $\alpha$ ($\text{Np/m}$ và $\text{dB/m}$), hệ số pha $\beta$ và bước sóng trên đường dây.
+
+\paragraph{Lời giải:}
+Tần số góc của tín hiệu làm việc:
+\begin{equation*}
+    \omega = 2\pi f = 2\pi \times 2 \times 10^9 = 4\pi \times 10^9 \approx 1{,}2566 \times 10^{10}\text{ rad/s}.
+\end{equation*}
+
+Trở kháng nối tiếp và dẫn nạp song song trên một đơn vị chiều dài đường dây:
+\begin{align*}
+    Z &= R + j\omega L = 1{,}5 + j(4\pi \times 10^9)(10 \times 10^{-9}) \\
+      &= 1{,}5 + j125{,}6637\ \Omega/\text{m} = 125{,}6727\angle 89{,}316^\circ\ \Omega/\text{m}, \\
+    Y &= G + j\omega C = 0{,}4 \times 10^{-3} + j(4\pi \times 10^9)(0{,}2 \times 10^{-12}) \\
+      &= (0{,}4 + j2{,}5133) \times 10^{-3}\text{ S/m} = 2{,}5449 \times 10^{-3}\angle 80{,}957^\circ\text{ S/m}.
+\end{align*}
+
+\begin{itemize}
+    \item \textbf{Trở kháng đặc tính $Z_0$:}
+    \begin{equation*}
+        Z_0 = \sqrt{\frac{Z}{Y}} = \sqrt{\frac{125{,}6727\angle 89{,}316^\circ}{2{,}5449 \times 10^{-3}\angle 80{,}957^\circ}} = \mathbf{222{,}22\angle 4{,}18^\circ\ \Omega} = \mathbf{221{,}63 + j16{,}20\ \Omega}.
+    \end{equation*}
+
+    \item \textbf{Hệ số truyền sóng phức $\gamma$:}
+    \begin{align*}
+        \gamma &= \sqrt{Z Y} = \sqrt{(125{,}6727\angle 89{,}316^\circ)(2{,}5449 \times 10^{-3}\angle 80{,}957^\circ)} \\
+               &= 0{,}5655\angle 85{,}137^\circ\text{ m}^{-1} = \mathbf{0{,}04795 + j0{,}56350\text{ m}^{-1}}.
+    \end{align*}
+
+    \item \textbf{Hệ số suy hao $\alpha$, hệ số pha $\beta$ và bước sóng $\lambda$:}
+    Từ $\gamma = \alpha + j\beta$, ta suy ra:
+    \begin{align*}
+        \alpha &= \mathrm{Re}(\gamma) = \mathbf{0{,}04795\text{ Np/m}} \implies \alpha_{\text{dB}} = 8{,}6859\,\alpha = 8{,}6859 \times 0{,}04795 = \mathbf{0{,}4165\text{ dB/m}}, \\
+        \beta  &= \mathrm{Im}(\gamma) = \mathbf{0{,}5635\text{ rad/m}}, \\
+        \lambda &= \frac{2\pi}{\beta} = \frac{2\pi}{0{,}56350} = \mathbf{11{,}15\text{ m}}.
+    \end{align*}
+\end{itemize}
+
+\subsection{Bài 2. Cáp đồng trục $50\ \Omega$ ở $500\text{ MHz}$}
+
+\paragraph{Đề bài:} Một cáp đồng trục có các thông số sơ cấp $R = 4\ \Omega/\text{m}$, $G = 1\text{ mS/m}$, $L = 250\text{ nH/m}$ và $C = 100\text{ pF/m}$, làm việc ở tần số $500\text{ MHz}$.
+(a) Tính trở kháng đặc tính $Z_0$ và hệ số truyền sóng $\gamma$.
+(b) Kiểm tra điều kiện tổn hao thấp $R \ll \omega L$, $G \ll \omega C$ và so sánh kết quả với công thức gần đúng $Z_0 \approx \sqrt{L/C}$, $\alpha \approx (R/Z_0 + G Z_0)/2$, $\beta \approx \omega\sqrt{LC}$.
+(c) Tính vận tốc pha và bước sóng.
+
+\paragraph{Lời giải:}
+Với $f = 500\text{ MHz} = 5 \times 10^8\text{ Hz}$, ta có $\omega = 2\pi f = \pi \times 10^9 \approx 3{,}1416 \times 10^9\text{ rad/s}$.
+
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Tính chính xác $Z_0$ và $\gamma$:}
+    \begin{align*}
+        Z &= R + j\omega L = 4 + j(\pi \times 10^9)(250 \times 10^{-9}) \\
+          &= 4 + j785{,}3982\ \Omega/\text{m} = 785{,}4083\angle 89{,}708^\circ\ \Omega/\text{m}, \\
+        Y &= G + j\omega C = 10^{-3} + j(\pi \times 10^9)(100 \times 10^{-12}) \\
+          &= 0{,}001 + j0{,}314159\text{ S/m} = 0{,}314161\angle 89{,}818^\circ\text{ S/m}.
+    \end{align*}
+    Suy ra:
+    \begin{align*}
+        Z_0 &= \sqrt{\frac{Z}{Y}} = 50{,}0002\angle -0{,}055^\circ\ \Omega = \mathbf{50{,}0002 - j0{,}0477\ \Omega}, \\
+        \gamma &= \sqrt{Z Y} = 15{,}7081\angle 89{,}763^\circ\text{ m}^{-1} = \mathbf{0{,}06500 + j15{,}70797\text{ m}^{-1}}.
+    \end{align*}
+
+    \item \textbf{Kiểm tra điều kiện tổn hao thấp và so sánh công thức gần đúng:}
+    Ta có tỷ số tổn hao nối tiếp và song song:
+    \begin{equation*}
+        \frac{R}{\omega L} = \frac{4}{785{,}3982} \approx 5{,}09 \times 10^{-3} \ll 1, \qquad
+        \frac{G}{\omega C} = \frac{10^{-3}}{0{,}314159} \approx 3{,}18 \times 10^{-3} \ll 1.
+    \end{equation*}
+    Cả hai điều kiện $R \ll \omega L$ và $G \ll \omega C$ đều thỏa mãn rất tốt (dưới $0{,}51\%$). Theo công thức gần đúng cho đường dây tổn hao thấp:
+    \begin{align*}
+        Z_0 &\approx \sqrt{\frac{L}{C}} = \sqrt{\frac{250 \times 10^{-9}}{100 \times 10^{-12}}} = \mathbf{50\ \Omega}, \\
+        \alpha &\approx \frac{1}{2}\left(\frac{R}{Z_0} + G Z_0\right) = \frac{1}{2}\left(\frac{4}{50} + 10^{-3} \times 50\right) = \mathbf{0{,}06500\text{ Np/m}} \quad (0{,}5646\text{ dB/m}), \\
+        \beta &\approx \omega\sqrt{LC} = \pi \times 10^9 \sqrt{250 \times 10^{-9} \times 100 \times 10^{-12}} = 5\pi \approx \mathbf{15{,}70796\text{ rad/m}}.
+    \end{align*}
+    \textit{Nhận xét:} Kết quả từ công thức xấp xỉ tổn hao thấp trùng khớp gần như tuyệt đối với kết quả chính xác (sai lệch dưới $0{,}001\%$).
+
+    \item \textbf{Vận tốc pha và bước sóng trên cáp:}
+    \begin{align*}
+        v_p &= \frac{\omega}{\beta} = \frac{\pi \times 10^9}{15{,}70797} \approx \mathbf{2{,}00 \times 10^8\text{ m/s}}, \\
+        \lambda &= \frac{2\pi}{\beta} = \frac{v_p}{f} = \frac{2{,}00 \times 10^8}{500 \times 10^6} = \mathbf{0{,}40\text{ m}} = \mathbf{40\text{ cm}}.
+    \end{align*}
+\end{enumerate}
+
+\subsection{Bài 3. Đường dây không tổn hao, tải phối hợp}
+
+\paragraph{Đề bài:} Một nguồn có nội trở $R_s = 75\ \Omega$ và điện áp khi không tải là $v_s(t) = 5\cos(2\pi \times 2 \times 10^8 t)\text{ (V)}$. Nguồn được nối với đường truyền sóng không tổn hao có $Z_0 = 50\ \Omega$, dài $l = 3\text{ m}$ và đầu cuối nối tải phối hợp trở kháng ($Z_L = 50\ \Omega$). Biết vận tốc truyền sóng $v_p = 2 \times 10^8\text{ m/s}$, tìm điện áp và dòng điện tức thời tại vị trí $z$ bất kỳ trên đường dây ($0 \le z \le 3\text{ m}$). Đường dây dài bao nhiêu bước sóng, và điện áp tại tải trễ pha bao nhiêu so với đầu vào?
+
+\paragraph{Lời giải:}
+Từ biểu thức nguồn $v_s(t) = 5\cos(4\pi \times 10^8 t)\text{ (V)}$, ta có tần số $f = 2 \times 10^8\text{ Hz} = 200\text{ MHz}$, tần số góc $\omega = 4\pi \times 10^8\text{ rad/s}$ và phasor nguồn $V_s = 5\angle 0^\circ\text{ V}$.
+
+Bước sóng và hệ số pha trên đường dây:
+\begin{equation*}
+    \lambda = \frac{v_p}{f} = \frac{2 \times 10^8}{2 \times 10^8} = 1{,}0\text{ m}, \qquad
+    \beta = \frac{2\pi}{\lambda} = 2\pi\text{ rad/m}.
+\end{equation*}
+
+Vì đường dây kết cuối bằng tải phối hợp $Z_L = Z_0 = 50\ \Omega$, hệ số phản xạ tại tải $\Gamma_L = 0$ (không có sóng phản xạ) và trở kháng nhìn vào đầu đường dây tại $z = 0$ là $Z_{\text{in}}(0) = Z_0 = 50\ \Omega$.
+Theo cầu phân áp tại đầu vào $z = 0$:
+\begin{align*}
+    V(0) &= V_0^+ = V_s \frac{Z_{\text{in}}(0)}{R_s + Z_{\text{in}}(0)} = 5 \times \frac{50}{75 + 50} = 2{,}0\angle 0^\circ\text{ V}, \\
+    I(0) &= I_0^+ = \frac{V_0^+}{Z_0} = \frac{2{,}0}{50} = 0{,}04\angle 0^\circ\text{ A} = 40\angle 0^\circ\text{ mA}.
+\end{align*}
+
+Phasor điện áp và dòng điện tại tọa độ $z \in [0, 3\text{ m}]$ bất kỳ là $V(z) = 2 e^{-j2\pi z}\text{ (V)}$ và $I(z) = 0{,}04 e^{-j2\pi z}\text{ (A)}$. Chuyển về miền thời gian:
+\begin{align*}
+    v(z, t) &= \mathrm{Re}\!\left[V(z)e^{j\omega t}\right] = \mathbf{2\cos(4\pi \times 10^8 t - 2\pi z)\text{ (V)}}, \\
+    i(z, t) &= \mathrm{Re}\!\left[I(z)e^{j\omega t}\right] = \mathbf{0{,}04\cos(4\pi \times 10^8 t - 2\pi z)\text{ (A)}}.
+\end{align*}
+
+\begin{itemize}
+    \item \textbf{Chiều dài đường dây tính theo bước sóng:}
+    \begin{equation*}
+        \frac{l}{\lambda} = \frac{3\text{ m}}{1{,}0\text{ m}} = \mathbf{3} \implies l = \mathbf{3\lambda}.
+    \end{equation*}
+    \item \textbf{Độ trễ pha của điện áp tại tải ($z = l = 3\text{ m}$) so với đầu vào ($z = 0$):}
+    \begin{equation*}
+        \Delta\varphi = \beta l = 2\pi \times 3 = \mathbf{6\pi\text{ rad}} = \mathbf{1080^\circ}.
+    \end{equation*}
+    \textit{(Tín hiệu tại tải trễ đúng $3$ chu kỳ so với đầu vào, nên ở chế độ xác lập điều hòa hai điện áp đồng pha tức thời).}
+\end{itemize}
+
+\subsection{Bài 4. Đường dây không khí, tải phối hợp và trường hợp hở mạch}
+
+\paragraph{Đề bài:} Một nguồn có nội trở $R_s = 25\ \Omega$ và điện áp hở mạch $v_s(t) = 10\cos(2\pi \times 5 \times 10^7 t)\text{ (V)}$ được nối với một đường dây song hành không tổn hao trong không khí, trở kháng đặc tính $Z_0 = 100\ \Omega$, dài $l = 6\text{ m}$, đầu cuối là tải phối hợp ($Z_L = 100\ \Omega$). Vận tốc truyền sóng $v_p = 3 \times 10^8\text{ m/s}$.
+(a) Tìm điện áp và dòng điện tức thời tại vị trí $z$ bất kỳ.
+(b) Tính công suất trung bình đưa tới tải.
+(c) Nếu thay tải bằng hở mạch thì biểu thức điện áp có còn đúng không? Giải thích.
+
+\paragraph{Lời giải:}
+Tần số làm việc $f = 5 \times 10^7\text{ Hz} = 50\text{ MHz}$, $\omega = 2\pi f = \pi \times 10^8\text{ rad/s}$, bước sóng và hệ số pha:
+\begin{equation*}
+    \lambda = \frac{v_p}{f} = \frac{3 \times 10^8}{5 \times 10^7} = 6{,}0\text{ m}, \qquad
+    \beta = \frac{2\pi}{\lambda} = \frac{\pi}{3}\text{ rad/m}.
+\end{equation*}
+
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Biểu thức điện áp và dòng điện tức thời khi phối hợp tải ($Z_L = Z_0 = 100\ \Omega$):}
+    Do $\Gamma_L = 0$, $Z_{\text{in}}(0) = Z_0 = 100\ \Omega$, biên độ sóng thuận tại đầu đường dây $z = 0$ là:
+    \begin{equation*}
+        V_0^+ = 10 \times \frac{100}{25 + 100} = 8{,}0\text{ V}, \qquad
+        I_0^+ = \frac{V_0^+}{Z_0} = \frac{8{,}0}{100} = 0{,}08\text{ A} = 80\text{ mA}.
+    \end{equation*}
+    Do đó, tại vị trí $z \in [0, 6\text{ m}]$ bất kỳ:
+    \begin{align*}
+        v(z, t) &= \mathbf{8\cos\!\left(\pi \times 10^8 t - \frac{\pi}{3}z\right)\text{ (V)}}, \\
+        i(z, t) &= \mathbf{0{,}08\cos\!\left(\pi \times 10^8 t - \frac{\pi}{3}z\right)\text{ (A)}}.
+    \end{align*}
+
+    \item \textbf{Công suất trung bình đưa tới tải:}
+    Vì đường dây không tổn hao, toàn bộ công suất tác dụng đi vào đầu dây được truyền hết đến tải:
+    \begin{equation*}
+        P_L = \frac{1}{2}\mathrm{Re}\!\left[V(l) I^*(l)\right] = \frac{1}{2} V_0^+ I_0^+ = \frac{1}{2} \times 8{,}0 \times 0{,}08 = \mathbf{0{,}32\text{ W}} \quad (320\text{ mW}).
+    \end{equation*}
+
+    \item \textbf{Khi thay tải bằng hở mạch ($Z_L \to \infty$):}
+    Biểu thức điện áp ở câu (a) \textbf{không còn đúng}.
+
+    \textit{Giải thích:}
+    \begin{itemize}
+        \item Biểu thức ở câu (a) chỉ có thành phần sóng chạy thuần túy theo chiều $+z$ vì tải phối hợp ($\Gamma_L = 0$). Khi đầu cuối hở mạch ($Z_L \to \infty$), hệ số phản xạ tại tải trở thành $\Gamma_L = +1 \neq 0$: sóng tới phản xạ toàn phần tại $z = l$ tạo thành sóng phản xạ truyền ngược về nguồn, giao thoa với sóng tới sinh ra \textbf{sóng đứng} trên đường dây, đồng thời làm thay đổi trở kháng vào $Z_{\text{in}}(0)$.
+        \item Cụ thể trong bài này, $l = 6\text{ m} = 1\lambda$ ($\beta l = 2\pi$), nên khi hở mạch tại $z = l$, trở kháng nhìn vào đầu dây $z = 0$ là $Z_{\text{in}}(0) = -j Z_0 \cot(\beta l) \to \infty$ (tương đương hở mạch tại đầu nguồn). Dòng vào đầu dây $I(0) = 0$, điện áp đầu dây $V(0) = V_s = 10\text{ V}$ và phân bố điện áp xác lập trở thành sóng đứng thuần túy:
+        \begin{equation*}
+            v_{\text{oc}}(z, t) = 10\cos\!\left(\frac{\pi}{3}z\right)\cos(\pi \times 10^8 t)\text{ (V)},
+        \end{equation*}
+        có các nút áp bằng $0\text{ V}$ tại $z = 1{,}5\text{ m};\, 4{,}5\text{ m}$ và bụng áp bằng $10\text{ V}$ tại $z = 0;\, 3\text{ m};\, 6\text{ m}$, hoàn toàn khác với sóng chạy biên độ hằng $8\text{ V}$ ở câu (a).
+    \end{itemize}
+\end{enumerate}

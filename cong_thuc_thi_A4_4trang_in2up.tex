@@ -1,0 +1,360 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{a4paper, top=1.05cm, bottom=0.85cm, left=0.85cm, right=0.85cm, headheight=13pt, headsep=7pt}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\textbf{TỔNG HỢP CÔNG THỨC THI SIÊU CAO TẦN (EE5430)}}
+\fancyhead[R]{\footnotesize\textbf{Trang \thepage/4} $\bullet$ \textit{In 2 trang/mặt $\rightarrow$ 1 tờ A4 2 mặt}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.2pt}
+\setlength{\columnsep}{0.55cm}
+\setlength{\columnseprule}{0.25pt}
+\def\columnseprulecolor{\color{gray!45}}
+
+% Style tiêu đề mục theo mẫu 2 mặt nhưng KHÔNG nền, KHÔNG khung (chỉ dùng màu chữ + gạch chân mảnh cùng màu)
+\newcommand{\sech}[2]{%
+    \par\vspace{4.5pt}%
+    {\normalsize\bfseries\textcolor{#1}{#2}}\par\vspace{1.5pt}%
+    {\color{#1}\hrule height 0.65pt}\vspace{2.5pt}%
+}
+
+% Tiêu đề con inline (cùng dòng) như bản 2 mặt + màu chữ nổi bật để tìm nhanh
+\newcommand{\subh}[1]{\par\vspace{1.8pt}\textbf{\textcolor{blue!78!black}{$\triangleright$ #1:}} }
+% Nhãn highlight điều kiện / trường hợp quan trọng bằng màu chữ
+\newcommand{\kw}[1]{\textbf{\textcolor{red!75!black}{#1}}}
+\newcommand{\kwt}[1]{\textbf{\textcolor{teal!75!black}{#1}}}
+\newcommand{\kwp}[1]{\textbf{\textcolor{violet!80!blue}{#1}}}
+
+\begin{document}
+\fontsize{10}{12.1}\selectfont
+\setlength{\abovedisplayskip}{3.2pt}
+\setlength{\belowdisplayskip}{3.2pt}
+\setlength{\jot}{2pt}
+
+% ==================== TRANG 1 & 2 (MẶT TRƯỚC KHI IN 2-UP): MỤC 1 - 4 ====================
+\begin{multicols*}{2}
+
+\sech{blue!75!black}{1. ĐƯỜNG TRUYỀN SÓNG (CHƯƠNG 1)}
+
+\subh{Thông số sơ cấp \& thứ cấp} $\omega = 2\pi f$, $c \approx 3\cdot 10^8\text{ m/s}$ (Casio CMPLX chọn \kw{DEG}). Trở kháng nối tiếp $Z = R + j\omega L\ (\Omega/\text{m})$, dẫn nạp song song $Y = G + j\omega C\ (\text{S/m})$.
+\[
+Z_0 = \sqrt{\frac{R + j\omega L}{G + j\omega C}}, \quad \gamma = \sqrt{(R + j\omega L)(G + j\omega C)} = \alpha + j\beta
+\]
+Căn phức $\sqrt{r\angle\phi} = \sqrt{r}\angle(\phi/2)$ (chọn $\alpha, \beta \ge 0,\ \mathrm{Re}\,Z_0 > 0$).
+\[
+\alpha_{\text{dB/m}} = 8{,}6859\,\alpha_{\text{Np/m}}, \qquad \lambda = \frac{2\pi}{\beta}, \qquad v_p = \frac{\omega}{\beta} = f\lambda
+\]
+
+\subh{Không hao \& tổn hao thấp} \kwt{Không hao} ($R = G = 0$): $\alpha = 0,\ \gamma = j\beta$. \kwt{Tổn hao thấp} ($R \ll \omega L,\ G \ll \omega C$):
+\[
+Z_0 \approx \sqrt{\frac{L}{C}}, \qquad \beta \approx \omega\sqrt{LC}, \qquad \alpha \approx \frac{1}{2}\!\left(\frac{R}{Z_0} + G Z_0\right)
+\]
+
+\subh{Sóng áp, dòng \& công suất (biên độ đỉnh)} Tọa độ $z$ tăng từ nguồn ($0$) đến tải ($l$): $V(z) = V_0^+ e^{-\gamma z} + V_0^- e^{\gamma z}$, $I(z) = (V_0^+ e^{-\gamma z} - V_0^- e^{\gamma z})/Z_0$, về miền thời gian $v(z,t) = \mathrm{Re}[V(z)e^{j\omega t}]$. Đầu dây nối nguồn $(V_s, Z_s)$: $V_{\text{in}} = V_s Z_{\text{in}}/(Z_s + Z_{\text{in}})$.\\
+$\bullet$ \kwt{Tải phối hợp} ($Z_L = Z_0$): $\Gamma_L = 0,\ V_0^- = 0,\ Z_{\text{in}} = Z_0$; dây không hao có $v(z,t) = |V_0^+|\cos(\omega t - \beta z + \phi_0)$, độ trễ pha tại tải $\Delta\varphi = \beta l = 360^\circ(l/\lambda)$.\\
+$\bullet$ \kw{Công suất tác dụng}: $P(z) = \frac{1}{2}\mathrm{Re}[V(z)I^*(z)]$. Tại tải $Z_L = R_L + jX_L$:
+\[
+P_L = \frac{1}{2}|I_L|^2 R_L = \frac{1}{2}|V_L|^2 \mathrm{Re}\!\left(\frac{1}{Z_L}\right) = \frac{|V_0^+|^2}{2Z_0}\!\left(1 - |\Gamma_L|^2\right)
+\]
+\textit{(Lưu ý: Công thức cuối cho dây không hao; nếu đề cho biên độ hiệu dụng RMS thì bỏ hệ số $1/2$.)}
+
+\subh{Đoạn dây không hao \& Đo ngắn/hở mạch} Đặt $t = \tan(\beta l)$:
+\[
+Z_{\text{in}} = Z_0\frac{Z_L + jZ_0 t}{Z_0 + jZ_L t} \quad \Longleftrightarrow \quad Z_L = Z_0\frac{Z_{\text{in}} - jZ_0 t}{Z_0 - jZ_{\text{in}} t}
+\]
+Ngắn mạch ($Z_L=0$): $Z_{\text{sc}} = jZ_0 t$; Hở mạch ($Z_L\to\infty$): $Z_{\text{oc}} = -jZ_0\cot(\beta l) = Z_0/(jt)$. Từ phép đo $(Z_{\text{sc}}, Z_{\text{oc}}, Z_{\text{in}})$:
+\[
+Z_0 = \sqrt{Z_{\text{sc}}Z_{\text{oc}}}, \qquad t = \frac{Z_{\text{sc}}}{jZ_0}, \qquad Z_L = Z_0\frac{Z_{\text{in}} - Z_{\text{sc}}}{Z_0 - jZ_{\text{in}}t}
+\]
+Khi $l = k\lambda/2$: $Z_{\text{in}} = Z_L$. Nếu tải hở mạch ($\Gamma_L = +1$), có sóng đứng $V(z) = V_L\cos[\beta(l-z)]$.
+
+\subh{Bộ biến đổi $\lambda/4$ \& Mạng nhiều nguồn/anten} Khi $l = (2k+1)\frac{\lambda}{4}$ ($\theta = 90^\circ$), trở kháng đặc tính $Z_T$:
+\[
+Z_{\text{in}} = \frac{Z_T^2}{Z_L}, \quad Z_T = \sqrt{R_1 R_2}, \quad V_1 = jZ_T I_2, \quad I_1 = j\frac{V_2}{Z_T}
+\]
+$\bullet$ \kwp{Mảng 2 anten qua $\lambda/4$}: $V_1 = jZ_0 I_A = I_B(Z_B + jX) \Rightarrow$ tách thực/ảo tìm $X$ và $Z_0$; tổng trở tại đầu cấp $Z_{\text{tổng}} = (Z_B + jX) \parallel (Z_0^2/Z_A)$.\\
+$\bullet$ \kwp{Cộng 2 nguồn qua $\lambda/4$}: Nguồn $(E_A, R_A = Z_0)$ nhìn qua đoạn $\lambda/4$ ($Z_0$) có tương đương Thévenin $\mathbf{Z_{\text{th}} = Z_0}$ và $\mathbf{V_{\text{th}} = -jE_A = E_A\angle -90^\circ}$, sau đó ghép song song với nguồn B tại chung nút.
+
+\columnbreak
+\sech{teal!80!black}{2. SMITH, SÓNG ĐỨNG \& VI DẢI (CHƯƠNG 2)}
+
+\subh{Chuẩn hóa, Phản xạ, VSWR \& RL} $z = Z/Z_0 = r + jx$, $y = Y Z_0 = 1/z = g + jb$ (đổi $z \leftrightarrow y$ trên cùng đồ thị Smith: lấy đối xứng tâm $\Gamma_y = -\Gamma_z$, quay $0{,}25\lambda$). Với $\rho = |\Gamma|$ và $S = \mathrm{VSWR}$:
+\[
+\Gamma = \frac{z - 1}{z + 1} = \rho\angle\theta, \quad z = \frac{1 + \Gamma}{1 - \Gamma}, \quad S = \frac{1 + \rho}{1 - \rho}, \quad \rho = \frac{S - 1}{S + 1}
+\]
+Suy hao phản hồi: $\mathrm{RL} = -20\log_{10}\rho\ (\text{dB})$.
+
+\subh{Dịch mặt phẳng \& $V_{\max}, V_{\min}$} Cách tải đoạn $d$ về nguồn (dây không hao): $\Gamma(d) = \Gamma_L e^{-j2\beta d} = \rho\angle(\theta_L - 720^\circ d/\lambda)$. \kw{Về nguồn (WTG)}: quay cùng chiều kim đồng hồ; \kwp{Về tải (WTL)}: quay ngược chiều ($1\text{ vòng} = 0{,}5\lambda$).\\
+$\bullet$ \kwt{Bụng áp $V_{\max}$} ($\angle\Gamma = 0^\circ$, bán trục phải): $Z_{\max} = Z_0 S$, $\dfrac{d_{\max}}{\lambda} = \dfrac{\theta_L \bmod 360^\circ}{720^\circ}$.\\
+$\bullet$ \kwt{Nút áp $V_{\min}$} ($\angle\Gamma = \pm 180^\circ$, bán trục trái): $Z_{\min} = \dfrac{Z_0}{S}$, $\dfrac{d_{\min}}{\lambda} = \dfrac{(\theta_L + 180^\circ)\bmod 360^\circ}{720^\circ}$.\\
+Hai nút kề cách $\lambda/2$; nút--bụng kề cách $\lambda/4$. \kwt{Tải dung} ($\mathrm{Im}\,Z_L < 0$) gặp $V_{\min}$ trước ($d_{\min,1} < \lambda/4$); \kwp{tải cảm} ($\mathrm{Im}\,Z_L > 0$) gặp $V_{\max}$ trước ($\lambda/4 < d_{\min,1} < \lambda/2$).
+
+\subh{Khe đo sóng đứng (dịch nút khi nối tắt tải)} Bước 1: $\lambda = 2\Delta x_{\min}$ (dây không khí $f = c/\lambda$), $\rho = \frac{S-1}{S+1}$. Bước 2: Tìm vị trí nút áp đầu tiên tính từ tải ($d_{\min,1}$):\\
+$\bullet$ Khi nối tắt, nút dịch $\Delta$ \kw{về phía tải}: $d_{\min,1} = \Delta$.\\
+$\bullet$ Khi nối tắt, nút dịch $\Delta$ \kw{về phía nguồn}: $d_{\min,1} = \frac{\lambda}{2} - \Delta$.\\
+$\bullet$ Thang đo tăng dần về nguồn (đặt $\delta = x_{\text{nút,tải}} - x_{\text{nút,ngắn}}$):
+\begin{gather*}
+\theta_L = -180^\circ + 720^\circ\frac{d_{\min,1}}{\lambda} \equiv 180^\circ + 720^\circ\frac{\delta}{\lambda} \pmod{360^\circ} \\
+Z_L = Z_0\frac{1 + \rho\angle\theta_L}{1 - \rho\angle\theta_L}
+\end{gather*}
+
+\subh{Đường vi dải (Hammerstad, $W/h \ge 1$) \& VNA} $\lambda_g = \dfrac{c}{f\sqrt{\varepsilon_{\text{eff}}}}$, độ dài điện $\theta = 360^\circ\dfrac{l}{\lambda_g}$.
+\begin{gather*}
+\varepsilon_{\text{eff}} = \frac{\varepsilon_r + 1}{2} + \frac{\varepsilon_r - 1}{2\sqrt{1 + 12h/W}} \\
+Z_0 = \frac{120\pi}{\sqrt{\varepsilon_{\text{eff}}}\!\left[\frac{W}{h} + 1{,}393 + 0{,}667\ln\!\left(\frac{W}{h} + 1{,}444\right)\right]}
+\end{gather*}
+\kw{Bù đầu hở}: $\Delta l = 0{,}412h\dfrac{(\varepsilon_{\text{eff}}+0{,}3)(W/h+0{,}264)}{(\varepsilon_{\text{eff}}-0{,}258)(W/h+0{,}8)}$, \quad $l_{\text{vật lý}} = l_{\text{điện}} - \Delta l$.\\
+Đo VNA qua dây dài $l$: $\Gamma_{\text{SMA}} = \Gamma_{\text{IC}}e^{-j2\theta}$. Cắt ngắn dây đến $l'$ để thấy \kwt{thuần trở}: $\angle\Gamma_{\text{IC}} - 720^\circ(l'/\lambda_g) = k\cdot 180^\circ$ ($k$ chẵn $\to Z_0 S$; $k$ lẻ $\to Z_0/S$).
+
+\columnbreak
+\sech{violet!80!blue}{3. PHỐI HỢP DÂY CHÊM \& MẠNG HÌNH L}
+
+\subh{Một dây chêm song song (cùng $Z_0$)} Dẫn nạp chêm chuẩn hóa $jb$:
+\[
+\frac{l_{\text{hở}}}{\lambda_g} = \frac{\arctan(b)}{360^\circ}\bmod 0{,}5, \quad
+\frac{l_{\text{ngắn}}}{\lambda_g} = \frac{\arctan(-1/b)}{360^\circ}\bmod 0{,}5
+\]
+$\bullet$ \kw{Dạng A -- Đưa tải/anten $Z_L$ ($\Gamma_L = \rho\angle\theta_L$) về $Z_0$} ($Z_0\text{-[Chêm }jb_s\text{]-(}d\text{)-}Z_L$):
+\begin{gather*}
+b_s = \pm\frac{2\rho}{\sqrt{1-\rho^2}}, \qquad \Gamma(d) = \frac{jb_s}{2-jb_s} \\
+\frac{d}{\lambda_g} = \frac{\theta_L - \angle\Gamma(d)}{720^\circ}\bmod 0{,}5
+\end{gather*}
+\textit{(Casio $t = \tan\beta d,\ y_L = g_L + jb_L$: $(g_L^2 + b_L^2 - g_L)t^2 - 2b_L t + 1 - g_L = 0$, $y(d) = \frac{y_L + jt}{1 + jy_L t} = 1 + jb \Rightarrow b_s = -b$.)}\\
+$\bullet$ \kwp{Dạng B -- Biến $Z_0 \to \Gamma_M = \rho_M\angle\theta_M$ cho Transistor} ($Z_0\text{-[Chêm }jb\text{]-(}d\text{)}\to\Gamma_M$):
+\begin{gather*}
+b = \pm\frac{2\rho_M}{\sqrt{1-\rho_M^2}}, \qquad \Gamma_J = \frac{-jb}{2+jb} \\
+\frac{d}{\lambda_g} = \frac{\angle\Gamma_J - \theta_M}{720^\circ}\bmod 0{,}5
+\end{gather*}
+\textit{Tránh chêm dài gần $\lambda_g/2$:} nhạy tần số (băng hẹp), suy hao \& bức xạ đầu hở lớn, tốn diện tích PCB.
+
+\subh{Mạng hình L -- Đưa tải $Z_L = R_L + jX_L$ về chuẩn $Z_0$} Đặt $Y_L = 1/Z_L = G_L + jB_L,\ Y_0 = 1/Z_0$ (nếu cả $R_L < Z_0$ và $G_L < Y_0$ thì có đủ 4 nghiệm):\\
+$\bullet$ \kw{Khi $R_L \le Z_0$} (\textbf{Nối tiếp $jX$ sát tải $Z_L$, Song song $jB$ phía $Z_0$}):
+\[
+u = \pm\sqrt{R_L(Z_0 - R_L)}, \qquad X = u - X_L, \qquad B = \frac{u}{Z_0 R_L}
+\]
+$\bullet$ \kwp{Khi $G_L \le Y_0$} (\textbf{Song song $jB$ sát tải $Z_L$, Nối tiếp $jX$ phía $Z_0$}):
+\[
+v = \pm\sqrt{G_L(Y_0 - G_L)}, \qquad B = v - B_L, \qquad X = \frac{v}{Y_0 G_L}
+\]
+
+\subh{Mạng L Khuếch đại -- Biến $Z_0$ thành $Z_T = R_T + jX_T$ ($Z_S, Z_L$)} Đặt $Y_T = 1/Z_T = G_T + jB_T$ (transistor nhìn vào mạng thấy đúng $Z_T$):\\
+$\bullet$ \kw{Khi $R_T \le Z_0$} (\textbf{Song song $jB$ phía $Z_0$, Nối tiếp $jX$ phía Transistor}):
+\[
+B = \pm\frac{1}{Z_0}\sqrt{\frac{Z_0}{R_T} - 1}, \qquad X = X_T + R_T B Z_0
+\]
+$\bullet$ \kwp{Khi $G_T \le 1/Z_0$} (\textbf{Nối tiếp $jX$ phía $Z_0$, Song song $jB$ phía Transistor}):
+\[
+X = \pm\sqrt{\frac{Z_0}{G_T} - Z_0^2}, \qquad B = B_T + \frac{X G_T}{Z_0}
+\]
+
+\subh{Đổi linh kiện, E24 \& $Q$ trên chip} $X > 0 \Rightarrow L_s = X/\omega$; $X < 0 \Rightarrow C_s = -1/(\omega X)$; $B > 0 \Rightarrow C_p = B/\omega$; $B < 0 \Rightarrow L_p = -1/(\omega B)$.\\
+\kwt{Chuẩn E24}: \texttt{1.0 1.1 1.2 1.3 1.5 1.6 1.8 2.0 2.2 2.4 2.7 3.0 3.3 3.6 3.9 4.3 4.7 5.1 5.6 6.2 6.8 7.5 8.2 9.1} (làm tròn xong tính lại $Z_{\text{in}}, \Gamma, \mathrm{RL}, \mathrm{VSWR}$).\\
+\kwt{Nút $Q$ \& CMOS}: $Q_{\text{cổng}} = |X_g|/R_g$, $Q_L = \sqrt{R_{\text{lớn}}/R_{\text{nhỏ}}-1}$, $\mathrm{BW}/f_0 \sim 1/Q$, $C_{g,\text{nt}} = 1/(\omega|X_g|)$. Trên chip ưu tiên $L$ nhỏ ($Q$, SRF cao, ít tăng NF), $C$ nối tiếp chặn DC, $L$ song song cấp bias/ESD.
+
+\columnbreak
+\sech{purple!80!black}{4. THÔNG SỐ $[S]$ \& GHÉP TẦNG ABCD (C3)}
+
+\subh{Sóng công suất, Tính chất \& Rút gọn cửa} $[b] = [S][a]$, $P_{k,\text{vào}} = |a_k|^2 - |b_k|^2$. Tải cửa $k$: $a_k = \Gamma_k b_k$. \kwt{Phối hợp}: $S_{ii} = 0$; \kwt{Thuận nghịch}: $[S]^T = [S]$; \kwt{Không hao}: $[S]^H[S] = [I]$. Đóng cửa $k$ bằng tải $\Gamma_k$:
+\[
+S'_{ij} = S_{ij} + \frac{S_{ik}\Gamma_k S_{kj}}{1 - S_{kk}\Gamma_k}
+\]
+
+\subh{Bộ suy giảm hình T đối xứng ($A\text{ dB}$, phối hợp $Z_0$)} Đặt $a = 10^{-A/20}$ ($S_{11}=S_{22}=0,\ S_{12}=S_{21}=a$):
+\[
+R_1 = Z_0\frac{1 - a}{1 + a}, \qquad R_2 = \frac{2Z_0 a}{1 - a^2}
+\]
+Nối tải lệch $\Gamma_L$: $\Gamma_{\text{in}} = a^2\Gamma_L \Rightarrow$ \kw{$\mathrm{RL}_1 = \mathrm{RL}_L + 2A$ (dB)}. Với sóng tới $P_1^+$: $P_{\text{px}} = |\Gamma_{\text{in}}|^2 P_1^+$, $P_L = a^2(1 - |\Gamma_L|^2)P_1^+$, $P_{\text{tiêu tán}} = (P_1^+ - P_{\text{px}}) - P_L$. Tỉ số theo công suất thuần vào bộ T: $G_{P,\text{att}} = \dfrac{P_L}{P_{\text{in},1}} = a^2\dfrac{1 - |\Gamma_L|^2}{1 - |a^2\Gamma_L|^2}$.
+
+\subh{Bộ chia công suất 3 cửa} $\bullet$ \kwp{Wilkinson}: 2 nhánh $\lambda_g/4$ có $Z_{\text{nhánh}} = \sqrt{2}Z_0 = 70{,}71\ \Omega$, $R = 2Z_0 = 100\ \Omega$; $S_{12}=S_{13}=S_{21}=S_{31} = -j/\sqrt{2}$, còn lại $= 0$. Vào cửa 1: chia đôi, $P_R = 0$. Vào 1 cửa ra: $50\%$ về cửa 1, $50\%$ vào $R$. Vào cửa 2, 3 cùng pha: cộng ở cửa 1 ($P_R = 0$); ngược pha: vào hết $R$. Cửa 3 lệch $\Gamma_3$ (cửa 2 nối $Z_0$): $\Gamma_{\text{in},1} = -0{,}5\Gamma_3$, $T_{21} = -j/\sqrt{2}$ (không đổi!).\\
+$\bullet$ \kwt{Chia sao 3 trở $Z_0/3$}: $S_{ii} = 0,\ S_{ij} = 0{,}5\ (i\neq j)$. Ra $-6{,}02\text{ dB}$ (mất $50\%$ nhiệt), cách ly $6{,}02\text{ dB}$. Cửa 3 lệch $\Gamma_3$: $S'_{11} = S'_{22} = 0{,}25\Gamma_3,\ S'_{21} = 0{,}5 + 0{,}25\Gamma_3$.
+
+\subh{Ma trận ABCD \& Đổi $[S] \leftrightarrow [ABCD]$} $[T] = [T]_1[T]_2\cdots$. Nối tiếp $Z$: $[1, Z; 0, 1]$; Song song $Y$: $[1, 0; Y, 1]$; Dây $(Z_c,\theta)$: $[\cos\theta, jZ_c\sin\theta;\ j\sin\theta/Z_c, \cos\theta]$; Mạng T: $[1+\frac{R_1}{R_2}, 2R_1+\frac{R_1^2}{R_2};\ \frac{1}{R_2}, 1+\frac{R_1}{R_2}]$.\\
+Đặt $p = S_{12}S_{21},\ u_\pm = 1 \pm S_{11},\ v_\pm = 1 \pm S_{22}$:
+\begin{gather*}
+A = \frac{u_+v_- + p}{2S_{21}}, \qquad B = Z_0\frac{u_+v_+ - p}{2S_{21}} \\
+C = \frac{u_-v_- - p}{2Z_0 S_{21}}, \qquad D = \frac{u_-v_+ + p}{2S_{21}}
+\end{gather*}
+Ngược lại, đặt $\Sigma = A + B/Z_0 + CZ_0 + D$:
+\begin{gather*}
+S_{11} = \frac{A + B/Z_0 - CZ_0 - D}{\Sigma}, \qquad S_{12} = \frac{2(AD - BC)}{\Sigma} \\
+S_{21} = \frac{2}{\Sigma}, \qquad S_{22} = \frac{-A + B/Z_0 - CZ_0 + D}{\Sigma}
+\end{gather*}
+
+\end{multicols*}
+\newpage
+% ==================== TRANG 3 & 4 (MẶT SAU KHI IN 2-UP): MỤC 5 - 9 ====================
+\begin{multicols*}{2}
+\sech{red!75!black}{5. KHUẾCH ĐẠI VI SÓNG \& ỔN ĐỊNH (C4)}
+
+\subh{Hai cửa có kết cuối \& Ba loại độ lợi} Đặt $p = S_{12}S_{21}$, $\Delta = S_{11}S_{22} - p$:
+\[
+\Gamma_{\text{in}} = S_{11} + \frac{p\Gamma_L}{1 - S_{22}\Gamma_L}, \qquad \Gamma_{\text{out}} = S_{22} + \frac{p\Gamma_S}{1 - S_{11}\Gamma_S}
+\]
+\begin{gather*}
+G_T = \frac{1 - |\Gamma_S|^2}{|1 - \Gamma_{\text{in}}\Gamma_S|^2}|S_{21}|^2\frac{1 - |\Gamma_L|^2}{|1 - S_{22}\Gamma_L|^2} \\
+    = \frac{1 - |\Gamma_S|^2}{|1 - S_{11}\Gamma_S|^2}|S_{21}|^2\frac{1 - |\Gamma_L|^2}{|1 - \Gamma_{\text{out}}\Gamma_L|^2} \\
+G_A = \frac{1 - |\Gamma_S|^2}{|1 - S_{11}\Gamma_S|^2}\frac{|S_{21}|^2}{1 - |\Gamma_{\text{out}}|^2} \\
+G_P = \frac{1}{1 - |\Gamma_{\text{in}}|^2}|S_{21}|^2\frac{1 - |\Gamma_L|^2}{|1 - S_{22}\Gamma_L|^2}
+\end{gather*}
+Khi chọn $\Gamma_L = \Gamma_{\text{out}}^*$ thì $G_T = G_A$. Nối tầng không phối hợp: $G_{T,\text{chuỗi}} = G_{T,1}\cdot G_{P,2}$.
+
+\subh{Kiểm tra ổn định \& Vòng tròn ổn định}
+\begin{gather*}
+K = \frac{1 - |S_{11}|^2 - |S_{22}|^2 + |\Delta|^2}{2|S_{12}S_{21}|} \\
+\mu = \frac{1 - |S_{11}|^2}{|S_{22} - \Delta S_{11}^*| + |S_{12}S_{21}|}
+\end{gather*}
+\kw{Ổn định vô điều kiện} $\iff (K > 1 \text{ và } |\Delta| < 1) \iff \mu > 1$.\\
+Vòng ổn định ngõ ra ($\Gamma_L$) và ngõ vào ($\Gamma_S$, đổi $11 \leftrightarrow 22$):
+\begin{align*}
+C_L &= \frac{(S_{22} - \Delta S_{11}^*)^*}{|S_{22}|^2 - |\Delta|^2}, & R_L &= \left|\frac{S_{12}S_{21}}{|S_{22}|^2 - |\Delta|^2}\right| \\
+C_S &= \frac{(S_{11} - \Delta S_{22}^*)^*}{|S_{11}|^2 - |\Delta|^2}, & R_S &= \left|\frac{S_{12}S_{21}}{|S_{11}|^2 - |\Delta|^2}\right|
+\end{align*}
+\kwt{Xét vùng ổn định}: Tại tâm $\Gamma_L = 0 \Rightarrow |\Gamma_{\text{in}}| = |S_{11}|$. Nếu $|S_{11}| < 1$ thì gốc $\Gamma_L = 0$ thuộc \textbf{vùng ổn định} ($|C_L| > R_L \Rightarrow$ ngoài vòng ổn định, trong vòng mất ổn định; $|C_L| < R_L \Rightarrow$ trong vòng ổn định). Tương tự xét $\Gamma_S = 0$ với $|S_{22}| < 1$.
+
+\subh{Phối hợp liên hợp đồng thời ($K > 1, |\Delta| < 1$)}
+\begin{align*}
+B_1 &= 1 + |S_{11}|^2 - |S_{22}|^2 - |\Delta|^2, & C_1 &= S_{11} - \Delta S_{22}^* \\
+B_2 &= 1 + |S_{22}|^2 - |S_{11}|^2 - |\Delta|^2, & C_2 &= S_{22} - \Delta S_{11}^*
+\end{align*}
+\[
+\Gamma_{MS} = \frac{B_1 - \sqrt{B_1^2 - 4|C_1|^2}}{2C_1}, \quad \Gamma_{ML} = \frac{B_2 - \sqrt{B_2^2 - 4|C_2|^2}}{2C_2}
+\]
+\[
+G_{T\max} = \mathrm{MAG} = \frac{|S_{21}|}{|S_{12}|}\!\left(K - \sqrt{K^2 - 1}\right), \quad \mathrm{MSG} = \frac{|S_{21}|}{|S_{12}|}
+\]
+Đổi về trở kháng mục tiêu: $Z_S = Z_0\frac{1+\Gamma_{MS}}{1-\Gamma_{MS}}$, \ $Z_L = Z_0\frac{1+\Gamma_{ML}}{1-\Gamma_{ML}}$.
+
+\subh{Thiết kế đơn hướng ($S_{12} \approx 0$)} Sai số $(1+U)^{-2} < \dfrac{G_T}{G_{TU}} < (1-U)^{-2}$, với:
+\[
+U = \frac{|S_{12}||S_{21}||S_{11}||S_{22}|}{(1 - |S_{11}|^2)(1 - |S_{22}|^2)}
+\]
+$G_{TU} = G_S G_0 G_L$, $G_0 = |S_{21}|^2$, $G_{S\max} = \frac{1}{1-|S_{11}|^2}$, $G_{L\max} = \frac{1}{1-|S_{22}|^2}$. Vòng đẳng $G_S$ ($g_S = G_S/G_{S\max}$):
+\[
+c_S = \frac{g_S S_{11}^*}{1 - (1 - g_S)|S_{11}|^2}, \qquad r_S = \frac{\sqrt{1 - g_S}(1 - |S_{11}|^2)}{1 - (1 - g_S)|S_{11}|^2}
+\]
+Điểm trên vòng gần tâm Smith nhất: $\Gamma_S = (|c_S| - r_S)\angle(\angle c_S)$.
+
+\columnbreak
+\sech{orange!85!black}{6. LNA, VÒNG TẠP ÂM \& CUỘN CẢM $Q$ HỮU HẠN}
+
+\subh{Tạp âm transistor \& Vòng đẳng tạp âm} Đặt $r_n = R_n/Z_0$, dùng $F = 10^{\mathrm{NF}/10}$ tuyến tính, $Z_{\text{opt}} = Z_0\frac{1+\Gamma_{\text{opt}}}{1-\Gamma_{\text{opt}}}$:
+\begin{gather*}
+F(\Gamma_S) = F_{\min} + \frac{4r_n |\Gamma_S - \Gamma_{\text{opt}}|^2}{(1 - |\Gamma_S|^2)|1 + \Gamma_{\text{opt}}|^2} \\
+N = \frac{F - F_{\min}}{4r_n}|1 + \Gamma_{\text{opt}}|^2 \\
+C_F = \frac{\Gamma_{\text{opt}}}{1 + N}, \qquad R_F = \frac{\sqrt{N(N + 1 - |\Gamma_{\text{opt}}|^2)}}{1 + N}
+\end{gather*}
+\kw{Tạp âm cực tiểu}: chọn $\Gamma_S = \Gamma_{\text{opt}}$ ($F = F_{\min}$), $\Gamma_L = \Gamma_{\text{out}}^* \Rightarrow G_T = G_A(\Gamma_{\text{opt}})$.
+
+\subh{Vòng đẳng $G_A$ \& Tối ưu độ lợi trên vòng tạp âm $F$} Với $g_a = G_A/|S_{21}|^2$, $C_1 = S_{11} - \Delta S_{22}^*$:
+\begin{gather*}
+C_A = \frac{g_a C_1^*}{1 + g_a(|S_{11}|^2 - |\Delta|^2)} \\
+R_A = \frac{\sqrt{1 - 2K|S_{12}S_{21}|g_a + |S_{12}S_{21}|^2 g_a^2}}{|1 + g_a(|S_{11}|^2 - |\Delta|^2)|}
+\end{gather*}
+Khi $|\Gamma_{MS} - C_F| > R_F$, tăng $g_a$ đến \kw{tiếp xúc ngoài} $|C_A - C_F| = R_A + R_F$:
+\[
+\Gamma_S = C_F + R_F\frac{C_A - C_F}{|C_A - C_F|}
+\]
+\textit{(Xấp xỉ nhanh: thay $C_A$ bởi $\Gamma_{MS}$ cho $G_A$, hoặc $S_{11}^*$ cho $G_S$.)}
+
+\subh{VSWR ngõ vào \& Cuộn cảm tích hợp có $Q$ hữu hạn}
+$\bullet$ \kwt{Mạng vào không hao}: $|\Gamma_a| = \left|\dfrac{\Gamma_{\text{in}} - \Gamma_S^*}{1 - \Gamma_{\text{in}}\Gamma_S}\right| \implies \mathrm{VSWR}_{\text{in}} = \dfrac{1 + |\Gamma_a|}{1 - |\Gamma_a|}$.\\
+$\bullet$ \kw{Cuộn cảm nối tiếp cực cổng/gốc có $Q$ hữu hạn} ($C$ song song pad $50\ \Omega$ + $L$ nối tiếp có $r = \omega L/Q$, thiết kế cho $Z_{\text{opt}} = R_{\text{opt}} + jX_{\text{opt}}$ ở $T_0$):\\
+1) $Z_{S,\text{thực}} = (R_{\text{opt}} + r) + jX_{\text{opt}} \implies \Gamma_S = \frac{Z_{S,\text{thực}} - Z_0}{Z_{S,\text{thực}} + Z_0}$.\\
+2) $G_{A,\text{IMN}} = \dfrac{R_{\text{opt}}}{R_{\text{opt}} + r}$, \quad $F_{\text{IMN}} = \dfrac{1}{G_{A,\text{IMN}}} = 1 + \dfrac{r}{R_{\text{opt}}}$.\\
+3) Tạp âm tổng LNA ($F_{\text{tot}} = F_{\text{trans}}(\Gamma_S)/G_{A,\text{IMN}}$, giải bậc 2 tìm $r_{\max} \Rightarrow Q_{\min} = \omega L/r_{\max}$):
+\[
+F_{\text{tot}}(r) = F_{\min}\!\left(1 + \frac{r}{R_{\text{opt}}}\right) + \frac{R_n}{R_{\text{opt}}|Z_{\text{opt}}|^2}\,r^2
+\]
+4) Với $\Gamma_L = \Gamma_{\text{out}}^*$: $G_{T,\text{LNA}} = G_{A,\text{IMN}} \cdot G_A(\Gamma_S)$.\\
+5) $\mathrm{VSWR}_{\text{in}}$ tại pad (có hao $r$): tính $Z_{\text{in,trans}} = Z_0\frac{1+\Gamma_{\text{in}}}{1-\Gamma_{\text{in}}} \to Z_1 = Z_{\text{in,trans}} + r + j\omega L \to Z_{\text{in,pad}} = (j\omega C + 1/Z_1)^{-1} \to \Gamma_{\text{in,pad}}$.
+
+\columnbreak
+\sech{green!50!black}{7. MÁY THU, FRIIS, LINK BUDGET \& LỌC ẢNH}
+
+\subh{Đơn vị \& Chuỗi Friis} $G = 10^{G_{\text{dB}}/10}$, $F = 10^{\mathrm{NF}/10}$, $P_{\text{dBm}} = 10\log_{10}P_{\text{mW}}$, $T_0 = 290\text{ K}$, $k = 1{,}38065\cdot 10^{-23}\text{ J/K}$, $N = kT_{\text{sys}}B\ (\text{W})$.
+\begin{gather*}
+F_{\text{tổng}} = F_1 + \frac{F_2 - 1}{G_1} + \frac{F_3 - 1}{G_1 G_2} + \cdots \\
+T_e = (F_{\text{tổng}} - 1)T_0, \qquad T_{\text{sys}} = T_A + T_e
+\end{gather*}
+Khối thụ động suy hao $L > 1$ ở nhiệt độ $T$: $G = 1/L,\ F = 1 + (L-1)T/T_0$. Ở $T_0$: $F = L$ (\kw{cáp suy hao $L_{\text{dB}}$ trước LNA cộng thẳng vào $\mathrm{NF}_{\text{dB}}$!}).
+
+\subh{Độ nhạy máy thu \& Link Budget}
+\begin{gather*}
+P_{\min,\text{dBm}} = 10\log_{10}(1000kBT_{\text{sys}}) + \mathrm{SNR}_{\min,\text{dB}} \\
+(T_A = T_0):\ P_{\min,\text{dBm}} \approx -174 + 10\log_{10}B + \mathrm{NF} + \mathrm{SNR} \\
+L_{\text{FS}} = 20\log_{10}\!\left(\frac{4\pi d}{\lambda}\right), \quad P_R = P_T + G_T + G_R - L_{\text{FS}}
+\end{gather*}
+Tỉ số tín hiệu/tạp âm: $\mathrm{SNR}_{\text{dB}} = P_{R,\text{dBm}} - N_{\text{dBm}}$.
+
+\subh{Tần số ảnh, Lọc thông dải \& Hartley} $f_{\text{IF}} = |f_{\text{RF}} - f_{\text{LO}}|$; $f_{\text{ảnh}} = 2f_{\text{LO}} - f_{\text{RF}}$ (LO thấp: $f_{\text{RF}} - 2f_{\text{IF}}$; LO cao: $f_{\text{RF}} + 2f_{\text{IF}}$).
+\begin{gather*}
+\Omega(f) = \left|\frac{f^2 - f_1 f_2}{(f_2 - f_1)f}\right|, \qquad A(f) = 10\log_{10}(1 + \Omega^{2n}) \\
+\Delta A = A(f_{\text{ảnh}}) - A(f_{\text{RF}}), \qquad \mathrm{IRR} = \frac{1 + a^2 + 2a\cos\phi}{1 + a^2 - 2a\cos\phi}
+\end{gather*}
+\textit{(Khi cân bằng biên độ $a = 1$: $\mathrm{IRR} = \cot^2(\phi/2)$ tuyến tính.)}
+
+\sech{violet!60!black}{8. PHI TUYẾN (IP3, P1dB, SFDR), ADC \& RIS}
+
+\subh{IM3, IP3 \& Điểm nén $1\text{ dB}$} Mỗi tone vào $P_{\text{in}}$, ra $P_{\text{out}} \approx P_{\text{in}} + G$ (dBm/dB); IM3 tại $2f_1 - f_2$ và $2f_2 - f_1$:
+\begin{gather*}
+\mathrm{OIP3} = \mathrm{IIP3} + G, \qquad P_{\text{IM3,out}} = 3P_{\text{out}} - 2\,\mathrm{OIP3} \\
+P_{\text{out}} - P_{\text{IM3,out}} = 2(\mathrm{IIP3} - P_{\text{in}}) \\
+\mathrm{IP}_{1\text{dB}} \approx \mathrm{IIP3} - 9{,}64\text{ dB}, \quad \mathrm{OP}_{1\text{dB}} = \mathrm{IP}_{1\text{dB}} + G - 1\text{ dB}
+\end{gather*}
+
+\subh{Ghép tầng IIP3 (mW tuyến tính) \& SFDR}
+\begin{gather*}
+\frac{1}{\mathrm{IIP3}_{\text{tổng}}} = \frac{1}{\mathrm{IIP3}_1} + \frac{G_1}{\mathrm{IIP3}_2} + \frac{G_1 G_2}{\mathrm{IIP3}_3} + \cdots \\
+\mathrm{SFDR}_{\text{dB}} = \frac{2}{3}\!\left(\mathrm{IIP3}_{\text{tổng,dBm}} - N_{\text{in,dBm}}\right)
+\end{gather*}
+
+\subh{Lấy mẫu RF \& ADC} Vùng Nyquist rộng $f_s/2$; tần số gập vào $[0, f_s/2]$: $f_a = |f_{\text{RF}} - \mathrm{round}(f_{\text{RF}}/f_s)f_s|$.
+\begin{gather*}
+\mathrm{SNR}_q \approx 6{,}02n + 1{,}76 + 10\log_{10}\!\left(\frac{f_s}{2B}\right) \\
+\mathrm{SNR}_j = -20\log_{10}(2\pi f_{\text{RF}}\sigma_t)
+\end{gather*}
+\textit{(Chỉ cộng thêm $10\log_{10}(f_s/2B)$ vào $\mathrm{SNR}_j$ nếu nhiễu jitter phân bố trắng.)}
+
+\subh{Bề mặt phản xạ thông minh (RIS) trường xa} $N$ phần tử $\frac{\lambda}{2}\times\frac{\lambda}{2} \Rightarrow A = N(\lambda/2)^2$. Trường xa khi $d_1, d_2 \gtrsim 2D^2/\lambda$. Tới \& phản xạ vuông góc:
+\[
+\frac{P_R}{P_T G_T G_R} = \left(\frac{A}{4\pi d_1 d_2}\right)^2 \implies L_{\text{RIS}} = 20\log_{10}\!\left(\frac{4\pi d_1 d_2}{A}\right)
+\]
+Lượng tử hóa pha $b$ bit: đặt $u = \frac{\pi}{2^b}\ (\text{rad})$, tổn hao $L_\phi = -20\log_{10}\left|\frac{\sin u}{u}\right|$ ($1\text{ bit}\to 3{,}92\text{ dB}$, $2\text{ bit}\to 0{,}91\text{ dB}$, $3\text{ bit}\to 0{,}22\text{ dB}$).
+
+\columnbreak
+\sech{blue!55!teal}{9. LA BÀN ĐỒ THỊ SMITH \& LƯU Ý PHÒNG THI}
+\begin{center}
+\begin{tikzpicture}[scale=1.42, >=Latex]
+    \draw[teal!75!black, dashed, semithick] (-0.5,0) circle (0.5);
+    \draw[blue!80!black, semithick] (0.5,0) circle (0.5);
+    \draw[gray!60, thin] (-1,0) -- (1,0);
+    \draw[gray!40, thin, dashed] (0,-1) -- (0,1);
+    \draw[black, thick] (0,0) circle (1);
+    \fill[black] (0,0) circle (0.028) node[below right, font=\tiny] {$z=1$};
+    \fill[red!80!black] (-1,0) circle (0.032) node[left, font=\tiny] {\textbf{NM} ($z=0, V_{\min}$)};
+    \fill[red!80!black] (1,0) circle (0.032) node[right, font=\tiny] {\textbf{HM} ($z=\infty, V_{\max}$)};
+    \draw[->, red!80!black, semithick] (135:1.12) arc (135:50:1.12) node[midway, above, font=\tiny\bfseries] {Về nguồn (WTG, $-2\beta d$)};
+    \draw[->, violet!85!blue, semithick] (-135:1.12) arc (-135:-50:1.12) node[midway, below, font=\tiny\bfseries] {Về tải (WTL, $+2\beta d$)};
+    \node[blue!80!black, font=\tiny\bfseries] at (0.65, 0.21) {$r=1$};
+    \node[teal!75!black, font=\tiny\bfseries] at (-0.65, 0.21) {$g=1$};
+    \node[font=\tiny] at (0, 0.56) {Nửa trên: \textcolor{red!75!black}{$+jx$ (Cảm)}, $-jb$};
+    \node[font=\tiny] at (0, -0.56) {Nửa dưới: \textcolor{teal!75!black}{$-jx$ (Dung)}, $+jb$};
+\end{tikzpicture}
+\end{center}
+$\bullet$ \kw{Chiều mạng L}: Nối tiếp $+j\omega L$ đi lên theo vòng $r$, $-j/\omega C$ đi xuống theo vòng $r$; song song $+j\omega C$ đi xuống theo vòng $g$, $-j/\omega L$ đi lên theo vòng $g$.\\
+$\bullet$ \kw{Bẫy đơn vị}: Đổi $\mathrm{NF}, G$ sang tuyến tính ($10^{x/10}$) trước khi thay vào Friis \& $N$; đổi $\mathrm{IIP3}_{\text{dBm}}$ ra $\text{mW}$ ($10^{\mathrm{IIP3}/10}$) trước khi cộng nghịch đảo.
+
+\end{multicols*}
+\end{document}

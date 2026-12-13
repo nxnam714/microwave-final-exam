@@ -6,6 +6,12 @@
 (a) Dùng đồ thị Smith thiết kế mạng phối hợp hình L hai phần tử đưa $Z_A$ về $50\ \Omega$; cho cả hai cách ghép và tính giá trị $L, C$.
 (b) Chọn giá trị linh kiện chuẩn E24 gần nhất cho cách ghép có cuộn cảm nối tiếp và tụ song song; tính hệ số phản xạ, suy hao phản hồi (return loss) và VSWR thực tế đạt được.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/chap2_bt2_bai1_ble.png}
+    \caption{Bố trí anten BLE và các vị trí linh kiện phối hợp trên bo mạch.}
+\end{figure}
+
 \paragraph{Lời giải:}
 Tần số góc tại $f = 2{,}45\text{ GHz}$: $\omega = 2\pi \times 2{,}45 \times 10^9 = 1{,}53938 \times 10^{10}\text{ rad/s}$.
 Chuẩn hóa trở kháng và dẫn nạp của anten theo $Z_0 = 50\ \Omega$:
@@ -96,6 +102,24 @@ Chuẩn hóa trở kháng và dẫn nạp của anten theo $Z_0 = 50\ \Omega$:
 (b) Dùng đồ thị Smith xác định trở kháng mà VNA đo được tại đầu nối SMA và VSWR trên đoạn dây.
 (c) Nếu muốn điểm đo tại SMA nhìn thấy trở kháng thuần trở, cần cắt ngắn đoạn dây đến chiều dài nào gần nhất với $25\text{ mm}$? Khi đó trở kháng đo được bằng bao nhiêu?
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/chap2_bt2_bai2_vna.png}
+    \caption{Bố trí đường microstrip giữa IC và SMA, cùng mặt cắt đường truyền trên FR-4.}
+\end{figure}
+
+\paragraph{Gợi ý (công thức microstrip, Hammerstad):} Với đường microstrip rộng $W$ trên đế dày $h$, hằng số điện môi tương đối $\varepsilon_r$, có thể ước lượng:
+\begin{align*}
+    \varepsilon_{\text{eff}} &\approx \frac{\varepsilon_r + 1}{2}
+        + \frac{\varepsilon_r - 1}{2\sqrt{1 + 12h/W}}, \\
+    Z_0 &\approx \frac{120\pi}{
+        \sqrt{\varepsilon_{\text{eff}}}
+        \left[W/h + 1{,}393 + 0{,}667\ln(W/h + 1{,}444)\right]},
+        \qquad W/h \ge 1, \\
+    \lambda_g &= \frac{c}{f\sqrt{\varepsilon_{\text{eff}}}}.
+\end{align*}
+Với $W = 3{,}0\text{ mm}$, $h = 1{,}6\text{ mm}$ và $\varepsilon_r = 4{,}4$, các công thức trên cho $\varepsilon_{\text{eff}} \approx 3{,}32$ và $Z_0 \approx 50{,}8\ \Omega$.
+
 \paragraph{Lời giải:}
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item \textbf{Bước sóng dẫn sóng $\lambda_g$ và chiều dài điện của đoạn microstrip:}
@@ -140,6 +164,20 @@ Chuẩn hóa trở kháng và dẫn nạp của anten theo $Z_0 = 50\ \Omega$:
 (a) Dùng đồ thị Smith tìm khoảng cách $d$ từ anten đến dây chêm và chiều dài $l$ của dây chêm, cho cả hai lời giải.
 (b) Chọn lời giải có dây chêm ngắn hơn và đổi ra $\text{mm}$ (có xét hiệu ứng kéo dài đường dây $\Delta l$ ở đầu hở).
 (c) Vì sao trong thực tế người ta thường tránh dây chêm dài gần $\lambda/2$?
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/chap2_bt2_bai3_anten_patch.png}
+    \caption{Bố trí anten patch và dây chêm hở mạch trên đường microstrip RO4350B.}
+\end{figure}
+
+\paragraph{Gợi ý:} Có thể dùng các công thức microstrip ở Bài 2 để kiểm tra $\varepsilon_{\text{eff}}$ và $Z_0$. Dây chêm hở mạch có điện dung mép ở đầu hở, tương đương với việc kéo dài đường dây một đoạn $\Delta l$; do đó chiều dài vật lý cần chế tạo phải ngắn hơn chiều dài điện:
+\begin{align*}
+    \Delta l &\approx 0{,}412h\,
+        \frac{(\varepsilon_{\text{eff}} + 0{,}3)(W/h + 0{,}264)}
+             {(\varepsilon_{\text{eff}} - 0{,}258)(W/h + 0{,}8)}, \\
+    y_s &= j\tan\!\left[\beta(l + \Delta l)\right].
+\end{align*}
 
 \paragraph{Lời giải:}
 Chuẩn hóa trở kháng và dẫn nạp của anten theo $Z_0 = 50\ \Omega$:
@@ -207,6 +245,12 @@ Chuẩn hóa trở kháng và dẫn nạp của anten theo $Z_0 = 50\ \Omega$:
 (a) Tính điện dung tương đương tại cổng.
 (b) Dùng đồ thị Smith thiết kế mạng hình L đưa $Z_{\text{gate}}$ về $50\ \Omega$; cho cả hai lời giải và giá trị linh kiện.
 (c) Lời giải nào khả thi hơn trên chip? Ước lượng hệ số phẩm chất $Q$ của nút phối hợp và nhận xét về băng thông.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/chap2_bt2_bai4_lna.png}
+    \caption{Bố trí cuộn xoắn và tụ MOM trong mạng phối hợp đầu vào LNA CMOS.}
+\end{figure}
 
 \paragraph{Lời giải:}
 Tại $f = 28\text{ GHz}$, tần số góc là $\omega = 2\pi \times 28 \times 10^9 = 1{,}75929 \times 10^{11}\text{ rad/s}$.

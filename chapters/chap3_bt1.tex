@@ -8,6 +8,12 @@
 (c) Cửa 2 được nối với tải $Z_L = 100\ \Omega$. Tính hệ số phản xạ $\Gamma_{\text{in}}$ nhìn vào cửa 1 và suy hao phản hồi (return loss) tại cửa 1. So sánh với suy hao phản hồi khi nối tải trực tiếp vào nguồn và rút ra công dụng của bộ suy giảm.
 (d) Trong trường hợp (c), với công suất tới $1\text{ mW}$ ở cửa 1, tính công suất phản xạ, công suất đến tải và công suất tiêu tán trong bộ suy giảm.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/chap3_bt1_bai1_attenuator_T.png}
+    \caption{Bộ suy giảm hình T giữa nguồn $50\ \Omega$ và tải $100\ \Omega$.}
+\end{figure}
+
 \paragraph{Lời giải:}
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item \textbf{Tính các điện trở $R_1$ và $R_2$:}
@@ -76,6 +82,12 @@
 (c) Tính công suất ra ở mỗi cửa và công suất tiêu tán trên $R$ trong 4 trường hợp kích thích.
 (d) Cấp tín hiệu vào cửa 1, cửa 2 nối máy thu $50\ \Omega$, cửa 3 bị nối nhầm với tải $75\ \Omega$. Tính hệ số phản xạ nhìn vào cửa 1 và hệ số truyền đến cửa 2.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/chap3_bt1_bai2_wilkinson.png}
+    \caption{Bộ chia Wilkinson hai nhánh trên mạch dải với điện trở cách ly giữa hai cửa ra.}
+\end{figure}
+
 \paragraph{Lời giải:}
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item \textbf{Thông số thiết kế vật lý của bộ chia Wilkinson:}
@@ -128,6 +140,12 @@
 (b) Tìm ma trận $[S]$.
 (c) Khi cấp công suất vào cửa 1, công suất ra ở cửa 2 và 3 bằng bao nhiêu ($\text{dB}$)? Bao nhiêu công suất bị tiêu tán? Độ cách ly giữa cửa 2 và 3 bằng bao nhiêu?
 (d) Cửa 2 nối máy thu $50\ \Omega$, cửa 3 nối tải $75\ \Omega$. Tìm ma trận tán xạ rút gọn của mạng hai cửa từ cửa 1 đến cửa 2 và so sánh với Bài 2(d).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/chap3_bt1_bai3_star_resistive.png}
+    \caption{Bộ chia điện trở ba cửa nối hình sao; cửa 3 được kết cuối bằng tải $75\ \Omega$ ở câu (d).}
+\end{figure}
 
 \paragraph{Lời giải:}
 \begin{enumerate}[label=\textbf{(\alph*)}]
@@ -193,6 +211,12 @@
 (b) Với $Z_L = 25\ \Omega$: tính $\Gamma_L,\ \Gamma_{\text{in}}$.
 (c) Tính $\Gamma_{\text{out}}$ và nhận xét về việc phối hợp trở kháng cần làm ở hai phía của transistor.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.84\textwidth]{figures/chap3_bt1_bai4_transistor.png}
+    \caption{Transistor hai cửa nối với nguồn và tải; các hệ số phản xạ được xét tại hai mặt phẳng tham chiếu.}
+\end{figure}
+
 \paragraph{Lời giải:}
 Ta có tích hồi tiếp nội $S_{12} S_{21} = (0{,}05\angle 40^\circ)(4\angle 60^\circ) = 0{,}20\angle 100^\circ$. Nguồn $R_s = 50\ \Omega = Z_0$ nên $\Gamma_S = 0$.
 
@@ -229,6 +253,12 @@ Ta có tích hồi tiếp nội $S_{12} S_{21} = (0{,}05\angle 40^\circ)(4\angle
 (b) Tính $\Gamma_{\text{in}}$ tại ngõ vào bộ khuếch đại (mặt phẳng P).
 (c) Tính độ lợi chuyển đổi của bộ khuếch đại, tỉ lệ công suất bộ suy giảm chuyển đến tải và độ lợi chuyển đổi của cả chuỗi từ nguồn đến tải ($\text{dB}$).
 (d) Kiểm tra kết quả bằng cách nhân ma trận ABCD của ba phần tử, đổi sang $[S]$ của cả chuỗi và áp dụng công thức $\Gamma_{\text{in}}, G_T$ cho mạng hai cửa có tải.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/chap3_bt1_bai5_cascade.png}
+    \caption{Chuỗi khuếch đại, đoạn dây $\lambda/8$, bộ suy giảm $6\text{ dB}$ và tải $25\ \Omega$.}
+\end{figure}
 
 \paragraph{Lời giải:}
 \begin{enumerate}[label=\textbf{(\alph*)}]

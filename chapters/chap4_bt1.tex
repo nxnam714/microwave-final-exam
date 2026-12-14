@@ -8,6 +8,38 @@ S_{11} &= 0{,}65\angle -95^\circ, & S_{12} &= 0{,}035\angle 40^\circ, \\
 S_{21} &= 5{,}0\angle 115^\circ, & S_{22} &= 0{,}80\angle -35^\circ.
 \end{align*}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.7]
+    \coordinate (CS) at (-0.9386, 1.5271);
+    \coordinate (CL) at (0.8795, 0.9631);
+
+    \begin{scope}
+        \clip (0,0) circle (1);
+        \fill[red!25, opacity=0.7] (CS) circle (1.0381);
+        \fill[orange!30, opacity=0.7] (CL) circle (0.4533);
+    \end{scope}
+
+    \smithgrid
+
+    \draw[red!80!black, thick] (CS) circle (1.0381);
+    \fill[red!80!black] (CS) circle (0.025) node[above left, font=\footnotesize] {$C_S (1{,}79\angle 121{,}6^\circ)$};
+    \draw[red!80!black, dashed, ->] (CS) -- ($(CS) + (-40:1.0381)$) node[midway, above right, font=\scriptsize] {$R_S=1{,}04$};
+
+    \draw[orange!85!black, thick] (CL) circle (0.4533);
+    \fill[orange!85!black] (CL) circle (0.025) node[above right, font=\footnotesize] {$C_L (1{,}30\angle 47{,}6^\circ)$};
+    \draw[orange!85!black, dashed, ->] (CL) -- ($(CL) + (-130:0.4533)$) node[midway, left, font=\scriptsize] {$R_L=0{,}45$};
+
+    \fill[blue!80!black] (0,0) circle (0.028) node[below left, font=\scriptsize] {$\Gamma=0$ (Ổn định)};
+    \fill[blue!80!black] (0.5,0) circle (0.028) node[below right, font=\scriptsize] {$\Gamma_L = 0{,}5\angle 0^\circ$};
+
+    \node[red!80!black, font=\scriptsize, align=center] at (-0.52, 0.65) {Không ổn định\\ngõ vào};
+    \node[orange!80!black, font=\scriptsize, align=center] at (0.66, 0.63) {Không ổn định\\ngõ ra};
+    \node[green!50!black, font=\footnotesize\bfseries] at (0, -0.45) {Vùng ổn định ($|\Gamma_{in}|<1, |\Gamma_{out}|<1$)};
+\end{tikzpicture}
+\caption{Đồ thị Smith biểu diễn vòng tròn ổn định ngõ vào và vòng tròn ổn định ngõ ra.}
+\end{figure}
+
 \begin{enumerate}[label=\textbf{\alph*)}]
     \item \textbf{Tính $\Delta$, hệ số Rollett $K$ và thông số $\mu$. Transistor có ổn định vô điều kiện không?}
     
@@ -80,38 +112,6 @@ S_{21} &= 5{,}0\angle 115^\circ, & S_{22} &= 0{,}80\angle -35^\circ.
         Cả hai điều kiện đều thỏa mãn, do đó bộ khuếch đại \textbf{hoàn toàn ổn định} khi phối hợp thẳng $50\ \Omega$.
     \end{itemize}
 \end{enumerate}
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=2.7]
-    \coordinate (CS) at (-0.9386, 1.5271);
-    \coordinate (CL) at (0.8795, 0.9631);
-
-    \begin{scope}
-        \clip (0,0) circle (1);
-        \fill[red!25, opacity=0.7] (CS) circle (1.0381);
-        \fill[orange!30, opacity=0.7] (CL) circle (0.4533);
-    \end{scope}
-
-    \smithgrid
-
-    \draw[red!80!black, thick] (CS) circle (1.0381);
-    \fill[red!80!black] (CS) circle (0.025) node[above left, font=\footnotesize] {$C_S (1{,}79\angle 121{,}6^\circ)$};
-    \draw[red!80!black, dashed, ->] (CS) -- ($(CS) + (-40:1.0381)$) node[midway, above right, font=\scriptsize] {$R_S=1{,}04$};
-
-    \draw[orange!85!black, thick] (CL) circle (0.4533);
-    \fill[orange!85!black] (CL) circle (0.025) node[above right, font=\footnotesize] {$C_L (1{,}30\angle 47{,}6^\circ)$};
-    \draw[orange!85!black, dashed, ->] (CL) -- ($(CL) + (-130:0.4533)$) node[midway, left, font=\scriptsize] {$R_L=0{,}45$};
-
-    \fill[blue!80!black] (0,0) circle (0.028) node[below left, font=\scriptsize] {$\Gamma=0$ (Ổn định)};
-    \fill[blue!80!black] (0.5,0) circle (0.028) node[below right, font=\scriptsize] {$\Gamma_L = 0{,}5\angle 0^\circ$};
-
-    \node[red!80!black, font=\scriptsize, align=center] at (-0.52, 0.65) {Không ổn định\\ngõ vào};
-    \node[orange!80!black, font=\scriptsize, align=center] at (0.66, 0.63) {Không ổn định\\ngõ ra};
-    \node[green!50!black, font=\footnotesize\bfseries] at (0, -0.45) {Vùng ổn định ($|\Gamma_{in}|<1, |\Gamma_{out}|<1$)};
-\end{tikzpicture}
-\caption{Đồ thị Smith biểu diễn vòng tròn ổn định ngõ vào và vòng tròn ổn định ngõ ra.}
-\end{figure}
 
 \newpage
 \subsection{Bài 2. Phối hợp liên hợp đồng thời bằng dây chêm}

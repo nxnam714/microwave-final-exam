@@ -160,62 +160,129 @@ Với đường truyền không tổn hao có trở kháng đặc tính $Z_0$ v�
     \caption{Sơ đồ ghép hai nguồn qua các đoạn đường truyền $\lambda/4$ để cấp công suất cho tải.}
 \end{figure}
 
-\paragraph{Lời giải:}
-Ta tìm mạch tương đương Thévenin tại nút B (điểm nối chung giữa đầu ra đoạn $\lambda/4$ thứ nhất, nhánh nguồn B và đầu vào đoạn $\lambda/4$ thứ hai):
+\paragraph{Lời giải:} Ta có thể giải bài toán bằng hai phương pháp độc lập (chồng chập điện áp từng nguồn hoặc tương đương Thévenin tại nút chung B) và đều thu được cùng kết quả.
+
+\subsubsection*{Cách 1: Phương pháp chồng chập (xếp chồng) điện áp từng nguồn}
+Vì mạch gồm các điện trở và các đoạn đường truyền không tổn hao đều là phần tử \textbf{tuyến tính}, theo nguyên lý chồng chập, điện áp phasor tổng trên tải $Z_L$ bằng tổng đại số phức của điện áp do từng nguồn độc lập gây ra khi nguồn kia tắt (ngắn mạch sức điện động, giữ nguyên nội trở $75\ \Omega$):
+\begin{equation*}
+    V_L = V_L^{(A)} + V_L^{(B)}.
+\end{equation*}
+\textit{Tính chất đoạn dây $\lambda/4$ ($\theta = \beta l = 90^\circ$):} Với đoạn dây không tổn hao dài $\lambda/4$ có trở kháng đặc tính $Z_0$ nối với tải bất kỳ $Z_{\text{tải}}$ ở đầu cuối, ta có:
+\begin{equation*}
+    Z_{\text{in}} = \frac{Z_0^2}{Z_{\text{tải}}}, \qquad
+    V_{\text{đầu}} = j Z_0 I_{\text{cuối}} = j Z_0 \frac{V_{\text{cuối}}}{Z_{\text{tải}}}
+    \implies V_{\text{cuối}} = -j \frac{Z_{\text{tải}}}{Z_0} V_{\text{đầu}}.
+\end{equation*}
+
+\begin{itemize}
+    \item \textbf{Bước 1 -- Chỉ xét nguồn A tác động ($E_A = 10\angle 0^\circ\text{ V}$, tắt nguồn B: $E_B = 0$, giữ $R_B = 75\ \Omega$ nối đất):}
+    \begin{enumerate}[label=\arabic*.]
+        \item Trở kháng nhìn từ nút B sang phải vào đoạn $\lambda/4$ thứ hai ($Z_0 = 75\ \Omega$) mang tải $Z_L = 25\ \Omega$:
+        \begin{equation*}
+            Z_{\text{in},2} = \frac{Z_0^2}{Z_L} = \frac{75^2}{25} = 225\ \Omega.
+        \end{equation*}
+        \item Tại nút B, nội trở $R_B = 75\ \Omega$ mắc song song với $Z_{\text{in},2} = 225\ \Omega$, tạo thành tải tương đương ở cuối đoạn $\lambda/4$ thứ nhất:
+        \begin{equation*}
+            Z_B^{(A)} = R_B \parallel Z_{\text{in},2} = \frac{75 \times 225}{75 + 225} = 56{,}25\ \Omega.
+        \end{equation*}
+        \item Trở kháng nhìn vào đầu A của đoạn $\lambda/4$ thứ nhất ($Z_0 = 75\ \Omega$):
+        \begin{equation*}
+            Z_{\text{in},1}^{(A)} = \frac{Z_0^2}{Z_B^{(A)}} = \frac{75^2}{56{,}25} = 100\ \Omega.
+        \end{equation*}
+        \item Phân áp tại đầu A từ nguồn $(E_A = 10\angle 0^\circ\text{ V},\ R_A = 75\ \Omega)$:
+        \begin{equation*}
+            V_A^{(A)} = E_A \frac{Z_{\text{in},1}^{(A)}}{R_A + Z_{\text{in},1}^{(A)}} = 10 \times \frac{100}{75 + 100} = \frac{40}{7}\text{ V}.
+        \end{equation*}
+        \item Truyền điện áp qua đoạn $\lambda/4$ thứ nhất đến nút B (với tải cuối đoạn 1 là $Z_B^{(A)} = 56{,}25\ \Omega$), rồi tiếp tục qua đoạn $\lambda/4$ thứ hai đến tải $Z_L = 25\ \Omega$:
+        \begin{align*}
+            V_B^{(A)} &= -j \frac{Z_B^{(A)}}{Z_0} V_A^{(A)} = -j \frac{56{,}25}{75} \times \frac{40}{7} = -j\frac{30}{7}\text{ V} = \frac{30}{7}\angle -90^\circ\text{ V}, \\
+            V_L^{(A)} &= -j \frac{Z_L}{Z_0} V_B^{(A)} = -j \frac{25}{75} \times \left(-j\frac{30}{7}\right) = -\frac{10}{7}\text{ V} = \mathbf{\frac{10}{7}\angle -180^\circ\text{ V}}.
+        \end{align*}
+    \end{enumerate}
+
+    \item \textbf{Bước 2 -- Chỉ xét nguồn B tác động ($E_B = 10\angle\varphi\text{ V}$, tắt nguồn A: $E_A = 0$, giữ $R_A = 75\ \Omega$ nối đất):}
+    \begin{enumerate}[label=\arabic*.]
+        \item Nhìn từ nút B sang trái vào đoạn $\lambda/4$ thứ nhất ($Z_0 = 75\ \Omega$) kết cuối bằng $R_A = 75\ \Omega = Z_0$, ta thấy trở kháng phối hợp $Z_{\text{in,trái}}^{(B)} = \frac{75^2}{75} = 75\ \Omega$. Nhìn sang phải vào đoạn $\lambda/4$ thứ hai vẫn là $Z_{\text{in},2} = 225\ \Omega$.
+        \item Tổng trở hai nhánh mắc song song tại nút B mà nguồn B nhìn thấy là:
+        \begin{equation*}
+            Z_B^{(B)} = Z_{\text{in,trái}}^{(B)} \parallel Z_{\text{in},2} = 75 \parallel 225 = 56{,}25\ \Omega.
+        \end{equation*}
+        \item Theo phân áp từ nguồn $(E_B = 10\angle\varphi\text{ V},\ R_B = 75\ \Omega)$ đến nút B:
+        \begin{equation*}
+            V_B^{(B)} = E_B \frac{Z_B^{(B)}}{R_B + Z_B^{(B)}} = 10 e^{j\varphi} \times \frac{56{,}25}{75 + 56{,}25} = \frac{30}{7} e^{j\varphi}\text{ (V)}.
+        \end{equation*}
+        \item Truyền điện áp qua đoạn $\lambda/4$ thứ hai đến tải $Z_L = 25\ \Omega$:
+        \begin{equation*}
+            V_L^{(B)} = -j \frac{Z_L}{Z_0} V_B^{(B)} = -j \frac{25}{75} \times \left(\frac{30}{7} e^{j\varphi}\right) = -j\frac{10}{7} e^{j\varphi} = \mathbf{\frac{10}{7}\angle(\varphi - 90^\circ)\text{ (V)}}.
+        \end{equation*}
+    \end{enumerate}
+
+    \item \textbf{Bước 3 -- Chồng chập điện áp tổng trên tải và suy ra biểu thức công suất $P_L(\varphi)$:}
+    \textit{(Lưu ý: Chỉ chồng chập điện áp/dòng điện phasor rồi mới tính công suất, không cộng trực tiếp công suất từng nguồn).}
+    \begin{align*}
+        V_L &= V_L^{(A)} + V_L^{(B)} = \frac{10}{7}\angle -180^\circ + \frac{10}{7}\angle(\varphi - 90^\circ)
+             = -\frac{10}{7}\left(1 + j e^{j\varphi}\right) \\
+            &= \frac{10}{7}\left[(\sin\varphi - 1) - j\cos\varphi\right]\text{ (V)}.
+    \end{align*}
+    Suy ra bình phương biên độ điện áp đỉnh và công suất tác dụng trung bình trên $Z_L = 25\ \Omega$:
+    \begin{align*}
+        |V_L|^2 &= \left(\frac{10}{7}\right)^2 \left[(\sin\varphi - 1)^2 + \cos^2\varphi\right] = \frac{200}{49}(1 - \sin\varphi)\text{ (V}^2\text{)}, \\
+        P_L(\varphi) &= \frac{|V_L|^2}{2 Z_L} = \frac{200}{49 \times 2 \times 25}(1 - \sin\varphi) = \mathbf{\frac{4}{49}(1 - \sin\varphi)\text{ (W)}}.
+    \end{align*}
+\end{itemize}
+
+\subsubsection*{Cách 2: Phương pháp mạch tương đương Thévenin tại nút chung B}
 \begin{itemize}
     \item \textbf{Nhánh từ nguồn A qua đoạn $\lambda/4$ thứ nhất ($Z_0 = 75\ \Omega$):}
     Vì nội trở nguồn A là $R_A = 75\ \Omega = Z_0$, trở kháng tương đương Thévenin nhìn ngược từ nút B về phía nguồn A là:
     \begin{equation*}
         Z_{\text{th},A} = \frac{Z_0^2}{R_A} = \frac{75^2}{75} = 75\ \Omega.
     \end{equation*}
-    Khi để hở tại nút B ($I_{\text{ra},1} = 0$), theo quan hệ đoạn $\lambda/4$ ta có $V_A = jZ_0 I_{\text{ra},1} = 0$ (ngắn mạch tại đầu A), nên dòng đi vào đầu A là $I_A = \frac{E_A}{R_A} = \frac{10\angle 0^\circ}{75}\text{ A}$. Mặt khác $I_A = j\frac{V_{\text{oc},B}}{Z_0}$, suy ra điện áp hở mạch Thévenin do nguồn A tạo ra tại nút B bị trễ pha $90^\circ$:
+    Khi để hở tại nút B ($I_{\text{ra},1} = 0$), theo quan hệ đoạn $\lambda/4$ ta có $V_A = jZ_0 I_{\text{ra},1} = 0$ (ngắn mạch ảo tại đầu A), nên dòng đi vào đầu A là $I_A = \frac{E_A}{R_A} = \frac{10\angle 0^\circ}{75}\text{ A}$. Mặt khác $I_A = j\frac{V_{\text{oc},B}}{Z_0}$, suy ra điện áp hở mạch Thévenin do nguồn A tạo ra tại nút B bị trễ pha $90^\circ$:
     \begin{equation*}
         V_{\text{th},A} = -j Z_0 I_A = -j E_A = 10\angle -90^\circ\text{ V} = -j10\text{ V}.
     \end{equation*}
 
     \item \textbf{Tổng hợp hai nhánh song song tại nút B:}
-    Kết hợp $(V_{\text{th},A} = -j10\text{ V},\ Z_{\text{th},A} = 75\ \Omega)$ mắc song song với nhánh nguồn B $(E_B = 10\angle\varphi\text{ V},\ R_B = 75\ \Omega)$, mạch tương đương Thévenin tổng tại nút B là:
-    \begin{align*}
-        Z_{\text{th},B} &= Z_{\text{th},A} \parallel R_B = 75 \parallel 75 = 37{,}5\ \Omega, \\
-        V_{\text{th},B} &= \frac{V_{\text{th},A} + E_B}{2} = 5(-j + e^{j\varphi})\text{ (V)}.
-    \end{align*}
-
-    \item \textbf{Công suất truyền tới tải $Z_L = 25\ \Omega$:}
-    Nhìn từ nút B vào đoạn đường truyền $\lambda/4$ thứ hai ($Z_0 = 75\ \Omega$) nối tải $Z_L = 25\ \Omega$, trở kháng vào là thuần trở:
+    Ghép song song $(V_{\text{th},A} = -j10\text{ V},\ Z_{\text{th},A} = 75\ \Omega)$ với nhánh nguồn B $(E_B = 10\angle\varphi\text{ V},\ R_B = 75\ \Omega)$, tương đương Thévenin tổng tại nút B là:
     \begin{equation*}
-        Z_{\text{in},2} = \frac{Z_0^2}{Z_L} = \frac{75^2}{25} = 225\ \Omega.
+        Z_{\text{th},B} = Z_{\text{th},A} \parallel R_B = 75 \parallel 75 = 37{,}5\ \Omega, \qquad
+        V_{\text{th},B} = \frac{V_{\text{th},A} + E_B}{2} = 5(-j + e^{j\varphi})\text{ (V)}.
     \end{equation*}
-    Vì đoạn $\lambda/4$ thứ hai không tổn hao, công suất tác dụng trên tải $Z_L$ đúng bằng công suất đi vào $Z_{\text{in},2}$:
+
+    \item \textbf{Công suất truyền qua đoạn $\lambda/4$ thứ hai tới tải $Z_L = 25\ \Omega$:}
+    Trở kháng nhìn từ nút B vào đoạn $\lambda/4$ thứ hai là $Z_{\text{in},2} = \frac{75^2}{25} = 225\ \Omega$. Do đoạn $\lambda/4$ thứ hai không tổn hao, công suất trên tải bằng công suất tác dụng đi vào $Z_{\text{in},2}$:
     \begin{align*}
         I_{\text{in},2} &= \frac{V_{\text{th},B}}{Z_{\text{th},B} + Z_{\text{in},2}} = \frac{5(-j + e^{j\varphi})}{37{,}5 + 225} = \frac{-j + e^{j\varphi}}{52{,}5}\text{ (A)}, \\
         P_L(\varphi) &= \frac{1}{2} |I_{\text{in},2}|^2 Z_{\text{in},2}
-                      = \frac{1}{2} \frac{|-j + e^{j\varphi}|^2}{52{,}5^2} \times 225 \\
-                     &= \frac{2}{49} \left|\cos\varphi + j(\sin\varphi - 1)\right|^2
-                      = \frac{4}{49}(1 - \sin\varphi)\text{ (W)}.
+                      = \frac{1}{2} \frac{|-j + e^{j\varphi}|^2}{52{,}5^2} \times 225
+                      = \mathbf{\frac{4}{49}(1 - \sin\varphi)\text{ (W)}},
     \end{align*}
-    \textit{(Kiểm tra bằng dòng qua tải: $|I_L| = \frac{|V_{\text{in},2}|}{Z_0} = \frac{225|I_{\text{in},2}|}{75} = 3|I_{\text{in},2}| \implies P_L = \frac{1}{2}(9|I_{\text{in},2}|^2)\times 25 = \frac{1}{2}|I_{\text{in},2}|^2 \times 225$, hoàn toàn khớp.)}
+    trùng khớp hoàn toàn với Cách 1.
 \end{itemize}
 
-Áp dụng công thức tổng quát $P_L(\varphi) = \frac{4}{49}(1 - \sin\varphi)\text{ (W)}$ cho từng câu:
+\subsubsection*{Thay số cho các câu (a), (b) và (c)}
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item \textbf{Khi hai nguồn cùng pha ($\varphi = 0^\circ$):}
+    $V_L^{(A)} = \frac{10}{7}\angle -180^\circ\text{ V}$ và $V_L^{(B)} = \frac{10}{7}\angle -90^\circ\text{ V}$ vuông pha nhau:
     \begin{equation*}
-        P_L(0^\circ) = \frac{4}{49}(1 - 0) = \frac{4}{49}\text{ W} \approx \mathbf{0{,}0816\text{ W}} = \mathbf{81{,}63\text{ mW}}.
+        |V_L| = \frac{10\sqrt{2}}{7} \approx 2{,}020\text{ V} \implies P_L(0^\circ) = \frac{|V_L|^2}{2 \times 25} = \frac{4}{49}\text{ W} \approx \mathbf{0{,}0816\text{ W}} = \mathbf{81{,}63\text{ mW}}.
     \end{equation*}
 
     \item \textbf{Khi $\varphi = 90^\circ$:}
+    $V_L^{(A)} = \frac{10}{7}\angle -180^\circ\text{ V}$ và $V_L^{(B)} = \frac{10}{7}\angle 0^\circ\text{ V}$ cùng biên độ nhưng ngược pha $180^\circ$, nên triệt tiêu hoàn toàn trên tải:
     \begin{equation*}
-        P_L(90^\circ) = \frac{4}{49}(1 - 1) = \mathbf{0\text{ W}}.
+        V_L = -\frac{10}{7} + \frac{10}{7} = 0\text{ V} \implies P_L(90^\circ) = \mathbf{0\text{ W}}.
     \end{equation*}
-    \textit{(Giải thích vật lý: Sóng từ nguồn A truyền qua đoạn $\lambda/4$ đến nút B mang pha $-90^\circ$, ngược pha $180^\circ$ với nguồn B có pha $+90^\circ$, nên hai nguồn triệt tiêu hoàn toàn tại nút B: $V_{\text{th},B} = 0$.)}
 
-    \item \textbf{Góc pha $\varphi$ để công suất trên tải cực đại:}
-    $P_L(\varphi) = \frac{4}{49}(1 - \sin\varphi)$ đạt cực đại khi $\sin\varphi = -1$, tức là:
+    \item \textbf{Góc pha $\varphi$ để công suất trên tải lớn nhất:}
+    $|V_L| = |V_L^{(A)} + V_L^{(B)}|$ đạt cực đại khi $V_L^{(B)}$ \textbf{cùng pha} với $V_L^{(A)}$, tức là:
     \begin{equation*}
-        \varphi = \mathbf{-90^\circ} \quad (\text{hay } \mathbf{270^\circ}),
+        \varphi - 90^\circ = -180^\circ + k360^\circ \implies \varphi = \mathbf{-90^\circ} \quad (\text{hay } \mathbf{270^\circ}),
     \end{equation*}
-    khi đó nguồn B trễ pha $90^\circ$ để cộng đồng pha hoàn toàn với sóng từ nguồn A truyền tới nút B. Giá trị công suất cực đại trên tải là:
+    khi đó độ trễ pha $-90^\circ$ của nguồn B bù đúng độ trễ truyền sóng $\lambda/4$ của nguồn A. Biên độ điện áp cực đại và công suất cực đại trên tải là:
     \begin{equation*}
-        P_{L,\max} = \frac{4}{49}\left[1 - (-1)\right] = \frac{8}{49}\text{ W} \approx \mathbf{0{,}1633\text{ W}} = \mathbf{163{,}27\text{ mW}}.
+        |V_L|_{\max} = \frac{10}{7} + \frac{10}{7} = \frac{20}{7}\text{ V} \approx 2{,}857\text{ V} \implies
+        P_{L,\max} = \frac{(20/7)^2}{2 \times 25} = \frac{8}{49}\text{ W} \approx \mathbf{0{,}1633\text{ W}} = \mathbf{163{,}27\text{ mW}}.
     \end{equation*}
 \end{enumerate}

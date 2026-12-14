@@ -41,6 +41,32 @@ Chuẩn hóa trở kháng tải theo $Z_0 = 50\ \Omega$:
     \end{align*}
 \end{itemize}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.35]
+    \smithgrid
+    \draw[blue!70!black, dashed, semithick] (0,0) circle (0.6202);
+    \draw[red!80!black, thick, ->] (-82.88:0.6202) arc (-82.88:-180:0.6202);
+    \draw[orange!85!black, thick, dashed, ->] (180:0.6202) arc (180:0:0.6202);
+    \fill[blue!80!black] (-82.88:0.6202) circle (0.03) node[below right, font=\scriptsize] {$z_L = 0{,}5 - j1$};
+    \fill[red!80!black] (180:0.6202) circle (0.03) node[above left, font=\scriptsize] {$z_{\min}$ ($1{,}35\text{ cm}$)};
+    \fill[green!50!black] (0:0.6202) circle (0.03) node[below right, font=\scriptsize] {$z_{\max}$ ($3{,}85\text{ cm}$)};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(a) Bài 1 ($\mathrm{VSWR} = 4{,}27,\ \lambda = 10\text{ cm}$)};
+\end{tikzpicture}
+\hspace{0.5cm}
+\begin{tikzpicture}[scale=2.35]
+    \smithgrid
+    \draw[blue!70!black, dashed, semithick] (0,0) circle (0.4472);
+    \draw[red!80!black, very thick, ->] (26.57:0.4472) arc (26.57:-81.43:0.4472);
+    \fill[blue!80!black] (26.57:0.4472) circle (0.03) node[above right, font=\scriptsize] {$z_L = 2 + j1$};
+    \fill[green!50!black] (0:0.4472) circle (0.028) node[below right, font=\tiny] {$V_{\max}$ ($0{,}74\text{ cm}$)};
+    \fill[purple!80!black] (180:0.4472) circle (0.028) node[above left, font=\tiny] {$V_{\min}$ ($5{,}74\text{ cm}$)};
+    \fill[red!85!black] (-81.43:0.4472) circle (0.03) node[below right, font=\scriptsize] {$z_{\text{in}}(3\text{ cm})$};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(b) Bài 2 ($\mathrm{VSWR} = 2{,}62,\ d = 0{,}15\lambda$)};
+\end{tikzpicture}
+\caption{Đồ thị Smith cho Dạng 1 (Bài 1 và Bài 2).}
+\end{figure}
+
 \subsection{Bài 2. Đường truyền không khí $75\ \Omega$ ở $1{,}5\text{ GHz}$}
 
 \paragraph{Đề bài:} Một đường truyền sóng điện môi không khí có trở kháng đặc tính $Z_0 = 75\ \Omega$, tần số làm việc $f = 1{,}5\text{ GHz}$, nối với tải $Z_L = 150 + j75\ \Omega$. Tìm $\mathrm{VSWR}$, vị trí $V_{\max}$ và $V_{\min}$ đầu tiên tính từ tải, và trở kháng nhìn vào đường truyền tại điểm cách tải $d = 3\text{ cm}$.
@@ -83,32 +109,6 @@ Trên thang WTG, điểm $z_L$ nằm ở vạch $\ell_{\text{WTG}}(z_L) = \frac{
         Z_{\text{in}}(3\text{ cm}) &= Z_0 \, z_{\text{in}}(d) = 75 \times (0{,}7499 - j0{,}8291) = \mathbf{56{,}24 - j62{,}18\ \Omega}.
     \end{align*}
 \end{itemize}
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=2.35]
-    \smithgrid
-    \draw[blue!70!black, dashed, semithick] (0,0) circle (0.6202);
-    \draw[red!80!black, thick, ->] (-82.88:0.6202) arc (-82.88:-180:0.6202);
-    \draw[orange!85!black, thick, dashed, ->] (180:0.6202) arc (180:0:0.6202);
-    \fill[blue!80!black] (-82.88:0.6202) circle (0.03) node[below right, font=\scriptsize] {$z_L = 0{,}5 - j1$};
-    \fill[red!80!black] (180:0.6202) circle (0.03) node[above left, font=\scriptsize] {$z_{\min}$ ($1{,}35\text{ cm}$)};
-    \fill[green!50!black] (0:0.6202) circle (0.03) node[below right, font=\scriptsize] {$z_{\max}$ ($3{,}85\text{ cm}$)};
-    \node[font=\footnotesize\bfseries] at (0, -1.22) {(a) Bài 1 ($\mathrm{VSWR} = 4{,}27,\ \lambda = 10\text{ cm}$)};
-\end{tikzpicture}
-\hspace{0.5cm}
-\begin{tikzpicture}[scale=2.35]
-    \smithgrid
-    \draw[blue!70!black, dashed, semithick] (0,0) circle (0.4472);
-    \draw[red!80!black, very thick, ->] (26.57:0.4472) arc (26.57:-81.43:0.4472);
-    \fill[blue!80!black] (26.57:0.4472) circle (0.03) node[above right, font=\scriptsize] {$z_L = 2 + j1$};
-    \fill[green!50!black] (0:0.4472) circle (0.028) node[below right, font=\tiny] {$V_{\max}$ ($0{,}74\text{ cm}$)};
-    \fill[purple!80!black] (180:0.4472) circle (0.028) node[above left, font=\tiny] {$V_{\min}$ ($5{,}74\text{ cm}$)};
-    \fill[red!85!black] (-81.43:0.4472) circle (0.03) node[below right, font=\scriptsize] {$z_{\text{in}}(3\text{ cm})$};
-    \node[font=\footnotesize\bfseries] at (0, -1.22) {(b) Bài 2 ($\mathrm{VSWR} = 2{,}62,\ d = 0{,}15\lambda$)};
-\end{tikzpicture}
-\caption{Đồ thị Smith cho Dạng 1 (Bài 1 và Bài 2).}
-\end{figure}
 
 \subsection{Bài 3. Xác định tải $Z_L$ khi cực tiểu dịch về phía nguồn lúc nối tắt}
 
@@ -159,6 +159,36 @@ Khi thay tải bằng ngắn mạch, các điểm nút áp nằm tại vị trí
     \end{align*}
     \item \textbf{Tính chất của tải:} Vì $\mathrm{Im}(Z_L) = -32{,}69\ \Omega < 0$ (điểm $z_L$ nằm ở nửa dưới đồ thị Smith, $d_{\min,1} < \lambda/4$), tải có \textbf{tính dung}.
 \end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.35]
+    \smithgrid
+    % Bài 3: |Gamma| = 0.5, angle 36 deg
+    \draw[blue!70!black, dashed] (0,0) circle (0.50);
+    \draw[blue!80!black, thick, ->] (-180:0.50) arc (-180:36:0.50);
+    \fill[blue!80!black] (36:0.50) circle (0.03) node[above right, font=\scriptsize] {$z_{L3}$ ($36^\circ$)};
+    % Bài 4: |Gamma| = 0.2, angle -108 deg
+    \draw[red!70!black, dashed] (0,0) circle (0.20);
+    \draw[red!80!black, thick, ->] (-180:0.20) arc (-180:-108:0.20);
+    \fill[red!80!black] (-108:0.20) circle (0.03) node[below, font=\scriptsize] {$z_{L4}$ ($-108^\circ$)};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(a) Dạng 2: Bài 3 ($0{,}30\lambda$) và Bài 4 ($0{,}10\lambda$)};
+\end{tikzpicture}
+\hspace{0.5cm}
+\begin{tikzpicture}[scale=2.35]
+    \smithgrid
+    % Bài 5: |Gamma| = 0.2857, angle -18 deg
+    \draw[teal!80!black, dashed] (0,0) circle (0.2857);
+    \draw[teal!80!black, thick, ->] (-180:0.2857) arc (-180:-18:0.2857);
+    \fill[teal!80!black] (-18:0.2857) circle (0.03) node[below right, font=\scriptsize] {$z_{L5}$ ($-18^\circ$)};
+    % Bài 6: |Gamma| = 0.4286, angle 72 deg
+    \draw[purple!80!black, dashed] (0,0) circle (0.4286);
+    \draw[purple!80!black, thick, ->] (-180:0.4286) arc (-180:72:0.4286);
+    \fill[purple!80!black] (72:0.4286) circle (0.03) node[above right, font=\scriptsize] {$z_{L6}$ ($72^\circ$)};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(b) Dạng 3: Bài 5 ($0{,}225\lambda$) và Bài 6 ($0{,}35\lambda$)};
+\end{tikzpicture}
+\caption{Đồ thị Smith xác định trở kháng tải từ vị trí nút sóng đứng (quay ngược chiều kim đồng hồ từ $z_{\min}$ về phía tải).}
+\end{figure}
 
 \subsection{Bài 5. Đo sóng đứng bằng đường dây có khe đo ($Z_0 = 50\ \Omega$)}
 
@@ -221,33 +251,3 @@ Khi thay tải bằng ngắn mạch, các điểm nút áp nằm tại vị trí
         Z_L &= 75 \times (0{,}8885 + j0{,}8872) = \mathbf{66{,}64 + j66{,}54\ \Omega}.
     \end{align*}
 \end{itemize}
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=2.35]
-    \smithgrid
-    % Bài 3: |Gamma| = 0.5, angle 36 deg
-    \draw[blue!70!black, dashed] (0,0) circle (0.50);
-    \draw[blue!80!black, thick, ->] (-180:0.50) arc (-180:36:0.50);
-    \fill[blue!80!black] (36:0.50) circle (0.03) node[above right, font=\scriptsize] {$z_{L3}$ ($36^\circ$)};
-    % Bài 4: |Gamma| = 0.2, angle -108 deg
-    \draw[red!70!black, dashed] (0,0) circle (0.20);
-    \draw[red!80!black, thick, ->] (-180:0.20) arc (-180:-108:0.20);
-    \fill[red!80!black] (-108:0.20) circle (0.03) node[below, font=\scriptsize] {$z_{L4}$ ($-108^\circ$)};
-    \node[font=\footnotesize\bfseries] at (0, -1.22) {(a) Dạng 2: Bài 3 ($0{,}30\lambda$) và Bài 4 ($0{,}10\lambda$)};
-\end{tikzpicture}
-\hspace{0.5cm}
-\begin{tikzpicture}[scale=2.35]
-    \smithgrid
-    % Bài 5: |Gamma| = 0.2857, angle -18 deg
-    \draw[teal!80!black, dashed] (0,0) circle (0.2857);
-    \draw[teal!80!black, thick, ->] (-180:0.2857) arc (-180:-18:0.2857);
-    \fill[teal!80!black] (-18:0.2857) circle (0.03) node[below right, font=\scriptsize] {$z_{L5}$ ($-18^\circ$)};
-    % Bài 6: |Gamma| = 0.4286, angle 72 deg
-    \draw[purple!80!black, dashed] (0,0) circle (0.4286);
-    \draw[purple!80!black, thick, ->] (-180:0.4286) arc (-180:72:0.4286);
-    \fill[purple!80!black] (72:0.4286) circle (0.03) node[above right, font=\scriptsize] {$z_{L6}$ ($72^\circ$)};
-    \node[font=\footnotesize\bfseries] at (0, -1.22) {(b) Dạng 3: Bài 5 ($0{,}225\lambda$) và Bài 6 ($0{,}35\lambda$)};
-\end{tikzpicture}
-\caption{Đồ thị Smith xác định trở kháng tải từ vị trí nút sóng đứng (quay ngược chiều kim đồng hồ từ $z_{\min}$ về phía tải).}
-\end{figure}

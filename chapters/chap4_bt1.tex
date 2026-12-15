@@ -435,74 +435,143 @@ S_{21} &= 3{,}20\angle 70^\circ, & S_{22} &= 0{,}45\angle -45^\circ.
         \mathrm{MSG} &= \frac{|S_{21}|}{|S_{12}|} = \frac{3{,}20}{0{,}04} = 80 \implies 19{,}03\text{ dB}.
     \end{align*}
 
-    \item \textbf{Tính $Z_S, Z_L$ và thiết kế mạng phối hợp hình L ở $f = 2\text{ GHz}$ ($\omega = 4\pi \times 10^9\text{ rad/s}$).}
+    \item \textbf{Tính $Z_S, Z_L$ và thiết kế mạng phối hợp hình L bằng đồ thị Smith ở $f = 2\text{ GHz}$ ($\omega = 4\pi \times 10^9\text{ rad/s}$).}
     
-    Trở kháng transistor cần nhìn thấy:
+    Trở kháng và dẫn nạp chuẩn hóa (theo $Z_0 = 50\ \Omega$) mà transistor cần nhìn thấy tại hai cửa:
     \begin{align*}
-        Z_S &= Z_0 \frac{1 + \Gamma_{MS}}{1 - \Gamma_{MS}} = 13{,}13 + j9{,}50\ \Omega \quad (z_S = 0{,}2627 + j0{,}1900), \\
-        Z_L &= Z_0 \frac{1 + \Gamma_{ML}}{1 - \Gamma_{ML}} = 53{,}07 + j60{,}81\ \Omega \quad (z_L = 1{,}0614 + j1{,}2161).
+        Z_S &= Z_0 \frac{1 + \Gamma_{MS}}{1 - \Gamma_{MS}} = 13{,}13 + j9{,}50\ \Omega
+            \Rightarrow z_S = 0{,}2627 + j0{,}1900,\ y_S = 2{,}4994 - j1{,}8077, \\
+        Z_L &= Z_0 \frac{1 + \Gamma_{ML}}{1 - \Gamma_{ML}} = 53{,}07 + j60{,}81\ \Omega
+            \Rightarrow z_L = 1{,}0614 + j1{,}2161,\ y_L = 0{,}4074 - j0{,}4668.
     \end{align*}
+    \textit{Nguyên tắc dựng trên đồ thị Smith kết hợp ZY:} Ta xuất phát từ nguồn/tải chuẩn $50\ \Omega$ tại tâm đồ thị Smith $O(z = 1,\ y = 1)$ và đi qua hai cung tròn (một cung đẳng dẫn nạp $g = \text{const}$ ứng với phần tử mắc song song $jb$, một cung đẳng điện trở $r = \text{const}$ ứng với phần tử mắc nối tiếp $jx$) để tới đúng điểm đích $z_S$ (hoặc $z_L$). \textit{(Cách làm tương đương: xuất phát từ điểm liên hợp $z_S^*$ hoặc $z_L^*$ đi ngược về tâm $O$ cũng cho cùng giá trị linh kiện).}
 
     \begin{itemize}
-        \item \textbf{Mạng phối hợp ngõ vào ($Z_S = 13{,}13 + j9{,}50\ \Omega$):} Vì $\mathrm{Re}(Z_S) < Z_0$ ($\Gamma_{MS}$ nằm ngoài đường tròn $r=1$), cấu trúc gồm phần tử song song $jB$ ở phía nguồn $50\ \Omega$ (đi dọc theo vòng tròn dẫn nạp $g=1$) và phần tử nối tiếp $jX$ ở phía transistor (đi dọc theo vòng tròn trở kháng $r = r_S = 0{,}2627$):
-        \begin{equation*}
-            B = \pm \frac{1}{Z_0}\sqrt{\frac{Z_0}{R_S} - 1} = \pm 33{,}51\text{ mS}, \quad X = X_S + R_S B Z_0.
-        \end{equation*}
+        \item \textbf{Mạng phối hợp ngõ vào ($50\ \Omega \to Z_S = 13{,}13 + j9{,}50\ \Omega$):}
+        Chấm điểm $z_S = 0{,}2627 + j0{,}1900$ ($\Gamma_{MS} = 0{,}5963\angle 156{,}99^\circ$) lên đồ thị Smith. Vì $r_S = 0{,}2627 < 1$ và $g_S = 2{,}4994 > 1$ (điểm $z_S$ nằm \textbf{ngoài vòng tròn $r = 1$ và trong vòng tròn $g = 1$}), từ tâm $O(y = 1)$ ta phải đi dọc theo \textbf{vòng dẫn nạp $g = 1$} trước (mắc phần tử \textbf{song song $jb$ ở phía nguồn $50\ \Omega$}) tới cắt \textbf{vòng điện trở $r = r_S = 0{,}2627$}, rồi đi dọc vòng $r = 0{,}2627$ (mắc phần tử \textbf{nối tiếp $jx$ ở phía cực gốc transistor}) tới điểm $z_S$.
+        Trên đồ thị Smith, vòng $g = 1$ cắt vòng $r = 0{,}2627$ tại hai điểm đối xứng $A_1$ và $A_2$:
         \begin{itemize}
-            \item \textbf{Nghiệm 1} ($B = +33{,}51\text{ mS}, X = +31{,}50\ \Omega$):
-            \begin{align*}
-                \text{Song song (phía $50\ \Omega$):} \quad C_p &= \frac{B}{\omega} = \mathbf{2{,}666\text{ pF}}, \\
-                \text{Nối tiếp (phía transistor):} \quad L_s &= \frac{X}{\omega} = \mathbf{2{,}507\text{ nH}}.
-            \end{align*}
-            \item \textbf{Nghiệm 2} ($B = -33{,}51\text{ mS}, X = -12{,}51\ \Omega$):
-            \begin{align*}
-                \text{Song song (phía $50\ \Omega$):} \quad L_p &= \frac{-1}{\omega B} = \mathbf{2{,}375\text{ nH}}, \\
-                \text{Nối tiếp (phía transistor):} \quad C_s &= \frac{-1}{\omega X} = \mathbf{6{,}364\text{ pF}}.
-            \end{align*}
+            \item \textbf{Nghiệm 1 (Quỹ đạo $O \to A_1 \to z_S$ qua giao điểm nửa dưới $A_1$):}
+            \begin{enumerate}[label=\arabic*.]
+                \item \textit{Cung $O \to A_1$ (dọc vòng $g = 1$ đi xuống):} Đọc tại giao điểm $A_1$ trên lưới dẫn nạp được $y_{A1} = 1 + j1{,}6754$, và trên lưới trở kháng được $z_{A1} = 0{,}2627 - j0{,}4401$. Độ biến thiên dẫn nạp chuẩn hóa là $\Delta b_1 = +1{,}6754 - 0 = +1{,}6754 > 0$ (tụ điện song song phía $50\ \Omega$):
+                \begin{equation*}
+                    B_1 = \frac{\Delta b_1}{Z_0} = \frac{1{,}6754}{50} = +33{,}51\text{ mS} \implies C_p = \frac{B_1}{\omega} = \mathbf{2{,}666\text{ pF}}.
+                \end{equation*}
+                \item \textit{Cung $A_1 \to z_S$ (dọc vòng $r = 0{,}2627$ đi lên):} Đi từ $z_{A1} = 0{,}2627 - j0{,}4401$ tới $z_S = 0{,}2627 + j0{,}1900$, độ biến thiên điện kháng chuẩn hóa đọc trên đồ thị là $\Delta x_1 = 0{,}1900 - (-0{,}4401) = +0{,}6301 > 0$ (cuộn cảm nối tiếp phía transistor):
+                \begin{equation*}
+                    X_1 = \Delta x_1 \cdot Z_0 = 0{,}6301 \times 50 = +31{,}50\ \Omega \implies L_s = \frac{X_1}{\omega} = \mathbf{2{,}507\text{ nH}}.
+                \end{equation*}
+            \end{enumerate}
+
+            \item \textbf{Nghiệm 2 (Quỹ đạo $O \to A_2 \to z_S$ qua giao điểm nửa trên $A_2$):}
+            \begin{enumerate}[label=\arabic*.]
+                \item \textit{Cung $O \to A_2$ (dọc vòng $g = 1$ đi lên):} Đọc tại giao điểm $A_2$ được $y_{A2} = 1 - j1{,}6754$ và $z_{A2} = 0{,}2627 + j0{,}4401$. Độ biến thiên dẫn nạp chuẩn hóa $\Delta b_2 = -1{,}6754 < 0$ (cuộn cảm song song phía $50\ \Omega$):
+                \begin{equation*}
+                    B_2 = \frac{\Delta b_2}{Z_0} = \frac{-1{,}6754}{50} = -33{,}51\text{ mS} \implies L_p = \frac{-1}{\omega B_2} = \mathbf{2{,}375\text{ nH}}.
+                \end{equation*}
+                \item \textit{Cung $A_2 \to z_S$ (dọc vòng $r = 0{,}2627$ đi xuống):} Đi từ $z_{A2} = 0{,}2627 + j0{,}4401$ xuống $z_S = 0{,}2627 + j0{,}1900$, độ biến thiên điện kháng chuẩn hóa là $\Delta x_2 = 0{,}1900 - 0{,}4401 = -0{,}2501 < 0$ (tụ điện nối tiếp phía transistor):
+                \begin{equation*}
+                    X_2 = \Delta x_2 \cdot Z_0 = -0{,}2501 \times 50 = -12{,}51\ \Omega \implies C_s = \frac{-1}{\omega X_2} = \mathbf{6{,}364\text{ pF}}.
+                \end{equation*}
+            \end{enumerate}
         \end{itemize}
 
-        \item \textbf{Mạng phối hợp ngõ ra ($Z_L = 53{,}07 + j60{,}81\ \Omega$):} Vì $\mathrm{Re}(Z_L) > Z_0$ ($\Gamma_{ML}$ nằm trong đường tròn $r=1$, ngoài đường tròn $g=1$), cấu trúc gồm phần tử nối tiếp $jX$ ở phía tải $50\ \Omega$ (đi dọc theo vòng tròn $r=1$) và phần tử song song $jB$ ở phía transistor (đi dọc theo vòng tròn dẫn nạp $g = g_L = 0{,}4074$):
-        \begin{equation*}
-            X = \pm \sqrt{\frac{Z_0}{G_L} - Z_0^2} = \pm 60{,}31\ \Omega, \quad B = B_L + \frac{X G_L}{Z_0}.
-        \end{equation*}
+        \item \textbf{Mạng phối hợp ngõ ra ($50\ \Omega \to Z_L = 53{,}07 + j60{,}81\ \Omega$):}
+        Chấm điểm $z_L = 1{,}0614 + j1{,}2161$ ($\Gamma_{ML} = 0{,}5088\angle 56{,}57^\circ$, ứng với $y_L = 0{,}4074 - j0{,}4668$) lên đồ thị Smith. Vì $r_L = 1{,}0614 > 1$ và $g_L = 0{,}4074 < 1$ (điểm $z_L$ nằm \textbf{trong vòng tròn $r = 1$ và ngoài vòng tròn $g = 1$}), từ tâm $O(z = 1)$ ta phải đi dọc theo \textbf{vòng điện trở $r = 1$} trước (mắc phần tử \textbf{nối tiếp $jx$ ở phía tải $50\ \Omega$}) tới cắt \textbf{vòng dẫn nạp $g = g_L = 0{,}4074$}, rồi đi dọc vòng $g = 0{,}4074$ (mắc phần tử \textbf{song song $jb$ ở phía cực góp transistor}) tới điểm $y_L$ ($z_L$).
+        Trên đồ thị Smith, vòng $r = 1$ cắt vòng $g = 0{,}4074$ tại hai điểm đối xứng $B_1$ và $B_2$:
         \begin{itemize}
-            \item \textbf{Nghiệm 1} ($X = +60{,}31\ \Omega, B = +0{,}492\text{ mS}$):
-            \begin{align*}
-                \text{Nối tiếp (phía $50\ \Omega$):} \quad L_s &= \frac{X}{\omega} = \mathbf{4{,}799\text{ nH}}, \\
-                \text{Song song (phía transistor):} \quad C_p &= \frac{B}{\omega} = \mathbf{0{,}039\text{ pF}}.
-            \end{align*}
-            \item \textbf{Nghiệm 2} ($X = -60{,}31\ \Omega, B = -19{,}162\text{ mS}$):
-            \begin{align*}
-                \text{Nối tiếp (phía $50\ \Omega$):} \quad C_s &= \frac{-1}{\omega X} = \mathbf{1{,}320\text{ pF}}, \\
-                \text{Song song (phía transistor):} \quad L_p &= \frac{-1}{\omega B} = \mathbf{4{,}153\text{ nH}}.
-            \end{align*}
+            \item \textbf{Nghiệm 1 (Quỹ đạo $O \to B_1 \to z_L$ qua giao điểm nửa trên $B_1$):}
+            \begin{enumerate}[label=\arabic*.]
+                \item \textit{Cung $O \to B_1$ (dọc vòng $r = 1$ đi lên):} Đọc tại giao điểm $B_1$ trên lưới trở kháng được $z_{B1} = 1 + j1{,}2061$, và trên lưới dẫn nạp được $y_{B1} = 0{,}4074 - j0{,}4913$. Độ biến thiên điện kháng chuẩn hóa là $\Delta x_1 = +1{,}2061 - 0 = +1{,}2061 > 0$ (cuộn cảm nối tiếp phía tải $50\ \Omega$):
+                \begin{equation*}
+                    X_1 = \Delta x_1 \cdot Z_0 = 1{,}2061 \times 50 = +60{,}31\ \Omega \implies L_s = \frac{X_1}{\omega} = \mathbf{4{,}799\text{ nH}}.
+                \end{equation*}
+                \item \textit{Cung $B_1 \to z_L$ (dọc vòng $g = 0{,}4074$ một đoạn rất ngắn):} Đi từ $y_{B1} = 0{,}4074 - j0{,}4913$ tới $y_L = 0{,}4074 - j0{,}4668$, độ biến thiên dẫn nạp chuẩn hóa đọc được là $\Delta b_1 = -0{,}4668 - (-0{,}4913) = +0{,}0246 > 0$ (tụ điện song song phía transistor):
+                \begin{equation*}
+                    B_1 = \frac{\Delta b_1}{Z_0} = \frac{0{,}0246}{50} = +0{,}492\text{ mS} \implies C_p = \frac{B_1}{\omega} = \mathbf{0{,}039\text{ pF}}.
+                \end{equation*}
+            \end{enumerate}
+
+            \item \textbf{Nghiệm 2 (Quỹ đạo $O \to B_2 \to z_L$ qua giao điểm nửa dưới $B_2$):}
+            \begin{enumerate}[label=\arabic*.]
+                \item \textit{Cung $O \to B_2$ (dọc vòng $r = 1$ đi xuống):} Đọc tại giao điểm $B_2$ được $z_{B2} = 1 - j1{,}2061$ và $y_{B2} = 0{,}4074 + j0{,}4913$. Độ biến thiên điện kháng chuẩn hóa $\Delta x_2 = -1{,}2061 < 0$ (tụ điện nối tiếp phía tải $50\ \Omega$):
+                \begin{equation*}
+                    X_2 = \Delta x_2 \cdot Z_0 = -1{,}2061 \times 50 = -60{,}31\ \Omega \implies C_s = \frac{-1}{\omega X_2} = \mathbf{1{,}320\text{ pF}}.
+                \end{equation*}
+                \item \textit{Cung $B_2 \to z_L$ (dọc vòng $g = 0{,}4074$ đi lên từ nửa dưới sang nửa trên):} Đi từ $y_{B2} = 0{,}4074 + j0{,}4913$ tới $y_L = 0{,}4074 - j0{,}4668$, độ biến thiên dẫn nạp chuẩn hóa là $\Delta b_2 = -0{,}4668 - 0{,}4913 = -0{,}9581 < 0$ (cuộn cảm song song phía transistor):
+                \begin{equation*}
+                    B_2 = \frac{\Delta b_2}{Z_0} = \frac{-0{,}9581}{50} = -19{,}162\text{ mS} \implies L_p = \frac{-1}{\omega B_2} = \mathbf{4{,}153\text{ nH}}.
+                \end{equation*}
+            \end{enumerate}
         \end{itemize}
     \end{itemize}
 \end{enumerate}
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=2.7]
+\begin{tikzpicture}[scale=2.28]
     \smithgrid
     \smithadmittanceone
 
-    \draw[blue!70!black, thick] (0.5,0) circle (0.5);
-    \node[blue!70!black, font=\scriptsize] at (0.62, -0.15) {Vòng $r=1$};
-    \node[teal!70!black, font=\scriptsize] at (-0.62, -0.15) {Vòng $g=1$};
+    % Vòng r = r_S = 0.2627: tâm (0.2080, 0), bán kính 0.7920
+    \draw[orange!80!black, densely dotted, semithick] (0.2080, 0) circle (0.7920);
 
-    \coordinate (GMS) at (156.99:0.5963);
-    \coordinate (GML) at (56.57:0.5088);
-    \coordinate (A1) at (-0.5835, -0.4918);
-    \coordinate (A2) at (-0.5835, 0.4918);
-    \coordinate (B1) at (0.2665, 0.4418);
-    \coordinate (B2) at (0.2665, -0.4418);
+    \coordinate (GMS) at (-0.5489, 0.2330);
+    \coordinate (A1) at (-0.4124, -0.4923);
+    \coordinate (A2) at (-0.4124, 0.4923);
 
-    \fill[red!85!black] (GMS) circle (0.03) node[above left, font=\scriptsize] {$\Gamma_{MS} (r_S < 1)$};
-    \fill[purple!85!black] (GML) circle (0.03) node[above right, font=\scriptsize] {$\Gamma_{ML} (r_L > 1)$};
-    \fill[teal!80!black] (A1) circle (0.022) node[below left, font=\tiny] {$A_1 (B>0)$};
-    \fill[teal!80!black] (A2) circle (0.022) node[above left, font=\tiny] {$A_2 (B<0)$};
-    \fill[blue!80!black] (B1) circle (0.022) node[above left, font=\tiny] {$B_1 (X>0)$};
-    \fill[blue!80!black] (B2) circle (0.022) node[below right, font=\tiny] {$B_2 (X<0)$};
+    % Nghiệm 1 (đỏ liền): O -> A1 (dọc g=1) -> GMS (dọc r=0.263)
+    \draw[red!85!black, very thick, ->] (0,0) arc (0:-79.90:0.5000);
+    \draw[red!85!black, very thick, ->] (A1) arc (218.43:162.89:0.7920);
+
+    % Nghiệm 2 (xanh đứt): O -> A2 (dọc g=1) -> GMS (dọc r=0.263)
+    \draw[blue!80!black, very thick, dashed, ->] (0,0) arc (0:79.90:0.5000);
+    \draw[blue!80!black, very thick, dashed, ->] (A2) arc (141.57:162.89:0.7920);
+
+    \fill[black] (0,0) circle (0.028) node[below right, font=\scriptsize] {$O$};
+    \fill[red!85!black] (A1) circle (0.026);
+    \draw[red!85!black, thin] (A1) -- (-0.98, -0.66) node[left, font=\tiny] {$A_1 (y=1+j1{,}68)$};
+    \fill[blue!80!black] (A2) circle (0.026);
+    \draw[blue!80!black, thin] (A2) -- (-0.98, 0.66) node[left, font=\tiny] {$A_2 (y=1-j1{,}68)$};
+    \fill[purple!85!black] (GMS) circle (0.032);
+    \draw[purple!85!black, thin] (GMS) -- (-1.04, 0.25) node[left, font=\scriptsize] {$z_S (\Gamma_{MS})$};
+
+    \node[teal!75!black, font=\tiny] at (-0.28, 0.14) {$g=1$};
+    \node[orange!80!black, font=\tiny] at (0.30, 0.58) {$r_S=0{,}263$};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(a) Mạng ngõ vào ($50\ \Omega \to Z_S$)};
 \end{tikzpicture}
-\caption{Đồ thị Smith biểu diễn vị trí của $\Gamma_{MS}$ và $\Gamma_{ML}$ cùng các điểm trung gian $A_1, A_2$ (trên vòng $g=1$) và $B_1, B_2$ (trên vòng $r=1$).}
+\hspace{0.35cm}
+\begin{tikzpicture}[scale=2.28]
+    \smithgrid
+    \smithadmittanceone
+
+    % Vòng r = 1 và vòng g = g_L = 0.4074: tâm (-0.2895, 0), bán kính 0.7105
+    \draw[blue!60!black, semithick] (0.5, 0) circle (0.5);
+    \draw[teal!80!black, densely dotted, semithick] (-0.2895, 0) circle (0.7105);
+
+    \coordinate (GML) at (0.2803, 0.4246);
+    \coordinate (B1) at (0.2667, 0.4422);
+    \coordinate (B2) at (0.2667, -0.4422);
+
+    % Nghiệm 1 (đỏ liền): O -> B1 (dọc r=1) -> GML (dọc g=0.407)
+    \draw[red!85!black, very thick, ->] (0,0) arc (180:117.81:0.5000);
+    \draw[red!85!black, very thick] (B1) arc (38.49:36.70:0.7105);
+
+    % Nghiệm 2 (xanh đứt): O -> B2 (dọc r=1) -> GML (dọc g=0.407)
+    \draw[blue!80!black, very thick, dashed, ->] (0,0) arc (-180:-117.81:0.5000);
+    \draw[blue!80!black, very thick, dashed, ->] (B2) arc (-38.49:36.70:0.7105);
+
+    \fill[black] (0,0) circle (0.028) node[below left, font=\scriptsize] {$O$};
+    \fill[red!85!black] (B1) circle (0.025);
+    \draw[red!85!black, thin] (B1) -- (0.85, 0.78) node[right, font=\tiny] {$B_1 (z=1+j1{,}21)$};
+    \fill[blue!80!black] (B2) circle (0.026);
+    \draw[blue!80!black, thin] (B2) -- (0.85, -0.68) node[right, font=\tiny] {$B_2 (z=1-j1{,}21)$};
+    \fill[purple!85!black] (GML) circle (0.032);
+    \draw[purple!85!black, thin] (GML) -- (0.98, 0.44) node[right, font=\scriptsize] {$z_L (\Gamma_{ML})$};
+
+    \node[blue!70!black, font=\tiny] at (0.72, -0.15) {$r=1$};
+    \node[teal!80!black, font=\tiny] at (-0.34, 0.50) {$g_L=0{,}407$};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(b) Mạng ngõ ra ($50\ \Omega \to Z_L$)};
+\end{tikzpicture}
+\caption{Thiết kế mạng phối hợp hình L trên đồ thị Smith cho Bài 5(d): (a) Ngõ vào (đỏ liền: Nghiệm 1 $C_p + L_s$; xanh đứt: Nghiệm 2 $L_p + C_s$); (b) Ngõ ra (đỏ liền: Nghiệm 1 $L_s + C_p$; xanh đứt: Nghiệm 2 $C_s + L_p$).}
 \end{figure}

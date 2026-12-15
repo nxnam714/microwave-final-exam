@@ -356,5 +356,18 @@ Lượng tử hóa pha $b$ bit: đặt $u = \frac{\pi}{2^b}\ (\text{rad})$, tổ
 $\bullet$ \kw{Chiều mạng L}: Nối tiếp $+j\omega L$ đi lên theo vòng $r$, $-j/\omega C$ đi xuống theo vòng $r$; song song $+j\omega C$ đi xuống theo vòng $g$, $-j/\omega L$ đi lên theo vòng $g$.\\
 $\bullet$ \kw{Bẫy đơn vị}: Đổi $\mathrm{NF}, G$ sang tuyến tính ($10^{x/10}$) trước khi thay vào Friis \& $N$; đổi $\mathrm{IIP3}_{\text{dBm}}$ ra $\text{mW}$ ($10^{\mathrm{IIP3}/10}$) trước khi cộng nghịch đảo.
 
+\subh{Tính $L, C$ theo $\Delta X, \Delta B$ ($\Delta x, \Delta b$ Smith) \& $\omega = 2\pi f$}
+$\bullet$ \kw{Phần tử nối tiếp} (đi dọc vòng $r = \text{const}$): đọc $\Delta x = x_{\text{cuối}} - x_{\text{đầu}}$, đổi $\Delta X = \Delta x \cdot Z_0\ (\Omega)$:
+\begin{gather*}
+\Delta X > 0 \ (\text{đi lên}): \quad L_s = \frac{\Delta X}{\omega} = \frac{\Delta x \cdot Z_0}{\omega} \\
+\Delta X < 0 \ (\text{đi xuống}): \quad C_s = \frac{-1}{\omega\,\Delta X} = \frac{-1}{\omega\,\Delta x \cdot Z_0}
+\end{gather*}
+$\bullet$ \kwt{Phần tử song song} (đi dọc vòng $g = \text{const}$): đọc $\Delta b = b_{\text{cuối}} - b_{\text{đầu}}$, đổi $\Delta B = \dfrac{\Delta b}{Z_0}\ (\text{S})$:
+\begin{gather*}
+\Delta B > 0 \ (\text{đi xuống Smith } Z): \quad C_p = \frac{\Delta B}{\omega} = \frac{\Delta b}{\omega Z_0} \\
+\Delta B < 0 \ (\text{đi lên Smith } Z): \quad L_p = \frac{-1}{\omega\,\Delta B} = \frac{-Z_0}{\omega\,\Delta b}
+\end{gather*}
+$\bullet$ \kwp{Thứ tự cung}: KĐ/LNA biến $O(Z_0) \to Z_{\text{đích}}$ ($Z_S, Z_L$): cung 1 từ $O$ là linh kiện \textbf{phía $Z_0$}, cung 2 tới $Z_{\text{đích}}$ là linh kiện \textbf{phía Transistor} (tại giao điểm $A$ đổi lưới $z_A = 1/y_A$, đối xứng qua tâm $O$). Phối hợp tải $Z_L \to O(Z_0)$: cung 1 sát tải $Z_L$, cung 2 phía nguồn $Z_0$.
+
 \end{multicols*}
 \end{document}

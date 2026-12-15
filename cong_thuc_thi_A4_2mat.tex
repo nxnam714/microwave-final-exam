@@ -74,7 +74,7 @@ $\bullet$ \textbf{2 nguồn qua $\lambda/4$}: Nguồn $(E_A, R_A=Z_0)$ qua đo�
 \sech{teal!80!black}{2. SMITH, SÓNG ĐỨNG \& VI DẢI (C2)}
 \subh{Chuẩn hóa \& Phản xạ} $z=Z/Z_0=r+jx$, $y=YZ_0=1/z=g+jb$ ($\Gamma_y=-\Gamma_z$, đối xứng tâm). Với $\rho=|\Gamma|$ và $S=\mathrm{VSWR}$:
 \[
-\Gamma = \frac{z-1}{z+1} = \rho\angle\theta, \quad z = \frac{1+\Gamma}{1-\Gamma}, \quad S = \frac{1+\rho}{1-\rho}, \quad \rho = \frac{S-1}{S+1}
+\Gamma = \frac{z-1}{z+1} = \rho\angle\theta,\ \ z = \frac{1+\Gamma}{1-\Gamma},\ \ S = \frac{1+\rho}{1-\rho},\ \ \rho = \frac{S-1}{S+1}
 \]
 Suy hao phản hồi: $\mathrm{RL} = -20\log_{10}\rho$ (dB).
 
@@ -105,7 +105,7 @@ Bù đầu hở: $\Delta l = 0{,}412h\frac{(\varepsilon_{\text{eff}}+0{,}3)(W/h+
 \sech{violet!80!blue}{3. PHỐI HỢP DÂY CHÊM \& MẠNG HÌNH L}
 \subh{Một chêm song song (cùng $Z_0$)} Dẫn nạp chêm $jb$:
 \[
-\frac{l_{\text{hở}}}{\lambda_g} = \frac{\arctan(b)}{360^\circ}\bmod 0{,}5; \ \ \frac{l_{\text{ngắn}}}{\lambda_g} = \frac{\arctan(-1/b)}{360^\circ}\bmod 0{,}5
+\frac{l_{\text{hở}}}{\lambda_g} = \frac{\arctan(b)}{360^\circ}\bmod 0{,}5;\ \frac{l_{\text{ngắn}}}{\lambda_g} = \frac{\arctan(-1/b)}{360^\circ}\bmod 0{,}5
 \]
 $\bullet$ \textbf{Dạng A -- Đưa tải $Z_L$ ($\Gamma_L=\rho\angle\theta_L$) về $Z_0$} ($Z_0\text{-[Chêm }jb_s\text{]-(}d\text{)-}Z_L$):
 \[
@@ -138,8 +138,18 @@ $\bullet$ $G_T \le 1/Z_0$ (\textbf{Nối tiếp $jX$ phía $Z_0$, Song song $jB$
 X = \pm\sqrt{\frac{Z_0}{G_T}-Z_0^2}, \qquad B = B_T + \frac{X G_T}{Z_0}
 \]
 
-\subh{Linh kiện, E24 \& $Q$ trên chip} $X>0\Rightarrow L_s=X/\omega$; $X<0\Rightarrow C_s=-1/(\omega X)$; $B>0\Rightarrow C_p=B/\omega$; $B<0\Rightarrow L_p=-1/(\omega B)$.\\
-\textbf{E24}: \texttt{1.0 1.1 1.2 1.3 1.5 1.6 1.8 2.0 2.2 2.4 2.7 3.0 3.3 3.6 3.9 4.3 4.7 5.1 5.6 6.2 6.8 7.5 8.2 9.1} (tính lại $Z_{\text{in}},\Gamma,\mathrm{RL},\mathrm{VSWR}$).\\
+\subh{Tính $L, C$ theo $\Delta X, \Delta B$ ($\Delta x, \Delta b$ Smith) \& $\omega = 2\pi f$}
+$\bullet$ \textbf{Nối tiếp} (dọc vòng $r=\text{const}$): $\Delta x = x_{\text{cuối}} - x_{\text{đầu}}$, $\Delta X = \Delta x\cdot Z_0$:
+\begin{gather*}
+\Delta X > 0 \ (\text{đi lên}):\quad L_s = \frac{\Delta X}{\omega} = \frac{\Delta x\cdot Z_0}{\omega} \\
+\Delta X < 0 \ (\text{đi xuống}):\quad C_s = \frac{-1}{\omega\,\Delta X} = \frac{-1}{\omega\,\Delta x\cdot Z_0}
+\end{gather*}
+$\bullet$ \textbf{Song song} (dọc vòng $g=\text{const}$): $\Delta b = b_{\text{cuối}} - b_{\text{đầu}}$, $\Delta B = \frac{\Delta b}{Z_0}$:
+\begin{gather*}
+\Delta B > 0 \ (\text{xuống Smith }Z):\quad C_p = \frac{\Delta B}{\omega} = \frac{\Delta b}{\omega Z_0} \\
+\Delta B < 0 \ (\text{lên Smith }Z):\quad L_p = \frac{-1}{\omega\,\Delta B} = \frac{-Z_0}{\omega\,\Delta b}
+\end{gather*}
+\subh{Dãy E24 \& $Q$ trên chip} \textbf{E24}: \texttt{1.0 1.1 1.2 1.3 1.5 1.6 1.8 2.0 2.2 2.4 2.7 3.0 3.3 3.6 3.9 4.3 4.7 5.1 5.6 6.2 6.8 7.5 8.2 9.1} (tính lại $Z_{\text{in}},\Gamma,\mathrm{RL},\mathrm{VSWR}$).\\
 $Q_{\text{cổng}}=|X_g|/R_g$, $Q_L=\sqrt{R_{\text{lớn}}/R_{\text{nhỏ}}-1}$, $\mathrm{BW}/f_0\sim 1/Q$, $C_{g,\text{nt}}=1/(\omega|X_g|)$. Trên chip ưu tiên $L$ nhỏ ($Q$, SRF cao, ít tăng NF), $C$ nối tiếp chặn DC, $L$ song song cấp bias/ESD.
 
 \sech{purple!80!black}{4. THÔNG SỐ $[S]$ \& GHÉP TẦNG ABCD (C3)}
@@ -331,7 +341,10 @@ Lượng tử hóa pha $b$ bit: đặt $u = \frac{\pi}{2^b}$ (rad), tổn hao $L
     \node[font=\tiny] at (0, -0.56) {$-jx$ (Dung), $+jb$};
 \end{tikzpicture}
 \end{center}
-$\bullet$ \textbf{Chiều mạng L}: Nối tiếp $+j\omega L$ đi lên theo vòng $r$, $-j/\omega C$ đi xuống theo vòng $r$; song song $+j\omega C$ đi xuống theo vòng $g$, $-j/\omega L$ đi lên theo vòng $g$.\\
+\subh{Dựng mạng L trên đồ thị Smith ZY ($\omega = 2\pi f$)}
+$\bullet$ \textbf{Nối tiếp} (dọc vòng $r$, $\Delta x = x_{\text{sau}}-x_{\text{trước}}$, $\Delta X = \Delta x\,Z_0$): đi lên ($\Delta X>0 \Rightarrow L_s = \frac{\Delta X}{\omega} = \frac{\Delta x\,Z_0}{\omega}$); đi xuống ($\Delta X<0 \Rightarrow C_s = \frac{-1}{\omega\Delta X} = \frac{-1}{\omega\Delta x\,Z_0}$).\\
+$\bullet$ \textbf{Song song} (dọc vòng $g$, $\Delta b = b_{\text{sau}}-b_{\text{trước}}$, $\Delta B = \frac{\Delta b}{Z_0}$): đi xuống trên Smith $Z$ ($\Delta B>0 \Rightarrow C_p = \frac{\Delta B}{\omega} = \frac{\Delta b}{\omega Z_0}$); đi lên trên Smith $Z$ ($\Delta B<0 \Rightarrow L_p = \frac{-1}{\omega\Delta B} = \frac{-Z_0}{\omega\Delta b}$).\\
+$\bullet$ \textbf{Thứ tự cung}: KĐ/LNA biến $O(Z_0) \to Z_{\text{đích}}$ ($Z_S, Z_L$): cung 1 từ $O$ là linh kiện \textbf{phía $Z_0$}, cung 2 tới $Z_{\text{đích}}$ là linh kiện \textbf{phía Transistor} (tại giao điểm $A$ đổi lưới $z_A = 1/y_A$, đối xứng qua tâm $O$). Phối hợp tải $Z_L \to O(Z_0)$: cung 1 sát tải, cung 2 phía nguồn.\\
 $\bullet$ \textbf{Bẫy đơn vị}: Đổi $\mathrm{NF}, G$ sang tuyến tính ($10^{x/10}$) trước khi thay vào Friis \& $N$; đổi $\mathrm{IIP3}_{\text{dBm}}$ ra $\text{mW}$ trước khi cộng nghịch đảo.
 
 \end{multicols*}

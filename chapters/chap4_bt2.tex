@@ -261,83 +261,178 @@ Yêu cầu thiết kế: hệ số tạp âm của transistor $F \le 1{,}0\text{
     \end{align*}
     Nhờ dịch $\Gamma_S$ về phía $\Gamma_{MS}$, phối hợp ngõ vào đồng thời được cải thiện rất tốt ($\mathrm{VSWR}_{\text{in}} = 1{,}54 < 2$).
 
-    \item \textbf{Tính $Z_S, Z_L$ và thiết kế hai mạng phối hợp hình L (phần tử tập trung) ở $f = 5{,}8\text{ GHz}$ ($\omega = 2\pi f = 3{,}6442 \times 10^{10}\text{ rad/s}$).}
+    \begin{figure}[!htbp]
+    \centering
+    \begin{tikzpicture}[scale=2.5]
+        \smithgrid
 
-    Trở kháng mà transistor phải nhìn thấy ở cực cổng và cực máng:
+        \coordinate (Gopt) at (110:0.45);
+        \coordinate (CF) at (110:0.3891);
+        \coordinate (CA) at (155.51:0.6588);
+        \coordinate (GMS) at (155.51:0.6836);
+        \coordinate (GS) at (146.89:0.5503);
+        \coordinate (GL) at (126.98:0.4275);
+
+        \draw[blue!75!black, dashed, very thick, fill=blue!10, fill opacity=0.3] (CA) circle (0.1413);
+        \draw[red!80!black, very thick, fill=red!10, fill opacity=0.35] (CF) circle (0.3342);
+        \draw[gray!90!black, dotted, thick] (CF) -- (CA);
+
+        \fill[orange!85!black] (Gopt) circle (0.025) node[above right, font=\scriptsize] {$\Gamma_{\text{opt}}$};
+        \fill[red!80!black] (CF) circle (0.022) node[below right, font=\scriptsize] {$C_F$};
+        \fill[blue!80!black] (CA) circle (0.022);
+        \draw[blue!80!black, thin] (CA) -- (-1.04, 0.12) node[left, font=\scriptsize] {$C_A$};
+        \fill[purple!85!black] (GMS) circle (0.025);
+        \draw[purple!85!black, thin] (GMS) -- (-1.04, 0.36) node[left, font=\scriptsize] {$\Gamma_{MS}$};
+        \fill[green!50!black] (GS) circle (0.032);
+        \draw[green!50!black, thin] (GS) -- (-0.65, 0.68) node[above left, font=\scriptsize] {$\Gamma_S (0{,}55\angle 146{,}9^\circ)$};
+        \fill[teal!80!black] (GL) circle (0.028);
+        \draw[teal!80!black, thin] (GL) -- (-0.22, -0.34) node[below, font=\scriptsize] {$\Gamma_L (0{,}43\angle 127{,}0^\circ)$};
+
+        \node[red!80!black, font=\scriptsize] at (0.25, 0.75) {Vòng $F = 1{,}0\text{ dB}$};
+        \draw[blue!75!black, thin, dashed] ($(CA) + (-105:0.1413)$) -- (-1.04, -0.15) node[left, font=\scriptsize] {Vòng $G_A = 11{,}64\text{ dB}$};
+    \end{tikzpicture}
+    \caption{Đồ thị Smith minh họa đánh đổi tạp âm -- độ lợi ở $5{,}8\text{ GHz}$ (Bài 2c): tiếp điểm $\Gamma_S$ giữa vòng tròn tạp âm $F = 1{,}0\text{ dB}$ và vòng tròn độ lợi khả dụng $G_A = 11{,}64\text{ dB}$.}
+    \end{figure}
+
+    \item \textbf{Tính $Z_S, Z_L$ và thiết kế hai mạng phối hợp hình L bằng đồ thị Smith ở $f = 5{,}8\text{ GHz}$ ($\omega = 2\pi f = 3{,}6442 \times 10^{10}\text{ rad/s}$).}
+
+    Trở kháng và dẫn nạp chuẩn hóa (theo $Z_0 = 50\ \Omega$) mà transistor cần nhìn thấy tại cực cổng và cực máng:
     \begin{align*}
-        Z_S &= Z_0 \frac{1 + \Gamma_S}{1 - \Gamma_S} = \mathbf{15{,}67 + j13{,}51\ \Omega} \quad (z_S = 0{,}3134 + j0{,}2703), \\
-        Z_L &= Z_0 \frac{1 + \Gamma_L}{1 - \Gamma_L} = \mathbf{24{,}08 + j20{,}12\ \Omega} \quad (z_L = 0{,}4815 + j0{,}4024).
+        Z_S &= Z_0 \frac{1 + \Gamma_S}{1 - \Gamma_S} = 15{,}67 + j13{,}51\ \Omega
+            \Rightarrow z_S = 0{,}3134 + j0{,}2703,\ y_S = 1{,}8300 - j1{,}5781, \\
+        Z_L &= Z_0 \frac{1 + \Gamma_L}{1 - \Gamma_L} = 24{,}08 + j20{,}12\ \Omega
+            \Rightarrow z_L = 0{,}4815 + j0{,}4024,\ y_L = 1{,}2227 - j1{,}0219.
     \end{align*}
-    Vì cả $R_S < Z_0$ và $R_L < Z_0$, cả hai mạng hình L đều có cấu trúc: \textbf{phần tử song song $jB$ ở phía nguồn/tải $50\ \Omega$} và \textbf{phần tử nối tiếp $jX$ ở phía transistor}, với công thức thiết kế:
-    \begin{equation*}
-        B = \pm \frac{1}{Z_0}\sqrt{\frac{Z_0}{R} - 1}, \qquad X = X_{\text{target}} + R B Z_0.
-    \end{equation*}
+    \textit{Nguyên tắc dựng trên đồ thị Smith kết hợp ZY:} Vì cả hai điểm đích đều có $r_S = 0{,}3134 < 1$ và $r_L = 0{,}4815 < 1$ (nằm \textbf{ngoài vòng tròn $r = 1$ và trong vòng tròn $g = 1$}), xuất phát từ nguồn/tải chuẩn $50\ \Omega$ tại tâm đồ thị Smith $O(z = 1,\ y = 1)$, cả hai mạng hình L đều phải đi dọc theo \textbf{vòng dẫn nạp $g = 1$} trước (mắc phần tử \textbf{song song $jb$ ở phía nguồn/tải $50\ \Omega$}) tới cắt \textbf{vòng điện trở $r = r_{\text{đích}}$}, rồi đi dọc theo vòng $r = r_{\text{đích}}$ (mắc phần tử \textbf{nối tiếp $jx$ ở phía transistor}) tới đúng điểm $z_S$ hoặc $z_L$.
 
     \begin{itemize}
-        \item \textbf{Mạng phối hợp ngõ vào ($50\ \Omega \to Z_S = 15{,}67 + j13{,}51\ \Omega$):} $B = \pm 29{,}603\text{ mS}$.
+        \item \textbf{Mạng phối hợp ngõ vào ($50\ \Omega \to Z_S = 15{,}67 + j13{,}51\ \Omega$):}
+        Chấm điểm $z_S = 0{,}3134 + j0{,}2703$ ($\Gamma_S = 0{,}5503\angle 146{,}89^\circ$) lên đồ thị Smith. Vòng dẫn nạp $g = 1$ cắt vòng điện trở $r = r_S = 0{,}3134$ tại hai điểm đối xứng $A_1$ và $A_2$:
         \begin{itemize}
-            \item \textbf{Nghiệm 1} ($B = +29{,}603\text{ mS}, X = +36{,}707\ \Omega$):
-            \begin{align*}
-                \text{Song song (phía nguồn $50\ \Omega$):} \quad C_p &= \frac{B}{\omega} = \mathbf{0{,}812\text{ pF}}, \\
-                \text{Nối tiếp (phía cực cổng):} \quad L_s &= \frac{X}{\omega} = \mathbf{1{,}007\text{ nH}}.
-            \end{align*}
-            \item \textbf{Nghiệm 2} ($B = -29{,}603\text{ mS}, X = -9{,}681\ \Omega$):
-            \begin{align*}
-                \text{Song song (phía nguồn $50\ \Omega$):} \quad L_p &= \frac{-1}{\omega B} = \mathbf{0{,}927\text{ nH}}, \\
-                \text{Nối tiếp (phía cực cổng):} \quad C_s &= \frac{-1}{\omega X} = \mathbf{2{,}835\text{ pF}}.
-            \end{align*}
+            \item \textbf{Nghiệm 1 (Quỹ đạo $O \to A_1 \to z_S$ qua giao điểm nửa dưới $A_1$):}
+            \begin{enumerate}[label=\arabic*.]
+                \item \textit{Cung $O \to A_1$ (dọc vòng $g = 1$ đi xuống):} Đọc tại giao điểm $A_1$ trên lưới dẫn nạp được $y_{A1} = 1 + j1{,}4801$, và trên lưới trở kháng được $z_{A1} = 0{,}3134 - j0{,}4639$. Độ biến thiên dẫn nạp chuẩn hóa $\Delta b_1 = +1{,}4801 - 0 = +1{,}4801 > 0$ (tụ điện song song phía nguồn $50\ \Omega$):
+                \begin{equation*}
+                    B_1 = \frac{\Delta b_1}{Z_0} = \frac{1{,}4801}{50} = +29{,}603\text{ mS} \implies C_p = \frac{B_1}{\omega} = \mathbf{0{,}812\text{ pF}}.
+                \end{equation*}
+                \item \textit{Cung $A_1 \to z_S$ (dọc vòng $r = 0{,}3134$ đi lên):} Đi từ $z_{A1} = 0{,}3134 - j0{,}4639$ tới $z_S = 0{,}3134 + j0{,}2703$, độ biến thiên điện kháng chuẩn hóa đọc được là $\Delta x_1 = 0{,}2703 - (-0{,}4639) = +0{,}7341 > 0$ (cuộn cảm nối tiếp phía cực cổng):
+                \begin{equation*}
+                    X_1 = \Delta x_1 \cdot Z_0 = 0{,}7341 \times 50 = +36{,}707\ \Omega \implies L_s = \frac{X_1}{\omega} = \mathbf{1{,}007\text{ nH}}.
+                \end{equation*}
+            \end{enumerate}
+
+            \item \textbf{Nghiệm 2 (Quỹ đạo $O \to A_2 \to z_S$ qua giao điểm nửa trên $A_2$):}
+            \begin{enumerate}[label=\arabic*.]
+                \item \textit{Cung $O \to A_2$ (dọc vòng $g = 1$ đi lên):} Đọc tại giao điểm $A_2$ được $y_{A2} = 1 - j1{,}4801$ và $z_{A2} = 0{,}3134 + j0{,}4639$. Độ biến thiên dẫn nạp chuẩn hóa $\Delta b_2 = -1{,}4801 < 0$ (cuộn cảm song song phía nguồn $50\ \Omega$):
+                \begin{equation*}
+                    B_2 = \frac{\Delta b_2}{Z_0} = \frac{-1{,}4801}{50} = -29{,}603\text{ mS} \implies L_p = \frac{-1}{\omega B_2} = \mathbf{0{,}927\text{ nH}}.
+                \end{equation*}
+                \item \textit{Cung $A_2 \to z_S$ (dọc vòng $r = 0{,}3134$ đi xuống):} Đi từ $z_{A2} = 0{,}3134 + j0{,}4639$ xuống $z_S = 0{,}3134 + j0{,}2703$, độ biến thiên điện kháng chuẩn hóa là $\Delta x_2 = 0{,}2703 - 0{,}4639 = -0{,}1936 < 0$ (tụ điện nối tiếp phía cực cổng):
+                \begin{equation*}
+                    X_2 = \Delta x_2 \cdot Z_0 = -0{,}1936 \times 50 = -9{,}681\ \Omega \implies C_s = \frac{-1}{\omega X_2} = \mathbf{2{,}835\text{ pF}}.
+                \end{equation*}
+            \end{enumerate}
         \end{itemize}
 
-        \item \textbf{Mạng phối hợp ngõ ra ($50\ \Omega \to Z_L = 24{,}08 + j20{,}12\ \Omega$):} $B = \pm 20{,}754\text{ mS}$.
+        \item \textbf{Mạng phối hợp ngõ ra ($50\ \Omega \to Z_L = 24{,}08 + j20{,}12\ \Omega$):}
+        Chấm điểm $z_L = 0{,}4815 + j0{,}4024$ ($\Gamma_L = 0{,}4275\angle 126{,}98^\circ$) lên đồ thị Smith. Vòng dẫn nạp $g = 1$ cắt vòng điện trở $r = r_L = 0{,}4815$ tại hai điểm đối xứng $B_1$ và $B_2$:
         \begin{itemize}
-            \item \textbf{Nghiệm 1} ($B = +20{,}754\text{ mS}, X = +45{,}105\ \Omega$):
-            \begin{align*}
-                \text{Song song (phía tải $50\ \Omega$):} \quad C_p &= \frac{B}{\omega} = \mathbf{0{,}570\text{ pF}}, \\
-                \text{Nối tiếp (phía cực máng):} \quad L_s &= \frac{X}{\omega} = \mathbf{1{,}238\text{ nH}}.
-            \end{align*}
-            \item \textbf{Nghiệm 2} ($B = -20{,}754\text{ mS}, X = -4{,}861\ \Omega$):
-            \begin{align*}
-                \text{Song song (phía tải $50\ \Omega$):} \quad L_p &= \frac{-1}{\omega B} = \mathbf{1{,}322\text{ nH}}, \\
-                \text{Nối tiếp (phía cực máng):} \quad C_s &= \frac{-1}{\omega X} = \mathbf{5{,}645\text{ pF}}.
-            \end{align*}
+            \item \textbf{Nghiệm 1 (Quỹ đạo $O \to B_1 \to z_L$ qua giao điểm nửa dưới $B_1$):}
+            \begin{enumerate}[label=\arabic*.]
+                \item \textit{Cung $O \to B_1$ (dọc vòng $g = 1$ đi xuống):} Đọc tại giao điểm $B_1$ trên lưới dẫn nạp được $y_{B1} = 1 + j1{,}0377$, và trên lưới trở kháng được $z_{B1} = 0{,}4815 - j0{,}4997$. Độ biến thiên dẫn nạp chuẩn hóa $\Delta b_1 = +1{,}0377 - 0 = +1{,}0377 > 0$ (tụ điện song song phía tải $50\ \Omega$):
+                \begin{equation*}
+                    B_1 = \frac{\Delta b_1}{Z_0} = \frac{1{,}0377}{50} = +20{,}754\text{ mS} \implies C_p = \frac{B_1}{\omega} = \mathbf{0{,}570\text{ pF}}.
+                \end{equation*}
+                \item \textit{Cung $B_1 \to z_L$ (dọc vòng $r = 0{,}4815$ đi lên):} Đi từ $z_{B1} = 0{,}4815 - j0{,}4997$ tới $z_L = 0{,}4815 + j0{,}4024$, độ biến thiên điện kháng chuẩn hóa đọc được là $\Delta x_1 = 0{,}4024 - (-0{,}4997) = +0{,}9021 > 0$ (cuộn cảm nối tiếp phía cực máng):
+                \begin{equation*}
+                    X_1 = \Delta x_1 \cdot Z_0 = 0{,}9021 \times 50 = +45{,}105\ \Omega \implies L_s = \frac{X_1}{\omega} = \mathbf{1{,}238\text{ nH}}.
+                \end{equation*}
+            \end{enumerate}
+
+            \item \textbf{Nghiệm 2 (Quỹ đạo $O \to B_2 \to z_L$ qua giao điểm nửa trên $B_2$):}
+            \begin{enumerate}[label=\arabic*.]
+                \item \textit{Cung $O \to B_2$ (dọc vòng $g = 1$ đi lên):} Đọc tại giao điểm $B_2$ được $y_{B2} = 1 - j1{,}0377$ và $z_{B2} = 0{,}4815 + j0{,}4997$. Độ biến thiên dẫn nạp chuẩn hóa $\Delta b_2 = -1{,}0377 < 0$ (cuộn cảm song song phía tải $50\ \Omega$):
+                \begin{equation*}
+                    B_2 = \frac{\Delta b_2}{Z_0} = \frac{-1{,}0377}{50} = -20{,}754\text{ mS} \implies L_p = \frac{-1}{\omega B_2} = \mathbf{1{,}322\text{ nH}}.
+                \end{equation*}
+                \item \textit{Cung $B_2 \to z_L$ (dọc vòng $r = 0{,}4815$ đi xuống một đoạn ngắn):} Đi từ $z_{B2} = 0{,}4815 + j0{,}4997$ xuống $z_L = 0{,}4815 + j0{,}4024$, độ biến thiên điện kháng chuẩn hóa là $\Delta x_2 = 0{,}4024 - 0{,}4997 = -0{,}0972 < 0$ (tụ điện nối tiếp phía cực máng):
+                \begin{equation*}
+                    X_2 = \Delta x_2 \cdot Z_0 = -0{,}0972 \times 50 = -4{,}861\ \Omega \implies C_s = \frac{-1}{\omega X_2} = \mathbf{5{,}645\text{ pF}}.
+                \end{equation*}
+            \end{enumerate}
         \end{itemize}
     \end{itemize}
 \end{enumerate}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\begin{tikzpicture}[scale=2.8]
+\begin{tikzpicture}[scale=2.25]
     \smithgrid
+    \smithadmittanceone
 
-    \coordinate (Gopt) at (110:0.45);
-    \coordinate (CF) at (110:0.3891);
-    \coordinate (CA) at (155.51:0.6588);
-    \coordinate (GMS) at (155.51:0.6836);
-    \coordinate (GS) at (146.89:0.5503);
-    \coordinate (GL) at (126.98:0.4275);
+    % Vòng r = r_S = 0.3134: tâm (0.2386, 0), bán kính 0.7614
+    \draw[orange!80!black, densely dotted, semithick] (0.2386, 0) circle (0.7614);
 
-    \draw[blue!75!black, dashed, very thick, fill=blue!10, fill opacity=0.3] (CA) circle (0.1413);
-    \draw[red!80!black, very thick, fill=red!10, fill opacity=0.35] (CF) circle (0.3342);
-    \draw[gray!90!black, dotted, thick] (CF) -- (CA);
+    \coordinate (GS) at (-0.4609, 0.3006);
+    \coordinate (A1) at (-0.3539, -0.4782);
+    \coordinate (A2) at (-0.3539, 0.4782);
 
-    \fill[orange!85!black] (Gopt) circle (0.025) node[above right, font=\scriptsize] {$\Gamma_{\text{opt}}$};
-    \fill[red!80!black] (CF) circle (0.022) node[below right, font=\scriptsize] {$C_F$};
-    \fill[blue!80!black] (CA) circle (0.022);
-    \draw[blue!80!black, thin] (CA) -- (-1.04, 0.12) node[left, font=\scriptsize] {$C_A$};
-    \fill[purple!85!black] (GMS) circle (0.025);
-    \draw[purple!85!black, thin] (GMS) -- (-1.04, 0.36) node[left, font=\scriptsize] {$\Gamma_{MS}$};
-    \fill[green!50!black] (GS) circle (0.032);
-    \draw[green!50!black, thin] (GS) -- (-0.65, 0.68) node[above left, font=\scriptsize] {$\Gamma_S (0{,}55\angle 146{,}9^\circ)$};
-    \fill[teal!80!black] (GL) circle (0.028);
-    \draw[teal!80!black, thin] (GL) -- (-0.22, -0.34) node[below, font=\scriptsize] {$\Gamma_L (0{,}43\angle 127{,}0^\circ)$};
+    % Nghiệm 1 (đỏ liền): O -> A1 (dọc g=1) -> GS (dọc r=0.3134)
+    \draw[red!85!black, very thick, ->] (0,0) arc (0:-73.01:0.5000);
+    \draw[red!85!black, very thick, ->] (A1) arc (218.91:156.75:0.7614);
 
-    \node[red!80!black, font=\scriptsize] at (0.25, 0.75) {Vòng $F = 1{,}0\text{ dB}$};
-    \draw[blue!75!black, thin, dashed] ($(CA) + (-105:0.1413)$) -- (-1.04, -0.15) node[left, font=\scriptsize] {Vòng $G_A = 11{,}64\text{ dB}$};
+    % Nghiệm 2 (xanh đứt): O -> A2 (dọc g=1) -> GS (dọc r=0.3134)
+    \draw[blue!80!black, very thick, dashed, ->] (0,0) arc (0:73.01:0.5000);
+    \draw[blue!80!black, very thick, dashed, ->] (A2) arc (141.09:156.75:0.7614);
+
+    \fill[black] (0,0) circle (0.028) node[below right, font=\scriptsize] {$O$};
+    \fill[red!85!black] (A1) circle (0.026);
+    \draw[red!85!black, thin] (A1) -- (-0.98, -0.66) node[left, font=\tiny] {$A_1 (y=1+j1{,}48)$};
+    \fill[blue!80!black] (A2) circle (0.026);
+    \draw[blue!80!black, thin] (A2) -- (-0.98, 0.68) node[left, font=\tiny] {$A_2 (y=1-j1{,}48)$};
+    \fill[purple!85!black] (GS) circle (0.032);
+    \draw[purple!85!black, thin] (GS) -- (-1.04, 0.30) node[left, font=\scriptsize] {$z_S (\Gamma_S)$};
+
+    \node[teal!75!black, font=\tiny] at (-0.25, 0.14) {$g=1$};
+    \node[orange!80!black, font=\tiny] at (0.32, 0.56) {$r_S=0{,}313$};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(a) Mạng ngõ vào ($50\ \Omega \to Z_S$)};
 \end{tikzpicture}
-\caption{Đồ thị Smith minh họa đánh đổi tạp âm -- độ lợi ở $5{,}8\text{ GHz}$: tiếp điểm $\Gamma_S$ giữa vòng tròn tạp âm $F = 1{,}0\text{ dB}$ và vòng tròn độ lợi khả dụng $G_A = 11{,}64\text{ dB}$.}
+\hspace{0.35cm}
+\begin{tikzpicture}[scale=2.25]
+    \smithgrid
+    \smithadmittanceone
+
+    % Vòng r = r_L = 0.4815: tâm (0.3250, 0), bán kính 0.6750
+    \draw[orange!80!black, densely dotted, semithick] (0.3250, 0) circle (0.6750);
+
+    \coordinate (GL) at (-0.2572, 0.3415);
+    \coordinate (B1) at (-0.2121, -0.4088);
+    \coordinate (B2) at (-0.2121, 0.4088);
+
+    % Nghiệm 1 (đỏ liền): O -> B1 (dọc g=1) -> GL (dọc r=0.4815)
+    \draw[red!85!black, very thick, ->] (0,0) arc (0:-54.84:0.5000);
+    \draw[red!85!black, very thick, ->] (B1) arc (217.27:149.61:0.6750);
+
+    % Nghiệm 2 (xanh đứt): O -> B2 (dọc g=1) -> GL (dọc r=0.4815)
+    \draw[blue!80!black, very thick, dashed, ->] (0,0) arc (0:54.84:0.5000);
+    \draw[blue!80!black, very thick] (B2) arc (142.73:149.61:0.6750);
+
+    \fill[black] (0,0) circle (0.028) node[below right, font=\scriptsize] {$O$};
+    \fill[red!85!black] (B1) circle (0.026);
+    \draw[red!85!black, thin] (B1) -- (0.85, -0.72) node[right, font=\tiny] {$B_1 (y=1+j1{,}04)$};
+    \fill[blue!80!black] (B2) circle (0.026);
+    \draw[blue!80!black, thin] (B2) -- (0.85, 0.76) node[right, font=\tiny] {$B_2 (y=1-j1{,}04)$};
+    \fill[purple!85!black] (GL) circle (0.032);
+    \draw[purple!85!black, thin] (GL) -- (0.98, 0.36) node[right, font=\scriptsize] {$z_L (\Gamma_L)$};
+
+    \node[teal!75!black, font=\tiny] at (-0.52, -0.14) {$g=1$};
+    \node[orange!80!black, font=\tiny] at (0.38, -0.45) {$r_L=0{,}482$};
+    \node[font=\footnotesize\bfseries] at (0, -1.22) {(b) Mạng ngõ ra ($50\ \Omega \to Z_L$)};
+\end{tikzpicture}
+\caption{Thiết kế mạng phối hợp hình L trên đồ thị Smith ở $5{,}8\text{ GHz}$ cho Bài 2(e): (a) Ngõ vào và (b) Ngõ ra (đỏ liền: Nghiệm 1 $C_p + L_s$; xanh đứt: Nghiệm 2 $L_p + C_s$).}
 \end{figure}
 
-\newpage
+% \clearpage
 \subsection{Bài 3. LNA $28\text{ GHz}$ trên chip SiGe BiCMOS: ảnh hưởng của cuộn cảm tích hợp có $Q$ hữu hạn}
 
 \paragraph{Đề bài:} HBT SiGe trên chip ở $f = 28\text{ GHz}$ ($Z_0 = 50\ \Omega, \omega = 2\pi f = 1{,}7593 \times 10^{11}\text{ rad/s}$), phân cực $V_{CE} = 1{,}5\text{ V}, I_C = 6\text{ mA}$. Thông số đã khử pad tại $28\text{ GHz}$:
@@ -363,18 +458,28 @@ F_{\min} &= 1{,}60\text{ dB} = 1{,}4454, & \Gamma_{\text{opt}} &= 0{,}42\angle 1
         Z_{\text{opt}} = Z_0 \frac{1 + \Gamma_{\text{opt}}}{1 - \Gamma_{\text{opt}}} = 50 \times \frac{1 + 0{,}42\angle 135^\circ}{1 - 0{,}42\angle 135^\circ} = \mathbf{23{,}26 + j16{,}78\ \Omega} \quad (z_{\text{opt}} = 0{,}4652 + j0{,}3355).
     \end{equation*}
 
-    \item \textbf{Thiết kế mạng ngõ vào hình L không tổn hao biến $50\ \Omega \to Z_{\text{opt}}$ gồm tụ $C$ song song phía pad RF và cuộn cảm $L$ nối tiếp vào cực gốc.}
+    \item \textbf{Thiết kế bằng đồ thị Smith mạng ngõ vào hình L không tổn hao biến $50\ \Omega \to Z_{\text{opt}}$ gồm tụ $C$ song song phía pad RF và cuộn cảm $L$ nối tiếp vào cực gốc.}
 
-    Vì $R_{\text{opt}} = 23{,}261\ \Omega < Z_0 = 50\ \Omega$, nhánh song song tụ $C$ ($B_C > 0$) mắc tại pad RF $50\ \Omega$ biến đổi phần thực về đúng $R_{\text{opt}}$:
-    \begin{align*}
-        B_C &= \frac{1}{Z_0}\sqrt{\frac{Z_0}{R_{\text{opt}}} - 1} = \frac{1}{50}\sqrt{\frac{50}{23{,}2607} - 1} = 21{,}443\text{ mS}, \\
-        C &= \frac{B_C}{\omega} = \frac{21{,}443 \times 10^{-3}}{1{,}7593 \times 10^{11}} = \mathbf{121{,}89\text{ fF}}.
-    \end{align*}
-    Nhánh cuộn cảm $L$ nối tiếp vào cực gốc bù phần điện kháng để đạt $X_{\text{opt}} = +16{,}775\ \Omega$:
-    \begin{align*}
-        X_L &= X_{\text{opt}} + R_{\text{opt}} B_C Z_0 = 16{,}775 + 23{,}2607 \times 0{,}021443 \times 50 = 41{,}715\ \Omega, \\
-        L &= \frac{X_L}{\omega} = \frac{41{,}715}{1{,}7593 \times 10^{11}} = \mathbf{237{,}11\text{ pH}}.
-    \end{align*}
+    Chấm điểm đích $z_{\text{opt}} = 0{,}4652 + j0{,}3355$ ($y_{\text{opt}} = 1{,}4141 - j1{,}0198,\ \Gamma_{\text{opt}} = 0{,}42\angle 135^\circ$) lên đồ thị Smith kết hợp ZY. Vì $r_{\text{opt}} = 0{,}4652 < 1$ (điểm $z_{\text{opt}}$ nằm \textbf{ngoài vòng tròn $r = 1$ và trong vòng tròn $g = 1$}), ta xuất phát từ nguồn pad RF $50\ \Omega$ tại tâm đồ thị Smith $O(z = 1,\ y = 1)$ và thực hiện hai cung biến đổi:
+    \begin{enumerate}[label=\arabic*.]
+        \item \textit{Cung $O \to A$ (mắc tụ $C$ song song tại pad RF $50\ \Omega$, đi dọc vòng $g = 1$ xuống nửa dưới):}
+        Vì đề bài chỉ định nhánh song song tại pad RF là \textbf{tụ điện $C$} ($\Delta b_C > 0$), từ tâm $O(y = 1 + j0)$ ta đi dọc theo \textbf{vòng dẫn nạp $g = 1$ về phía nửa dưới} tới cắt \textbf{vòng điện trở $r = r_{\text{opt}} = 0{,}4652$} tại giao điểm $A$ \textit{(giao điểm đối xứng ở nửa trên có $\Delta b < 0$ ứng với cuộn cảm song song nên loại)}. Đọc tọa độ tại điểm $A$ trên lưới dẫn nạp và lưới trở kháng của đồ thị Smith:
+        \begin{equation*}
+            y_A = 1 + j1{,}0722 \iff z_A = 0{,}4652 - j0{,}4988.
+        \end{equation*}
+        Độ biến thiên dẫn nạp chuẩn hóa dọc cung $O \to A$ là $\Delta b_C = +1{,}0722 - 0 = +1{,}0722$:
+        \begin{equation*}
+            B_C = \frac{\Delta b_C}{Z_0} = \frac{1{,}0722}{50} = +21{,}443\text{ mS}
+            \Rightarrow C = \frac{B_C}{\omega} = \mathbf{121{,}89\text{ fF}}.
+        \end{equation*}
+
+        \item \textit{Cung $A \to z_{\text{opt}}$ (mắc cuộn cảm $L$ nối tiếp vào cực gốc, đi dọc vòng $r = 0{,}4652$ đi lên):}
+        Từ giao điểm $A$ ($z_A = 0{,}4652 - j0{,}4988$), đi dọc theo \textbf{vòng điện trở $r = 0{,}4652$ hướng lên} tới đúng điểm đích $z_{\text{opt}} = 0{,}4652 + j0{,}3355$. Độ biến thiên điện kháng chuẩn hóa đọc trên đồ thị Smith là $\Delta x_L = 0{,}3355 - (-0{,}4988) = +0{,}8343 > 0$:
+        \begin{equation*}
+            X_L = \Delta x_L \cdot Z_0 = 0{,}8343 \times 50 = +41{,}715\ \Omega
+            \Rightarrow L = \frac{X_L}{\omega} = \mathbf{237{,}11\text{ pH}}.
+        \end{equation*}
+    \end{enumerate}
 
     \item \textbf{Ảnh hưởng của cuộn cảm tích hợp có $Q = 15$ (mô hình điện trở nối tiếp $r = \omega L / Q$, tụ lý tưởng).}
 
@@ -500,27 +605,34 @@ F_{\min} &= 1{,}60\text{ dB} = 1{,}4454, & \Gamma_{\text{opt}} &= 0{,}42\angle 1
     \smithgrid
     \smithadmittanceone
 
+    % Vòng r = r_opt = 0.4652: tâm (0.3175, 0), bán kính 0.6825
+    \draw[orange!80!black, densely dotted, semithick] (0.3175, 0) circle (0.6825);
+
     \coordinate (A) at (-0.2232, -0.4164);
     \coordinate (Gopt) at (135:0.42);
     \coordinate (GSact) at (132.56:0.3756);
     \coordinate (Gpad) at (52.53:0.1655);
     \coordinate (GL) at (102.91:0.5520);
 
-    \draw[teal!80!black, very thick, ->] (0,0) arc (0:-56.38:0.5);
-    \draw[blue!80!black, very thick, ->] (A) arc (217.60:154.20:0.6825);
+    \draw[teal!80!black, very thick, ->] (0,0) arc (0:-56.39:0.5);
+    \draw[blue!80!black, very thick, ->] (A) arc (217.60:154.21:0.6825);
     \draw[red!85!black, very thick, ->] (Gopt) -- (GSact);
 
-    \fill[teal!80!black] (A) circle (0.025) node[below=3pt, font=\scriptsize] {$A (50\ \Omega \parallel C)$};
+    \fill[black] (0,0) circle (0.026) node[below right, font=\scriptsize] {$O$};
+    \fill[teal!80!black] (A) circle (0.026);
+    \draw[teal!80!black, thin] (A) -- (-0.98, -0.64) node[left, font=\scriptsize] {$A (y=1+j1{,}072)$};
     \fill[blue!80!black] (Gopt) circle (0.028);
-    \draw[blue!80!black, thin] (Gopt) -- (-1.02, 0.42) node[left, font=\scriptsize] {$\Gamma_{\text{opt}} (Q=\infty)$};
+    \draw[blue!80!black, thin] (Gopt) -- (-1.02, 0.42) node[left, font=\scriptsize] {$z_{\text{opt}} (\Gamma_{\text{opt}},\ Q=\infty)$};
     \fill[red!85!black] (GSact) circle (0.03);
-    \draw[red!85!black, thin] (GSact) -- (-0.06, 0.14) node[below, font=\scriptsize] {$\Gamma_S (Q=15)$};
+    \draw[red!85!black, thin] (GSact) -- (0.98, 0.58) node[right, font=\scriptsize] {$\Gamma_S (Q=15)$};
     \fill[orange!85!black] (Gpad) circle (0.028);
     \draw[orange!85!black, thin] (Gpad) -- (1.02, 0.22) node[right, font=\scriptsize] {$\Gamma_{\text{in,pad}} (\mathrm{VSWR}=1{,}40)$};
-    \fill[purple!85!black] (GL) circle (0.028) node[above=2pt, font=\scriptsize] {$\Gamma_L (0{,}55\angle 102{,}9^\circ)$};
+    \fill[purple!85!black] (GL) circle (0.028);
+    \draw[purple!85!black, thin] (GL) -- (-0.98, 0.72) node[left, font=\scriptsize] {$\Gamma_L (0{,}55\angle 102{,}9^\circ)$};
 
     \node[teal!70!black, font=\scriptsize] at (-0.66, -0.15) {$g=1$};
-    \node[blue!80!black, font=\tiny] at (-0.52, -0.02) {$+j\omega L$};
+    \node[orange!80!black, font=\tiny] at (0.36, -0.44) {$r_{\text{opt}}=0{,}465$};
+    \node[blue!80!black, font=\tiny] at (-0.56, -0.02) {$+j\Delta x_L$};
 \end{tikzpicture}
-\caption{Đồ thị Smith minh họa mạng ngõ vào hình L ở $28\text{ GHz}$: quỹ đạo không tổn hao $0 \to A \to \Gamma_{\text{opt}}$, sự dịch chuyển tới $\Gamma_S$ khi cuộn cảm có $Q = 15$ ($+r$), điểm $\Gamma_{\text{in,pad}}$ và $\Gamma_L$.}
+\caption{Đồ thị Smith cho Bài 3 ở $28\text{ GHz}$: dựng mạng ngõ vào hình L không tổn hao $O \to A \to z_{\text{opt}}$ (Bài 3b), sự dịch chuyển tới $\Gamma_S$ khi cuộn cảm có $Q = 15$ ($+r$), điểm $\Gamma_{\text{in,pad}}$ và $\Gamma_L$.}
 \end{figure}

@@ -175,6 +175,11 @@ S'_{ij} = S_{ij} + \frac{S_{ik}\Gamma_k S_{kj}}{1 - S_{kk}\Gamma_k}
 \[
 R_1 = Z_0\frac{1 - a}{1 + a}, \qquad R_2 = \frac{2Z_0 a}{1 - a^2}
 \]
+\kwp{Hình $\Pi$ đối xứng} (2 trở song song $R_p$ hai đầu, 1 trở nối tiếp $R_s$ ở giữa; cùng $a$):
+\[
+R_p = Z_0\frac{1 + a}{1 - a}, \qquad R_s = Z_0\frac{1 - a^2}{2a}
+\]
+ABCD hình $\Pi$: $[1+\frac{R_s}{R_p},\ R_s;\ \frac{2}{R_p}+\frac{R_s}{R_p^2},\ 1+\frac{R_s}{R_p}]$. Ví dụ $3\text{ dB}$ ($a = 0{,}7079$): T: $R_1 = 8{,}55,\ R_2 = 141{,}9\ \Omega$; $\Pi$: $R_p = 292{,}4,\ R_s = 35{,}2\ \Omega$.
 Nối tải lệch $\Gamma_L$: $\Gamma_{\text{in}} = a^2\Gamma_L \Rightarrow$ \kw{$\mathrm{RL}_1 = \mathrm{RL}_L + 2A$ (dB)}. Với sóng tới $P_1^+$: $P_{\text{px}} = |\Gamma_{\text{in}}|^2 P_1^+$, $P_L = a^2(1 - |\Gamma_L|^2)P_1^+$, $P_{\text{tiêu tán}} = (P_1^+ - P_{\text{px}}) - P_L$. Tỉ số theo công suất thuần vào bộ T: $G_{P,\text{att}} = \dfrac{P_L}{P_{\text{in},1}} = a^2\dfrac{1 - |\Gamma_L|^2}{1 - |a^2\Gamma_L|^2}$.
 
 \subh{Bộ chia công suất 3 cửa} $\bullet$ \kwp{Wilkinson}: 2 nhánh $\lambda_g/4$ có $Z_{\text{nhánh}} = \sqrt{2}Z_0 = 70{,}71\ \Omega$, $R = 2Z_0 = 100\ \Omega$; $S_{12}=S_{13}=S_{21}=S_{31} = -j/\sqrt{2}$, còn lại $= 0$. Vào cửa 1: chia đôi, $P_R = 0$. Vào 1 cửa ra: $50\%$ về cửa 1, $50\%$ vào $R$. Vào cửa 2, 3 cùng pha: cộng ở cửa 1 ($P_R = 0$); ngược pha: vào hết $R$. Cửa 3 lệch $\Gamma_3$ (cửa 2 nối $Z_0$): $\Gamma_{\text{in},1} = -0{,}5\Gamma_3$, $T_{21} = -j/\sqrt{2}$ (không đổi!).\\
